@@ -40,6 +40,22 @@ them describe anchors and files that no longer exist (`#mission`, `#partnerships
 
 Before adding a section, ask what it does for one of the two beachheads and how it moves a visitor toward the diagnostic. If it does neither, don't add it.
 
+**Positioning decisions of November 28, 2026** (from `../market-research/ai-consulting.md`; facts in `../planning/iiibc.md` §5.0 and §5.5):
+
+- **Lead with the buyer's outcome, in positive terms.** The homepage hero is "AI that pays off, with the controls to run it." State the concern calmly and pair it with the fix. Don't open with fear or with IIIBC.
+- **Don't headline "AI department in a box" or "full AI department."** A competitor (PhosAI Labs) now owns that message.
+- **Services are one roadmap, in this order:** Diagnose → Assess → Train → Comply → Adopt → Embed.
+  - Step titles are verbs. Offer names go beneath them as "offer name · key fact".
+  - Comply stays before Adopt: controls first, then AI put to work (risk first, not after).
+  - Don't reorder or rename the steps, or show the tier catalog in their place, without owner approval.
+  - Homepage anchors: `#step-assess`, `#step-train`, `#step-comply`, `#step-adopt`, `#step-embed`.
+- **Hero background is the perspective route** (chosen November 28, 2026 over a noise-to-signal wave).
+  - The scene: a grid floor and a road to the horizon through six gates, one per roadmap step. A pulse lights each gate and the matching roadmap row in turn.
+  - It's styled in `styles.css` (HERO BACKGROUND: PERSPECTIVE ROUTE), with the pause button in `script.js` §8.
+  - Keep the pause button and the reduced-motion fallback. Keep the road in the gap between the text column and the panel.
+- **Embedded advisor has two sides:** management (a fractional CAIO for the CEO and board) and technical (a senior practitioner beside the engineers). Clients choose one or both.
+- **Independence statement** (homepage hero and comparison table): "no build revenue, no reseller fees, and no AI-lab partner payments." It still needs owner confirmation. Keep it only while it's true, and disclose any future referral terms.
+
 ## 3. Canonical facts (copy these exactly)
 
 | Fact | Canonical value |
@@ -52,12 +68,14 @@ Before adding a section, ask what it does for one of the two beachheads and how 
 | Contact email | **hello@iiibc.com** |
 | Booking | `https://cal.com/iii-bc-zwbptm` |
 | Copyright line | `© 2026 IIIBC — Beyond Cognition. All rights reserved.` |
-| T0 Diagnostic | 30 min · free · 5 questions (`iiibc.md` §5.0, use the question text verbatim) |
+| T0 Diagnostic | 30 min · 5 questions (`iiibc.md` §5.0, use the question text verbatim) · no charge for qualified leaders, stated once near booking. Don't lead with "free" (§2) |
 | T1 Foundation | 6–12 weeks · Starter $18K / Standard $38K / Enterprise $72K+ |
 | T2 Pillar Frameworks | 8 pillars (`iiibc.md` §5.2) · self-serve $2.5K–$6K, facilitated $8K–$20K |
 | T3 Intelligence Subscription | IIIBC Digest, bi-weekly · $1K / $2K / $3K per month. Lead with the time-value anchor, not the price |
 | T4 Embedded Advisory | Fractional CAIO, 2–4 days/month · $15K–$30K/month |
 | Digest sections | Signal · Noise · Regulatory Watch · Framework Spotlight · CAIO Decision · Board Sentence |
+| Roadmap steps | Diagnose · Assess · Train · Comply · Adopt · Embed (`iiibc.md` §5.5). Heading: "Your AI roadmap" |
+| Brand chip (hero, one-pagers) | The pillars line over **Beyond Cognition**, with the three-bar mark spanning both lines. It replaced the "IIIBC · BEYOND COGNITION" eyebrow |
 
 If a business fact changes, change `iiibc.md` first, then propagate it to every page
 (`grep -rn` the old value across `web/`).
@@ -89,6 +107,7 @@ If a business fact changes, change `iiibc.md` first, then propagate it to every 
 | **Training hubs** | `tech-driven-training.html`, `non-profit-training.html` | `tech/` or `non-profit/training.css` | `../training/t-plan-*.md` | Edit the HTML. Keep module lists in sync with the module files |
 | **Training modules** | `tech/module-*.html`, `non-profit/module-*.html` | sibling `training.css` | `../training/{tech,non-profit}/module-*.md` | **Edit the markdown first**, then regenerate the HTML per `non-profit/_WEBSPEC.md` (same spec for `tech/`, using that folder's names). A faithful conversion: no summarizing |
 | **Standalone documents** | `2026-ai-strategy.html`, `IIIBC-Executive-Briefing.html`, `*-assessment.html` | inline `<style>` (self-contained, printable) | `../planning/ai-strategy-definition.md`, `iiibc.md`, `../assessment/*.md` | Edit the source markdown first, then the HTML. Keep inline tokens identical to `styles.css` values |
+| **One-pagers** | `onepage-*.html` (now `onepage-non-profit.html`) | inline `<style>` (self-contained, one US Letter sheet, reflows on phones) | Structure: `../design/brochure-guides.md`. Facts: `iiibc.md` and the traced fact sheet in `../content/brochures/2026-11-convening-nonprofits.md` §4 | Edit the HTML. One reader per page. Cut words rather than shrink type, and re-run the one-page print check (§10) after every change |
 
 Rules shared by every family:
 
@@ -126,6 +145,8 @@ These go stale. Check them on every edit and refresh them with the `update-iiibc
 | Founding Client Program | `index.html` `.founding-client` | Must show an open future deadline from `iiibc.md` §6.1.2. If the window closed, replace or remove it (ask first) |
 | 1 January 2027 readiness sprint | `index.html` `#services` `.callout--signal` | Retire or rewrite after 1 Jan 2027, and update `iiibc.md` §5.1 at the same time |
 | Regulatory references | ticker, digest, Module L, `report/` | Must match current status (EU AI Act phases, US EOs, state laws) |
+| Readiness sprint length | `index.html` `#services` `.callout--signal` | The sprint takes six weeks. From late November 2026, don't promise it finishes before January 1, 2027 |
+| One-pager footer and figures | `onepage-*.html` | Version and month in the footer; survey figures stay the latest traced ones. Bump the version on any change |
 
 **Publication guardrail:** agents in `agents/implementation/` never write to `web/`.
 Their approved output lands on disk, and a human (or this skill, under human review)
@@ -164,6 +185,13 @@ for f in $(find . -name '*.html'); do d=$(dirname "$f"); grep -oE 'href="[^"#:]+
 python3 ../design/tools/langcheck.py $(find . -name '*.html')
 # 3. Canonical facts
 grep -rn 'contact@iiibc.com\|AI Strategy Institute' --include=*.html .
+```
+
+For one-pagers, also print to PDF from Chromium and confirm exactly one page:
+
+```bash
+chromium --headless --no-pdf-header-footer --print-to-pdf=/tmp/onepage.pdf onepage-non-profit.html
+python3 -c "import re;print(len(re.findall(rb'/Type\s*/Page[^s]',open('/tmp/onepage.pdf','rb').read())))"   # must print 1
 ```
 
 Then confirm that:

@@ -135,4 +135,16 @@
     btn.addEventListener('click', () => window.print());
   });
 
+  /* ── 8. HERO BACKGROUND MOTION TOGGLE ────────────────── */
+  // Pauses and resumes the hero's background animation (WCAG 2.2.2).
+  const motionToggle = document.querySelector('.hero__motion-toggle');
+  const heroSection  = document.querySelector('.hero');
+  if (motionToggle && heroSection) {
+    motionToggle.addEventListener('click', () => {
+      const paused = heroSection.classList.toggle('hero--paused');
+      motionToggle.setAttribute('aria-pressed', String(paused));
+      motionToggle.setAttribute('aria-label', paused ? 'Play background animation' : 'Pause background animation');
+    });
+  }
+
 })();

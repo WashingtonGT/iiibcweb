@@ -90,6 +90,41 @@
 </div>
 
 <section class="hero section--lg" id="hero" aria-labelledby="hero-headline">
+  <!-- Decorative background: a perspective grid floor (fading out toward the vanishing point, with no horizon line) and a road
+       through six gates, one per roadmap step. A pulse travels the road; each gate
+       lights as it passes, in sync with the matching roadmap row. Hidden from
+       assistive tech. Motion pauses via .hero__motion-toggle or reduced motion. -->
+  <div class="hero__bg" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax meet" focusable="false">
+      <defs>
+        <linearGradient id="hero-floor-fade" gradientUnits="userSpaceOnUse" x1="0" y1="520" x2="0" y2="750">
+          <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+          <stop offset="1" stop-color="#FFFFFF" stop-opacity="1"/>
+        </linearGradient>
+        <mask id="hero-floor-mask" maskUnits="userSpaceOnUse" x="-1700" y="520" width="4840" height="380">
+          <rect x="-1700" y="520" width="4840" height="380" fill="url(#hero-floor-fade)"/>
+        </mask>
+      </defs>
+      <g mask="url(#hero-floor-mask)">
+        <path class="hero__bg-floor" d="M734 520L484 900M734 520L284 900M734 520L84 900M734 520L-116 900M734 520L-316 900M734 520L-516 900M734 520L-716 900M734 520L-916 900M734 520L-1116 900M734 520L-1316 900M734 520L-1516 900M734 520L-1716 900M734 520L-1916 900M734 520L-2116 900M734 520L-2316 900M734 520L-2516 900M734 520L-2716 900M734 520L-2916 900M734 520L-3116 900M734 520L-3316 900M734 520L-3516 900M734 520L-3716 900M734 520L-3916 900M734 520L-4116 900M734 520L-4316 900M734 520L984 900M734 520L1184 900M734 520L1384 900M734 520L1584 900M734 520L1784 900M734 520L1984 900M734 520L2184 900M734 520L2384 900M734 520L2584 900M734 520L2784 900M734 520L2984 900M734 520L3184 900M734 520L3384 900M734 520L3584 900M734 520L3784 900M734 520L3984 900M734 520L4184 900M734 520L4384 900M734 520L4584 900M734 520L4784 900M734 520L4984 900M734 520L5184 900M734 520L5384 900M734 520L5584 900M734 520L5784 900M-1700 900H3140M-1700 836.7H3140M-1700 782.1H3140M-1700 737.1H3140M-1700 701H3140M-1700 669H3140M-1700 642.6H3140M-1700 620H3140M-1700 600.9H3140M-1700 584.4H3140M-1700 570.7H3140"/>
+        <path class="hero__bg-rails" d="M684 900L734 520M784 900L734 520"/>
+        <path class="hero__bg-center" d="M734 900V524"/>
+      </g>
+      <g class="hero__bg-gates">
+        <path class="hero__bg-gate hero__bg-gate--1" d="M692.4 824V704H775.6V824"/>
+        <path class="hero__bg-gate hero__bg-gate--2" d="M708 710V635H760V710"/>
+        <path class="hero__bg-gate hero__bg-gate--3" d="M715.1 658.2V603.6H752.9V658.2"/>
+        <path class="hero__bg-gate hero__bg-gate--4" d="M719.1 628.6V585.7H748.9V628.6"/>
+        <path class="hero__bg-gate hero__bg-gate--5" d="M721.8 609.4V574.1H746.2V609.4"/>
+        <path class="hero__bg-gate hero__bg-gate--6" d="M723.6 596V566H744.4V596"/>
+      </g>
+      <g class="hero__bg-pulse">
+        <circle class="hero__bg-pulse-ring" r="15"/>
+        <circle class="hero__bg-pulse-core" r="6"/>
+      </g>
+    </svg>
+  </div>
+
   <div class="container hero__inner">
 
     <!-- Left: headline content -->
@@ -182,6 +217,10 @@
     </div>
   </div>
 
+  <button class="hero__motion-toggle" type="button" aria-pressed="false" aria-label="Pause background animation">
+    <svg class="hero__motion-icon hero__motion-icon--pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="4" y="3" width="3" height="10" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/></svg>
+    <svg class="hero__motion-icon hero__motion-icon--play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3.5v9l7.5-4.5z"/></svg>
+  </button>
   <div class="hero__accent" aria-hidden="true"></div>
 </section>
 

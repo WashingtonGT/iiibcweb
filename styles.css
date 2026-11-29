@@ -2147,3 +2147,103 @@ html, body { overflow-x: hidden; max-width: 100%; }
 @media (max-width: 359px) {
   .hero__tagline-chip--stacked .hero__tagline-chip-pillars { white-space: normal; }
 }
+
+/* ── HERO BACKGROUND: PERSPECTIVE ROUTE (Nov 2026) ─────────── */
+/* Scaled to the hero's height ("meet"), so the corridor keeps its pixel
+   size at every width; the floor extends past the viewBox to fill wide screens.
+   A perspective grid floor recedes and fades out (no horizon line); a road runs to the
+   vanishing point (page center, between the text column and the roadmap
+   panel) through six gates, one per roadmap step. A pulse travels the road
+   and each gate lights as it passes, in sync with the matching roadmap row.
+   Motion runs only for prefers-reduced-motion: no-preference, and the
+   .hero__motion-toggle button pauses it (WCAG 2.2.2). */
+.hero__bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.hero__bg svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.hero__bg-floor  { fill: none; stroke: rgba(148,163,184,0.18); stroke-width: 1; }
+.hero__bg-rails  { fill: none; stroke: var(--color-teal); stroke-opacity: 0.55; stroke-width: 1.5; }
+.hero__bg-center { fill: none; stroke: rgba(255,255,255,0.16); stroke-width: 1; stroke-dasharray: 2 9; }
+.hero__bg-gate   { fill: none; stroke: var(--color-teal); stroke-opacity: 0.3; stroke-width: 1.5; stroke-linejoin: round; }
+.hero__bg-pulse  { opacity: 0; }
+.hero__bg-pulse-core { fill: var(--color-teal); }
+.hero__bg-pulse-ring { fill: none; stroke: var(--color-teal); stroke-opacity: 0.45; stroke-width: 1.5; }
+
+.hero__motion-toggle {
+  position: absolute; right: 20px; bottom: 16px; z-index: 2;
+  display: none; align-items: center; justify-content: center;
+  width: 44px; height: 44px; padding: 0; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.2); background: rgba(15,23,42,0.6);
+  color: rgba(255,255,255,0.75); cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.hero__motion-toggle:hover { border-color: var(--color-teal); color: white; }
+.hero__motion-toggle:focus-visible { outline: 2px solid var(--color-teal); outline-offset: 2px; }
+.hero__motion-icon { width: 14px; height: 14px; fill: currentColor; }
+.hero__motion-icon--play { display: none; }
+.hero--paused .hero__motion-icon--pause { display: none; }
+.hero--paused .hero__motion-icon--play  { display: block; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero__motion-toggle { display: inline-flex; }
+  .hero__bg-pulse { animation: hero-pulse-travel 7.2s linear infinite; }
+  .hero__bg-gate  { animation: hero-gate-pass 7.2s ease-out infinite; }
+  .hero__bg-gate--1 { animation-delay: 0.21s; }
+  .hero__bg-gate--2 { animation-delay: 1.14s; }
+  .hero__bg-gate--3 { animation-delay: 2.07s; }
+  .hero__bg-gate--4 { animation-delay: 3.00s; }
+  .hero__bg-gate--5 { animation-delay: 3.92s; }
+  .hero__bg-gate--6 { animation-delay: 4.85s; }
+  .hero__graphic--roadmap .hero__arch-link:nth-of-type(1) { animation: hero-row-pass 7.2s ease-out 0.21s infinite; }
+  .hero__graphic--roadmap .hero__arch-link:nth-of-type(2) { animation: hero-row-pass 7.2s ease-out 1.14s infinite; }
+  .hero__graphic--roadmap .hero__arch-link:nth-of-type(3) { animation: hero-row-pass 7.2s ease-out 2.07s infinite; }
+  .hero__graphic--roadmap .hero__arch-link:nth-of-type(4) { animation: hero-row-pass 7.2s ease-out 3.00s infinite; }
+  .hero__graphic--roadmap .hero__arch-link:nth-of-type(5) { animation: hero-row-pass 7.2s ease-out 3.92s infinite; }
+  .hero__graphic--roadmap .hero__arch-link:nth-of-type(6) { animation: hero-row-pass 7.2s ease-out 4.85s infinite; }
+  .hero--paused .hero__bg-pulse,
+  .hero--paused .hero__bg-gate,
+  .hero--paused .hero__arch-link { animation-play-state: paused; }
+}
+@keyframes hero-pulse-travel {
+  0% { opacity: 0; transform: translate(734px, 871.9px) scale(0.926); }
+  4% { opacity: 1.00; transform: translate(734px, 809.5px) scale(0.762); }
+  8% { opacity: 1.00; transform: translate(734px, 765.9px) scale(0.647); }
+  12% { opacity: 1.00; transform: translate(734px, 733.7px) scale(0.562); }
+  16% { opacity: 1.00; transform: translate(734px, 709.0px) scale(0.497); }
+  20% { opacity: 1.00; transform: translate(734px, 689.4px) scale(0.446); }
+  24% { opacity: 1.00; transform: translate(734px, 673.5px) scale(0.404); }
+  28% { opacity: 1.00; transform: translate(734px, 660.3px) scale(0.369); }
+  32% { opacity: 1.00; transform: translate(734px, 649.2px) scale(0.340); }
+  36% { opacity: 1.00; transform: translate(734px, 639.7px) scale(0.315); }
+  40% { opacity: 1.00; transform: translate(734px, 631.6px) scale(0.294); }
+  44% { opacity: 1.00; transform: translate(734px, 624.4px) scale(0.275); }
+  48% { opacity: 1.00; transform: translate(734px, 618.2px) scale(0.258); }
+  52% { opacity: 1.00; transform: translate(734px, 612.6px) scale(0.244); }
+  56% { opacity: 1.00; transform: translate(734px, 607.6px) scale(0.231); }
+  60% { opacity: 1.00; transform: translate(734px, 603.2px) scale(0.219); }
+  64% { opacity: 1.00; transform: translate(734px, 599.1px) scale(0.208); }
+  68% { opacity: 1.00; transform: translate(734px, 595.5px) scale(0.199); }
+  72% { opacity: 0.60; transform: translate(734px, 592.1px) scale(0.190); }
+  76% { opacity: 0.20; transform: translate(734px, 589.1px) scale(0.182); }
+  80%, 100% { opacity: 0; transform: translate(734px, 589.1px) scale(0.182); }
+}
+@keyframes hero-gate-pass {
+  0%       { stroke-opacity: 0.95; }
+  14%, 100% { stroke-opacity: 0.3; }
+}
+@keyframes hero-row-pass {
+  0%       { box-shadow: inset 0 0 0 1px rgba(14,165,233,0.6); }
+  18%, 100% { box-shadow: inset 0 0 0 1px rgba(14,165,233,0); }
+}
+
+/* Single-column hero: the scene sits in a band below the roadmap panel.
+   The SVG is drawn at twice the band's size and cropped to its lower half,
+   so the band shows the horizon, floor, and gates rather than empty sky. */
+@media (max-width: 1024px) {
+  .hero.section--lg { padding-bottom: 290px; }
+  .hero__bg { top: auto; height: 300px; overflow: hidden; }
+  .hero__bg svg { position: absolute; left: -50%; bottom: 0; width: 200%; max-width: none; height: 200%; }
+}
+@media (max-width: 768px) {
+  .hero.section--lg { padding-bottom: 230px; }
+  .hero__bg { height: 240px; }
+  .hero__motion-toggle { right: 12px; bottom: 12px; }
+}
