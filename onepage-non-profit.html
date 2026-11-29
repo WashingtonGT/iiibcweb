@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Non-profit AI one-pager — IIIBC</title>
+  <meta name="description" content="How IIIBC helps non-profits, associations, and advocacy groups use AI for their mission while keeping donor and member trust: who we are, our vision and mission, and the AI roadmap.">
+  <meta name="author" content="IIIBC">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* Standalone document: tokens copied from styles.css :root. Keep values identical. */
+    :root {
+      --color-navy: #0F172A; --color-blue: #1D4ED8; --color-teal: #0EA5E9; --color-gold: #F59E0B;
+      --color-ink: #1E293B; --color-slate: #64748B; --color-mist: #94A3B8; --color-feather: #E2E8F0;
+      --color-cloud: #F8FAFC; --color-white: #FFFFFF;
+      --font-display: 'Sora', -apple-system, 'Helvetica Neue', sans-serif;
+      --font-body: 'Inter', -apple-system, 'Helvetica Neue', sans-serif;
+      --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+      --radius-sm: 4px; --radius-md: 6px;
+      --gutter: 0.6in;
+    }
+
+    /* One US Letter sheet. Margin model A: @page margin 0, spacing lives inside .page. */
+    @page { size: letter; margin: 0; }
+    html, body { margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { font-family: var(--font-body); color: var(--color-ink); background: var(--color-white); }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    a { color: inherit; }
+
+    .page {
+      width: 8.5in;
+      min-height: 11in;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+      background: var(--color-white);
+      display: flex;
+      flex-direction: column;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* ── 1. Header band ───────────────────────────── */
+    .band { background: var(--color-navy); color: var(--color-white); padding: 0.3in var(--gutter) 0.22in; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand__logo { height: 22px; width: auto; display: block; }
+    .brand__lines {
+      display: flex; flex-direction: column; gap: 1px;
+      border-left: 1px solid rgba(255,255,255,0.2); padding-left: 14px;
+    }
+    .brand__pillars { font-family: var(--font-mono); font-size: 7pt; letter-spacing: 0.12em; color: var(--color-teal); text-transform: uppercase; }
+    .brand__name { font-family: var(--font-display); font-weight: 700; font-size: 10.5pt; }
+    .eyebrow {
+      display: block; margin-top: 0.18in;
+      font-size: 8pt; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-teal);
+    }
+    h1 {
+      margin-top: 8px; max-width: 6.4in;
+      font-family: var(--font-display); font-weight: 800; font-size: 21pt; line-height: 1.12;
+    }
+    .standfirst { margin-top: 10px; max-width: 6.3in; font-size: 11pt; line-height: 1.5; color: rgba(255,255,255,0.8); }
+
+    /* ── 2–3. Two columns ─────────────────────────── */
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35in; padding: 0.18in var(--gutter) 0; }
+    h2 { font-family: var(--font-display); font-weight: 700; font-size: 12pt; line-height: 1.25; color: var(--color-ink); margin-bottom: 6px; }
+    .body { font-size: 9.5pt; line-height: 1.5; color: var(--color-ink); }
+    .body + .body { margin-top: 6px; }
+
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 6px; }
+    .stat { border-top: 3px solid var(--color-blue); background: var(--color-cloud); border-radius: 0 0 var(--radius-sm) var(--radius-sm); padding: 6px 8px 8px; }
+    .stat__num { font-family: var(--font-mono); font-weight: 500; font-size: 17pt; color: var(--color-blue); line-height: 1.1; }
+    .stat__label { font-size: 8pt; line-height: 1.35; color: var(--color-slate); margin-top: 2px; }
+    .source { font-size: 7pt; line-height: 1.4; color: var(--color-slate); margin-bottom: 6px; }
+    .note { margin-top: 8px; border-left: 3px solid var(--color-teal); padding: 4px 0 4px 10px; font-size: 9pt; line-height: 1.45; color: var(--color-ink); }
+
+    .statement { margin-top: 8px; }
+    .statement__label { font-size: 7.5pt; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-blue); }
+    .statement__text { font-family: var(--font-display); font-weight: 700; font-size: 10pt; line-height: 1.4; color: var(--color-ink); margin-top: 2px; }
+    .proof { list-style: none; padding: 0; margin-top: 10px; display: grid; gap: 3px; }
+    .proof li { font-size: 9pt; line-height: 1.4; padding-left: 14px; position: relative; }
+    .proof li::before { content: ''; position: absolute; left: 0; top: 0.5em; width: 6px; height: 6px; border-radius: 1px; background: var(--color-teal); }
+
+    /* ── 4. Roadmap ───────────────────────────────── */
+    .roadmap { padding: 0.16in var(--gutter) 0.14in; }
+    .roadmap__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .roadmap__hint { font-size: 8pt; color: var(--color-slate); }
+    .steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .step {
+      border: 1px solid var(--color-feather); border-left: 3px solid var(--color-blue);
+      border-radius: var(--radius-md); padding: 7px 10px 8px;
+      display: flex; flex-direction: column;
+    }
+    .step--start { border-left-color: var(--color-teal); background: rgba(14,165,233,0.05); }
+    .step--embed { border-left-color: var(--color-gold); }
+    .step__num { font-family: var(--font-mono); font-size: 7.5pt; font-weight: 500; letter-spacing: 0.08em; color: var(--color-slate); }
+    .step__title { font-size: 10.5pt; font-weight: 600; color: var(--color-ink); margin-top: 1px; }
+    .step__text { font-size: 8.5pt; line-height: 1.42; color: var(--color-slate); margin-top: 3px; flex: 1; }
+    .step__meta { font-family: var(--font-mono); font-size: 7.5pt; color: var(--color-blue); margin-top: 5px; }
+
+    /* ── 6. Call to action band ───────────────────── */
+    .cta {
+      margin-top: auto; background: var(--color-navy); color: var(--color-white);
+      padding: 0.18in var(--gutter); display: grid; grid-template-columns: 1fr auto; gap: 0.3in; align-items: center;
+    }
+    .cta h2 { color: var(--color-white); font-size: 15pt; margin-bottom: 6px; }
+    .cta__text { font-size: 10pt; line-height: 1.5; color: rgba(255,255,255,0.82); max-width: 5.4in; }
+    .cta__contact { margin-top: 8px; font-family: var(--font-mono); font-size: 8.5pt; color: var(--color-teal); }
+    .cta__contact a { text-decoration: none; }
+    .qr { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+    .qr__tile { background: var(--color-white); padding: 7px; border-radius: var(--radius-sm); line-height: 0; }
+    .qr__tile svg { width: 0.8in; height: 0.8in; display: block; }
+    .qr__label { font-size: 7.5pt; color: rgba(255,255,255,0.75); }
+
+    /* ── 7. Footer ────────────────────────────────── */
+    .foot { display: flex; justify-content: space-between; gap: 12px; padding: 0.1in var(--gutter) 0.12in; font-size: 7pt; color: var(--color-slate); }
+
+    /* ── Screen only: print note and back link ────── */
+    .screen-note { display: none; }
+    @media screen {
+      body { background: #525659; padding: 24px 0; }
+      .page { box-shadow: 0 2px 12px rgba(0,0,0,0.4); }
+      .screen-note {
+        display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px;
+        max-width: 8.5in; margin: 0 auto 16px; padding: 0 4px;
+        font-size: 13px; line-height: 1.5; color: #E2E8F0;
+      }
+      .screen-note a { color: #FFFFFF; font-weight: 600; }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .page { box-shadow: none; }
+    }
+
+    /* Narrow screens: let the sheet reflow instead of scrolling sideways. */
+    @media screen and (max-width: 860px) {
+      body { padding: 16px 0; }
+      .screen-note { padding: 0 16px; }
+      .page { width: auto; min-height: 0; margin: 0 16px; }
+      .band, .cols, .roadmap, .cta, .foot { padding-left: 20px; padding-right: 20px; }
+      h1 { font-size: 26px; }
+      .standfirst, .cta__text { font-size: 16px; }
+      .body, .proof li, .note { font-size: 15px; }
+      .step__text { font-size: 14px; }
+      .stat__label, .source, .roadmap__hint { font-size: 12px; }
+      .cols { grid-template-columns: 1fr; gap: 24px; }
+      .steps { grid-template-columns: 1fr; }
+      .roadmap__head { flex-direction: column; gap: 2px; margin-bottom: 8px; }
+      .cta { grid-template-columns: 1fr; margin-top: 24px; }
+      .qr { align-items: flex-start; }
+      .foot { flex-direction: column; font-size: 11px; }
+    }
+    @media screen and (max-width: 480px) {
+      .stats { grid-template-columns: 1fr; }
+      .brand { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="screen-note" role="note">
+  <a href="./index.html">← Back to iiibc.com</a>
+  <span>To print or save as PDF: Margins <strong>None</strong>, Background graphics <strong>on</strong>, Headers and footers <strong>off</strong>, Scale <strong>100%</strong>.</span>
+</div>
+
+<main class="page" aria-labelledby="page-title">
+
+  <!-- 1. Branding, reader, headline, introduction -->
+  <header class="band">
+    <div class="brand">
+      <img class="brand__logo" src="assets/logo-white.svg" alt="IIIBC" width="73" height="22">
+      <div class="brand__lines">
+        <span class="brand__pillars">Intelligent · Innovation · Interconnect</span>
+        <span class="brand__name">Beyond Cognition</span>
+      </div>
+    </div>
+    <span class="eyebrow">For non-profits, associations, and advocacy groups</span>
+    <h1 id="page-title">Let AI serve your mission without risking the trust you've earned.</h1>
+    <p class="standfirst">Your staff already use AI. We help you set clear rules, train your people, and put AI to work on fundraising, grants, and programs.</p>
+  </header>
+
+  <div class="cols">
+    <!-- 2–3. Where things stand, and why the gap persists -->
+    <section aria-labelledby="stand-heading">
+      <h2 id="stand-heading">Use is ahead of the rules, and that's fixable</h2>
+      <div class="stats">
+        <div class="stat"><div class="stat__num">55%</div><div class="stat__label">of executives call data, privacy, or security a major barrier</div></div>
+        <div class="stat"><div class="stat__num">53%</div><div class="stat__label">of staff and executives use AI outside approved tools</div></div>
+        <div class="stat"><div class="stat__num">38%</div><div class="stat__label">of executives have written guidance on safe AI use</div></div>
+      </div>
+      <p class="source">NTEN and The Bridgespan Group, <em>2026 State of Nonprofit AI</em>, September 2026; 917 respondents, 404 executives.</p>
+      <p class="body">The gap isn't tools. AI use spreads across teams, so no one owns it. Name an owner and write the rules, and AI becomes safe to use well.</p>
+      <p class="note"><strong>Get ahead of funders:</strong> 83 percent of non-profits say no funder has raised AI yet (Center for Effective Philanthropy, September 2025; 451 non-profits).</p>
+    </section>
+
+    <!-- 5. Who we are: introduction, vision, mission, proof -->
+    <section aria-labelledby="who-heading">
+      <h2 id="who-heading">Who we are</h2>
+      <p class="body">IIIBC — Beyond Cognition is an AI strategy practice in the Washington, DC area, led by practitioners who have built and deployed AI systems.</p>
+      <div class="statement">
+        <div class="statement__label">Vision</div>
+        <p class="statement__text">Filter the noise of AI and focus on the real competitiveness and productivity of humanity.</p>
+      </div>
+      <div class="statement">
+        <div class="statement__label">Mission</div>
+        <p class="statement__text">Provide structured AI strategy components and success kits for different use cases, and promote best practices that optimize human-AI collaboration.</p>
+      </div>
+      <p class="note">For you, that means AI that saves staff hours without exposing donors, members, or the people you serve.</p>
+    </section>
+  </div>
+
+  <!-- 4. Services as the AI roadmap -->
+  <section class="roadmap" aria-labelledby="roadmap-heading">
+    <div class="roadmap__head">
+      <h2 id="roadmap-heading">Your AI roadmap</h2>
+      <span class="roadmap__hint">Start at the step you need. Each one ends in something your team keeps.</span>
+    </div>
+    <ol class="steps">
+      <li class="step step--start">
+        <span class="step__num">START</span>
+        <span class="step__title">Diagnose</span>
+        <span class="step__text">A 30-minute risk and readiness conversation that ends with one named gap.</span>
+        <span class="step__meta">AI Strategy Diagnostic · 30 min</span>
+      </li>
+      <li class="step">
+        <span class="step__num">STEP 1</span>
+        <span class="step__title">Assess</span>
+        <span class="step__text">A scored map of where AI touches donor and member data, policy gaps, and disclosure exposure.</span>
+        <span class="step__meta">Readiness assessment · 5 levels</span>
+      </li>
+      <li class="step">
+        <span class="step__num">STEP 2</span>
+        <span class="step__title">Train</span>
+        <span class="step__text">Eight role-based modules for leaders and staff, from board literacy to donor trust and grants.</span>
+        <span class="step__meta">AI training kit · 8 modules</span>
+      </li>
+      <li class="step">
+        <span class="step__num">STEP 3</span>
+        <span class="step__title">Comply</span>
+        <span class="step__text">A board-ready AI policy and data addendum, a citation check, and a deepfake response plan.</span>
+        <span class="step__meta">AI Integrity package · 3 controls</span>
+      </li>
+      <li class="step">
+        <span class="step__num">STEP 4</span>
+        <span class="step__title">Adopt</span>
+        <span class="step__text">Team playbooks with roles, workflows, and a scorecard for outreach, donors, and finance.</span>
+        <span class="step__meta">AI Strategy Foundation · from $18K</span>
+      </li>
+      <li class="step step--embed">
+        <span class="step__num">STEP 5</span>
+        <span class="step__title">Embed</span>
+        <span class="step__text">A fractional chief AI officer for leadership, or a technical lead beside your staff.</span>
+        <span class="step__meta">Embedded advisor · 2–4 days/month</span>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 6. One call to action -->
+  <section class="cta" aria-labelledby="cta-heading">
+    <div>
+      <h2 id="cta-heading">Book the diagnostic</h2>
+      <p class="cta__text">Thirty minutes, five questions, no pitch. You leave with one named gap and one action for this week. No charge for qualified organizations.</p>
+      <p class="cta__contact"><a href="https://cal.com/iii-bc-zwbptm">cal.com/iii-bc-zwbptm</a> · <a href="mailto:hello@iiibc.com">hello@iiibc.com</a></p>
+    </div>
+    <div class="qr">
+      <a class="qr__tile" href="https://cal.com/iii-bc-zwbptm" aria-label="Book the diagnostic on cal.com">
+        <svg viewBox="0 0 29 29" role="img" aria-label="QR code that opens the diagnostic booking page" shape-rendering="crispEdges"><path stroke="#0F172A" d="M0 0.5h7m2 0h1m2 0h1m3 0h1m5 0h7m-29 1h1m5 0h1m1 0h1m2 0h2m1 0h3m2 0h2m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m6 0h2m3 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h2m1 0h4m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m2 0h4m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m7 0h1m2 0h1m2 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h5m1 0h2m2 0h3m-20 1h1m1 0h4m1 0h1m3 0h3m2 0h1m1 0h4m1 0h2m1 0h1m-28 1h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m2 0h5m4 0h1m2 0h1m-26 1h5m1 0h5m1 0h3m3 0h3m2 0h2m-26 1h1m1 0h2m2 0h1m1 0h2m2 0h1m1 0h1m1 0h3m3 0h3m2 0h1m-28 1h3m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m2 0h4m2 0h1m1 0h1m-26 1h2m1 0h1m1 0h3m2 0h3m1 0h3m3 0h1m1 0h1m1 0h1m1 0h1m-29 1h1m1 0h5m3 0h4m1 0h1m3 0h2m2 0h1m1 0h1m2 0h1m-21 1h1m2 0h1m2 0h3m2 0h4m1 0h5m-28 1h1m2 0h4m1 0h1m1 0h3m1 0h4m1 0h1m2 0h1m1 0h1m1 0h2m-29 1h1m3 0h2m1 0h1m2 0h2m1 0h1m2 0h6m2 0h1m1 0h1m-27 1h3m1 0h1m1 0h1m1 0h1m1 0h3m1 0h2m2 0h2m3 0h1m2 0h1m1 0h1m-29 1h5m2 0h5m1 0h2m6 0h2m1 0h4m-28 1h4m2 0h2m1 0h2m1 0h1m1 0h4m1 0h8m-19 1h4m2 0h3m1 0h1m1 0h1m3 0h3m-27 1h7m3 0h3m2 0h6m1 0h1m1 0h1m1 0h1m-27 1h1m5 0h1m1 0h1m1 0h4m3 0h4m3 0h2m1 0h1m-28 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m1 0h9m-25 1h1m1 0h3m1 0h1m1 0h1m7 0h3m4 0h1m3 0h1m-28 1h1m1 0h3m1 0h1m3 0h2m2 0h1m1 0h2m2 0h2m1 0h2m2 0h2m-29 1h1m5 0h1m1 0h1m1 0h1m1 0h1m2 0h1m3 0h1m4 0h3m1 0h1m-29 1h7m2 0h1m4 0h1m4 0h6"/></svg>
+      </a>
+      <span class="qr__label">Scan to book your diagnostic</span>
+    </div>
+  </section>
+
+  <!-- 7. Footer -->
+  <footer class="foot">
+    <span>© 2026 IIIBC — Beyond Cognition. All rights reserved.</span>
+    <span>iiibc.com · For non-profits · v1.0 · November 2026</span>
+  </footer>
+
+</main>
+</body>
+</html>

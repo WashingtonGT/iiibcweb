@@ -2064,3 +2064,86 @@ html, body { overflow-x: hidden; max-width: 100%; }
 
 /* Section-level callout placed after a grid (services, segments) */
 .callout--spaced { margin-top: var(--space-6); }
+
+/* ── HERO ROADMAP + INDEPENDENCE LINE (Nov 2026 refresh) ──── */
+/* The hero roadmap panel stays visible below 1024px, where the
+   base .hero__graphic is hidden. Steps are links to #step-* cards. */
+.hero__proof {
+  margin-top: var(--space-4);
+  max-width: 560px;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: rgba(255,255,255,0.65);
+}
+.hero__proof strong { color: white; font-weight: 600; }
+
+.hero__graphic--roadmap { height: auto; }
+.hero__arch-link { text-decoration: none; color: inherit; }
+.hero__arch-link:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+.hero__arch-link .hero__arch-tier-num  { width: 44px; flex-shrink: 0; }
+.hero__arch-link .hero__arch-tier-title,
+.hero__arch-link .hero__arch-tier-meta { display: block; }
+
+.section-header__lede {
+  color: var(--color-slate);
+  margin-top: var(--space-3);
+  max-width: 600px;
+}
+.service-card p a { color: var(--color-blue); font-weight: 500; }
+.service-card--hero p a { color: var(--color-teal); }
+
+@media (max-width: 1024px) {
+  .hero__graphic--roadmap { display: flex; justify-content: flex-start; }
+  .hero__graphic--roadmap .hero__architecture { max-width: 560px; }
+}
+@media (max-width: 480px) {
+  .hero__graphic--roadmap .hero__architecture { padding: var(--space-3); }
+  .hero__arch-link { min-height: 44px; }
+}
+
+/* Roadmap grid: diagnostic + five steps fill a 3 x 2 grid */
+.services__grid--roadmap .service-card--hero { grid-column: auto; }
+.service-card__packages--stacked li { flex-direction: column; align-items: flex-start; gap: 2px; }
+
+/* Hero brand chip, stacked: pillars over "Beyond Cognition", with the
+   three-bar mark spanning both lines. Sits at the top of the hero. */
+.hero__tagline-chip--stacked {
+  flex-wrap: nowrap;
+  margin: 0 0 var(--space-5);
+  padding: var(--space-2) var(--space-5) var(--space-2) var(--space-4);
+}
+.hero__tagline-chip--stacked .hero__tagline-chip-mark {
+  align-items: center;
+  align-self: stretch;
+  height: auto;
+  gap: 4px;
+}
+.hero__tagline-chip--stacked .hero__tagline-chip-mark span { width: 4px; border-radius: 2px; }
+.hero__tagline-chip--stacked .hero__tagline-chip-mark span:nth-child(1),
+.hero__tagline-chip--stacked .hero__tagline-chip-mark span:nth-child(3) { height: 28px; }
+.hero__tagline-chip--stacked .hero__tagline-chip-mark span:nth-child(2) { height: 36px; }
+.hero__tagline-chip-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.hero__tagline-chip--stacked .hero__tagline-chip-pillars {
+  border-left: none;
+  padding-left: 0;
+}
+.hero__tagline-chip--stacked .hero__tagline-chip-text {
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  line-height: 1.3;
+}
+.hero__tagline-chip--stacked .hero__tagline-chip-pillars { white-space: nowrap; }
+@media (max-width: 480px) {
+  .hero__tagline-chip--stacked { width: fit-content; max-width: 100%; padding: var(--space-2) var(--space-4) var(--space-2) var(--space-3); gap: var(--space-2); }
+  .hero__tagline-chip--stacked .hero__tagline-chip-pillars { font-size: 10px; letter-spacing: 0.05em; }
+}
+@media (max-width: 359px) {
+  .hero__tagline-chip--stacked .hero__tagline-chip-pillars { white-space: normal; }
+}

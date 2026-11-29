@@ -128,4 +128,11 @@
   // Placeholder for future integration:
   // window.Calendly && Calendly.initInlineWidget({ url: 'https://calendly.com/iiibc/diagnostic', parentElement: document.getElementById('calendly-inline') });
 
+  /* ── 7. PRINT BUTTONS ────────────────────────────────── */
+  // Any element with data-print opens the browser's print dialog
+  // (print or save as PDF). Page print styles live in each page.
+  document.querySelectorAll('[data-print]').forEach(btn => {
+    btn.addEventListener('click', () => window.print());
+  });
+
 })();

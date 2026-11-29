@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Non-profit AI adoption research — IIIBC</title>
+  <meta name="description" content="Research on non-profit AI adoption: 147 graded sources and 32 cases show that money and skills slow adoption, while missing human review, testing, and disclosure make AI projects fail.">
+  <meta name="author" content="IIIBC">
+
+  <!-- Open Graph -->
+  <meta property="og:type"        content="article">
+  <meta property="og:url"         content="https://iiibc.com/non-ai-research/">
+  <meta property="og:title"       content="Non-profit AI adoption: Money and skills slow it down, missing safeguards make it fail">
+  <meta property="og:description" content="What 147 graded sources and 32 cases say about why non-profit AI succeeds or fails, and what leaders should do now.">
+  <meta property="og:image"       content="../assets/og-card.svg">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+
+  <style>
+    /* ── Research report page — tokens inherited from styles.css ── */
+    .report-cover {
+      background: var(--color-navy);
+      color: var(--color-white);
+      padding: var(--space-8) 0 var(--space-7);
+    }
+    .report-cover__eyebrow {
+      font-family: var(--font-mono);
+      font-size: var(--text-label);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-teal);
+      margin-bottom: var(--space-4);
+    }
+    .report-cover h1 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: var(--text-h1);
+      line-height: 1.15;
+      margin: 0 0 var(--space-4);
+      max-width: 26ch;
+      text-wrap: balance;
+    }
+    .report-cover__lede {
+      font-size: var(--text-body-lg);
+      line-height: 1.6;
+      color: rgba(255,255,255,0.78);
+      max-width: 62ch;
+      margin-bottom: var(--space-5);
+    }
+    .report-cover__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2) var(--space-5);
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      color: rgba(255,255,255,0.6);
+      padding-top: var(--space-4);
+      border-top: 1px solid rgba(255,255,255,0.12);
+    }
+    .report-cover__meta strong { color: var(--color-teal); font-weight: 500; }
+
+    /* Stat tiles */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-3);
+      margin: 0 0 var(--space-2);
+    }
+    .stat-tile {
+      background: var(--color-white);
+      border: 1px solid var(--color-feather);
+      border-top: 3px solid var(--color-blue);
+      border-radius: var(--radius-md);
+      padding: var(--space-3) var(--space-4) var(--space-4);
+    }
+    .stat-tile__value {
+      display: block;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 40px;
+      line-height: 1.1;
+      color: var(--color-navy);
+      margin-bottom: var(--space-1);
+    }
+    .stat-tile__label {
+      display: block;
+      font-size: var(--text-sm);
+      line-height: 1.45;
+      color: var(--color-ink);
+    }
+    .stat-source {
+      font-size: var(--text-sm);
+      line-height: 1.5;
+      color: var(--color-slate);
+      margin: var(--space-2) 0 var(--space-6);
+    }
+
+    /* Article body */
+    .report-body { padding: var(--space-7) 0 var(--space-8); }
+    .report-body__inner { max-width: 820px; }
+    .report-lead {
+      font-size: var(--text-body-lg);
+      line-height: 1.7;
+      color: var(--color-ink);
+      margin: 0 0 var(--space-6);
+      max-width: 70ch;
+    }
+    .report-sec { margin-bottom: var(--space-6); scroll-margin-top: 96px; }
+    .report-sec__marker {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: var(--text-label);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-blue);
+      margin-bottom: var(--space-2);
+    }
+    .report-sec h2 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: var(--text-h2);
+      color: var(--color-navy);
+      margin: 0 0 var(--space-3);
+      text-wrap: balance;
+    }
+    .report-sec h3 {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--text-h4);
+      color: var(--color-navy);
+      margin: var(--space-5) 0 var(--space-2);
+    }
+    .report-sec p {
+      font-size: var(--text-body);
+      line-height: 1.75;
+      color: var(--color-ink);
+      margin: 0 0 var(--space-3);
+      max-width: 70ch;
+    }
+    .report-sec a, .stat-source a { color: var(--color-blue); text-decoration: none; }
+    .report-sec a:hover, .stat-source a:hover { text-decoration: underline; }
+    .report-divider { height: 1px; background: var(--color-feather); border: 0; margin: var(--space-6) 0; }
+
+    /* Exhibits */
+    .exhibit { margin: var(--space-5) 0 var(--space-6); }
+    .exhibit__title {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--text-body);
+      color: var(--color-navy);
+      margin: 0 0 var(--space-2);
+    }
+    .exhibit__title span {
+      font-family: var(--font-mono);
+      font-size: var(--text-label);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-slate);
+      display: block;
+      margin-bottom: 2px;
+    }
+    .report-table { margin-top: 0; font-size: var(--text-sm); }
+    .report-table thead th:last-child { background: var(--color-navy); color: var(--color-white); }
+    .report-table thead th:first-child { width: auto; }
+    .comparison-table.report-table tbody td { color: var(--color-ink); }
+    @media (min-width: 769px) {
+      .comparison-table.report-table tbody td { padding: var(--space-2) var(--space-3); line-height: 1.55; }
+      .comparison-table.report-table thead th { padding: var(--space-3); }
+      .comparison-table.report-table tbody td:first-child { width: auto; }
+      .comparison-table.report-table tbody td:last-child { border-left: none; font-weight: 400; }
+    }
+    .report-sec .exhibit__title { margin: 0 0 var(--space-2); }
+    .report-table th { padding: var(--space-2) var(--space-3); }
+    .report-table .num { text-align: right; font-family: var(--font-mono); white-space: nowrap; }
+    .report-table th.num { font-family: var(--font-body); }
+    .report-table td a { color: var(--color-blue); text-decoration: none; }
+    .report-table td a:hover { text-decoration: underline; }
+    .report-sec .exhibit__source {
+      font-size: var(--text-sm);
+      line-height: 1.5;
+      color: var(--color-slate);
+      margin: var(--space-2) 0 0;
+      max-width: 70ch;
+    }
+
+    /* Lists */
+    .report-list {
+      margin: var(--space-3) 0 var(--space-4);
+      padding-left: var(--space-5);
+      max-width: 70ch;
+    }
+    .report-list li {
+      margin-bottom: var(--space-3);
+      color: var(--color-ink);
+      line-height: 1.7;
+    }
+    .report-list strong { font-weight: 600; color: var(--color-navy); }
+
+    /* Actions */
+    .action-list {
+      list-style: none;
+      counter-reset: act;
+      margin: var(--space-4) 0 0;
+      padding: 0;
+      max-width: 70ch;
+    }
+    .action-list li {
+      counter-increment: act;
+      position: relative;
+      padding: var(--space-3) 0 var(--space-3) 56px;
+      border-top: 1px solid var(--color-feather);
+      line-height: 1.7;
+      color: var(--color-ink);
+    }
+    .action-list li::before {
+      content: counter(act, decimal-leading-zero);
+      position: absolute;
+      left: 0;
+      top: var(--space-3);
+      font-family: var(--font-mono);
+      font-weight: 500;
+      color: var(--color-blue);
+    }
+    .action-list strong { color: var(--color-navy); }
+
+    /* Callout */
+    .report-callout {
+      background: var(--color-cloud);
+      border-left: 4px solid var(--color-blue);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: var(--space-4) var(--space-5);
+      margin: var(--space-4) 0 var(--space-5);
+      max-width: 70ch;
+    }
+    .report-callout__label {
+      display: block;
+      font-weight: 600;
+      font-size: var(--text-label);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-slate);
+      margin-bottom: var(--space-2);
+    }
+    .report-callout p { margin: 0; }
+
+    /* Closing CTA */
+    .report-cta {
+      background: var(--color-navy);
+      color: var(--color-white);
+      padding: var(--space-7) 0;
+    }
+    .report-cta__inner { max-width: 820px; }
+    .report-cta h2 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: var(--text-h2);
+      margin: 0 0 var(--space-3);
+      color: var(--color-white);
+    }
+    .report-cta p {
+      font-size: var(--text-body-lg);
+      line-height: 1.6;
+      color: rgba(255,255,255,0.78);
+      margin: 0 0 var(--space-3);
+      max-width: 62ch;
+    }
+    .report-cta__question {
+      border-left: 3px solid var(--color-teal);
+      padding-left: var(--space-3);
+      font-style: italic;
+    }
+    .report-cta__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3) var(--space-5);
+      margin-top: var(--space-4);
+    }
+    .report-cta__actions a.report-cta__mail { color: var(--color-teal); text-decoration: none; font-family: var(--font-mono); font-size: var(--text-sm); }
+    .report-cta__actions a.report-cta__mail:hover { text-decoration: underline; }
+
+    .report-cover__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2) var(--space-3);
+      margin-top: var(--space-4);
+    }
+    .report-cover__actions .btn { min-height: 44px; font-family: var(--font-body); cursor: pointer; }
+    .print-only { display: none; }
+    .cite { font-family: var(--font-mono); font-size: 0.62em; font-weight: 400; margin-left: 2px; letter-spacing: 0; white-space: normal; vertical-align: super; line-height: 0; }
+    .cite a { color: var(--color-slate) !important; text-decoration: none; white-space: nowrap; }
+    .cite a:hover { color: var(--color-blue) !important; text-decoration: underline; }
+
+    @media (max-width: 1024px) {
+      .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 768px) {
+      .report-table .num { text-align: left; }
+      .report-table tbody td:first-child { font-size: 15px; }
+    }
+    @media (max-width: 480px) {
+      .stat-row { grid-template-columns: 1fr; }
+      .stat-tile__value { font-size: 34px; }
+      .action-list li { padding-left: 44px; }
+    }
+
+    /* ── Print and save as PDF: one clean document, US Letter ── */
+    @page {
+      size: letter;
+      margin: 0.6in 0.65in 0.7in;
+      @bottom-left {
+        content: "IIIBC · Non-profit AI adoption research · November 2026";
+        font-family: 'Inter', sans-serif; font-size: 7.5pt; color: #64748B;
+      }
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: 'Inter', sans-serif; font-size: 7.5pt; color: #64748B;
+      }
+    }
+    @media print {
+      html { scroll-behavior: auto; }
+      body { background: #fff; font-size: 10pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      header, .skip-link, .footer, .report-cover__actions, .report-divider { display: none !important; }
+      .print-only { display: block; }
+      .container { max-width: none; padding: 0; }
+      a { color: var(--color-blue); }
+
+      /* Cover: ink-light, logo on white */
+      .report-cover { background: #fff; color: var(--color-navy); padding: 0 0 6mm; border-bottom: 2px solid var(--color-navy); }
+      .report-cover__logo { height: 24px; width: auto; margin-bottom: 8mm; }
+      .report-cover__eyebrow { color: var(--color-blue); margin-bottom: 3mm; }
+      .report-cover h1 { font-size: 22pt; max-width: none; color: var(--color-navy); }
+      .report-cover__lede { font-size: 11pt; color: var(--color-ink); margin-bottom: 4mm; max-width: none; }
+      .report-cover__meta { color: var(--color-slate); border-top-color: var(--color-feather); font-size: 8.5pt; }
+      .report-cover__meta strong { color: var(--color-blue); }
+
+      /* Body */
+      .report-body { padding: 6mm 0 0; }
+      .report-body__inner { max-width: none; }
+      .stat-row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3mm; }
+      .stat-tile { padding: 2.5mm 3mm 3mm; break-inside: avoid; }
+      .stat-tile__value { font-size: 22pt; }
+      .stat-tile__label { font-size: 8.5pt; }
+      .stat-source { font-size: 8pt; margin-bottom: 5mm; }
+      .report-lead { font-size: 11pt; line-height: 1.55; margin-bottom: 6mm; max-width: none; }
+      .report-sec { margin-bottom: 7mm; }
+      .report-sec h2 { font-size: 15pt; break-after: avoid; }
+      .report-sec h3 { break-after: avoid; }
+      .report-sec__marker { break-after: avoid; }
+      .report-sec p, .report-list li, .action-list li { font-size: 10pt; line-height: 1.55; max-width: none; orphans: 3; widows: 3; }
+      .report-list li, .action-list li { break-inside: avoid; }
+      .action-list li { padding: 2.5mm 0 2.5mm 12mm; }
+      .action-list li::before { top: 2.5mm; }
+
+      /* Exhibits: full tables, not the mobile card layout */
+      .exhibit { margin: 4mm 0 5mm; break-inside: avoid; }
+      .exhibit__title { break-after: avoid; break-inside: avoid; }
+      .comparison-table { display: table !important; width: 100%; border-collapse: collapse; margin: 0; }
+      .comparison-table thead { position: static !important; display: table-header-group !important; }
+      .comparison-table tbody { display: table-row-group !important; }
+      .comparison-table tbody tr { display: table-row !important; padding: 0; margin: 0; border: 0; border-bottom: 1px solid var(--color-feather); border-radius: 0; box-shadow: none; break-inside: avoid; }
+      .comparison-table tbody tr:nth-child(even) { background: var(--color-cloud) !important; }
+      .comparison-table thead th { padding: 1.8mm 2.5mm !important; font-size: 8.5pt; }
+      .comparison-table.report-table tbody td,
+      .comparison-table tbody td { display: table-cell !important; width: auto !important; padding: 1.6mm 2.5mm !important; border: 0 !important; font-size: 8.5pt !important; line-height: 1.4 !important; font-family: var(--font-body); font-weight: 400; color: var(--color-ink); }
+      .comparison-table tbody td:first-child { font-weight: 600 !important; font-size: 8.5pt !important; color: var(--color-navy); }
+      .comparison-table tbody td::before { content: none !important; }
+      .comparison-table.report-table tbody td.num { text-align: right; font-family: var(--font-mono) !important; white-space: nowrap; }
+      .report-sec .exhibit__source { font-size: 8pt; break-before: avoid; }
+
+      /* Sources: show where each link goes on paper */
+      #sources .report-list a::after { content: " " attr(href); font-size: 7.5pt; color: var(--color-slate); word-break: break-all; }
+
+      /* Closing CTA: light box instead of a navy band */
+      .report-cta { background: #fff; color: var(--color-ink); padding: 0; break-inside: avoid; }
+      .report-cta__inner { max-width: none; border: 1px solid var(--color-feather); border-left: 4px solid var(--color-blue); padding: 5mm 6mm; }
+      .report-cta h2 { color: var(--color-navy); font-size: 14pt; }
+      .report-cta p { color: var(--color-ink); font-size: 10pt; max-width: none; }
+      .report-cta__actions .btn { display: inline; background: none; color: var(--color-navy); border: 0; padding: 0; height: auto; min-height: 0; font-weight: 600; }
+      .report-cta__actions .btn::after { content: ": cal.com/iii-bc-zwbptm"; font-weight: 400; font-family: var(--font-mono); font-size: 9pt; }
+      .report-cta__actions a.report-cta__mail { color: var(--color-blue); }
+    }
+  </style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header>
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="container nav__inner">
+      <a href="../index.html" class="nav__logo" aria-label="IIIBC — Beyond Cognition · Home">
+        <img src="../assets/logo.svg" alt="IIIBC — Beyond Cognition" width="160" height="28">
+      </a>
+      <ul class="nav__links" role="list">
+        <li><a href="../index.html#services">Services</a></li>
+        <li><a href="../index.html#segments">Who we serve</a></li>
+        <li><a href="../index.html#why-iiibc">Why IIIBC</a></li>
+        <li><a href="../index.html#digest">Digest</a></li>
+      </ul>
+      <div class="nav__actions">
+        <a href="../index.html#diagnostic" class="btn btn--primary">Book the diagnostic</a>
+      </div>
+      <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav__mobile" id="mobile-nav" role="menu">
+      <a href="../index.html#services"  role="menuitem">Services</a>
+      <a href="../index.html#segments"  role="menuitem">Who we serve</a>
+      <a href="../index.html#why-iiibc" role="menuitem">Why IIIBC</a>
+      <a href="../index.html#digest"    role="menuitem">Digest</a>
+      <a href="../index.html#diagnostic" class="btn btn--primary" style="margin-top:8px;justify-content:center;">Book the diagnostic</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- REPORT COVER -->
+<section class="report-cover" aria-labelledby="report-title">
+  <div class="container">
+    <img class="print-only report-cover__logo" src="../assets/logo.svg" alt="IIIBC — Beyond Cognition" width="160" height="28">
+    <div class="report-cover__eyebrow">IIIBC research · Non-profit AI adoption</div>
+    <h1 id="report-title">Non-profit AI adoption: Money and skills slow it down, missing safeguards make it fail</h1>
+    <p class="report-cover__lede">For executive directors and boards deciding how their organization should use AI. We reviewed 147 graded sources and 32 cases to find what holds non-profits back and what separates success from failure.</p>
+    <div class="report-cover__meta">
+      <span><strong>Published:</strong> November 27, 2026</span>
+      <span><strong>Evidence:</strong> 147 sources · 32 cases</span>
+      <span><strong>Window:</strong> January 2023 to November 2026</span>
+    </div>
+    <div class="report-cover__actions">
+      <a href="non-profit-ai-adoption-research.pdf" class="btn btn--ghost-white" download>Download PDF</a>
+      <button type="button" class="btn btn--ghost-white" data-print>Print this report</button>
+      <a href="abstract.html" class="btn btn--ghost-white">Read the one-page abstract</a>
+      <a href="evidence.html" class="btn btn--ghost-white">See the evidence for every figure</a>
+    </div>
+  </div>
+</section>
+
+<!-- REPORT BODY -->
+<article class="report-body">
+  <div class="container report-body__inner">
+
+    <div class="stat-row" role="list" aria-label="Headline figures">
+      <div class="stat-tile" role="listitem"><span class="stat-tile__value">4%</span><span class="stat-tile__label">of non-profit staff and executives call AI fully integrated</span></div>
+      <div class="stat-tile" role="listitem"><span class="stat-tile__value">53%</span><span class="stat-tile__label">report staff using AI tools outside approved channels</span></div>
+      <div class="stat-tile" role="listitem"><span class="stat-tile__value">38%</span><span class="stat-tile__label">of executives have written guidance on safe AI use</span></div>
+      <div class="stat-tile" role="listitem"><span class="stat-tile__value">90%</span><span class="stat-tile__label">of foundations give grantees no AI implementation support</span></div>
+    </div>
+    <p class="stat-source">Sources: <a href="https://content.nten.org/wp-content/uploads/2026/09/2026-State-of-Nonprofit-AI.pdf" target="_blank" rel="noopener noreferrer">NTEN and The Bridgespan Group, <em>2026 State of Nonprofit AI</em></a>, September 2026 (917 staff and executives; executive items, 404). <a href="https://cep.org/wp-content/uploads/2025/09/CEP_AI_Layout_FINAL.pdf" target="_blank" rel="noopener noreferrer">Center for Effective Philanthropy, <em>AI With Purpose</em></a>, September 2025 (209 foundation leaders).<sup class="cite" data-claims="C-001 C-002 C-003 C-006 C-007 C-031 C-033">[<a href="evidence.html#C-001">C-001–C-003</a>, <a href="evidence.html#C-006">C-006–C-007</a>, <a href="evidence.html#C-031">C-031</a>, <a href="evidence.html#C-033">C-033</a>]</sup></p>
+
+    <p class="report-lead">Almost every non-profit now uses AI, but very few have built it into how they work. Non-profits blame money, skills, and privacy fears, and the surveys back them up. The cases show something different: what decides whether AI goes well is whether people check its output, test it before scaling it, and tell the people it affects. Nine of the 10 measured successes kept a person reviewing the output and tested the tool first. Eleven of the 13 failures skipped telling or asking the people affected. Leaders should write those three safeguards down before they buy more tools.<sup class="cite" data-claims="I-008 I-010 I-013 I-014 I-023">[<a href="evidence.html#I-008">I-008</a>, <a href="evidence.html#I-010">I-010</a>, <a href="evidence.html#I-013">I-013–I-014</a>, <a href="evidence.html#I-023">I-023</a>]</sup></p>
+
+    <!-- 1 -->
+    <section class="report-sec" id="use">
+      <span class="report-sec__marker">01 · Adoption</span>
+      <h2>Use is common, but almost no one has built AI into how they work</h2>
+      <p>Every grade-A survey that measures full integration puts it between 4 and 9 percent (Exhibit 1). In the NTEN and Bridgespan survey of 917 non-profit staff and executives, fielded from late April to mid-June 2026, 4 percent call AI fully integrated, 33 percent run organized pilots, and 37 percent use AI only informally or individually. The UK Charity Digital Skills Report 2026 found 4 percent of 807 charities using AI strategically.<sup class="cite" data-claims="C-001 C-003 C-004 C-005 C-023 C-024 C-038 C-040">[<a href="evidence.html#C-001">C-001</a>, <a href="evidence.html#C-003">C-003–C-005</a>, <a href="evidence.html#C-023">C-023–C-024</a>, <a href="evidence.html#C-038">C-038</a>, <a href="evidence.html#C-040">C-040</a>]</sup></p>
+      <p>Use runs ahead of rules. In the same survey, 53 percent of respondents report shadow AI use, meaning staff using AI tools outside approved channels. Only 38 percent of executives say written guidance on safe use is in place, and only 24 percent say their data is organized enough to support AI. We read this as an operating gap, not a technology gap: staff already have the tools, but no one has decided how the organization should use them.<sup class="cite" data-claims="C-006 C-007 C-008">[<a href="evidence.html#C-006">C-006–C-008</a>]</sup></p>
+
+      <div class="exhibit">
+        <p class="exhibit__title"><span>Exhibit 1</span>Full integration is rare in every grade-A survey</p>
+        <table class="comparison-table report-table">
+          <thead>
+            <tr><th scope="col">Survey</th><th scope="col">Population</th><th scope="col" class="num">Sample</th><th scope="col">Measure</th><th scope="col" class="num">Result</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-label="Survey">NTEN and Bridgespan, 2026</td><td data-label="Population">US-led non-profit staff and executives</td><td data-label="Sample" class="num">917</td><td data-label="Measure">AI fully integrated</td><td data-label="Result" class="num">4%</td></tr>
+            <tr><td data-label="Survey">Charity Digital Skills Report, 2026</td><td data-label="Population">UK charities</td><td data-label="Sample" class="num">807</td><td data-label="Measure">Strategic AI use</td><td data-label="Result" class="num">4%</td></tr>
+            <tr><td data-label="Survey">Humanitarian Leadership Academy, 2025</td><td data-label="Population">Humanitarian workers, 144 countries</td><td data-label="Sample" class="num">2,539</td><td data-label="Measure">AI widely integrated</td><td data-label="Result" class="num">8%</td></tr>
+            <tr><td data-label="Survey">Humanitarian Leadership Academy, January 2026</td><td data-label="Population">Humanitarian practitioners</td><td data-label="Sample" class="num">1,729</td><td data-label="Measure">AI widely integrated</td><td data-label="Result" class="num">9%</td></tr>
+          </tbody>
+        </table>
+        <p class="exhibit__source">Sources: NTEN and Bridgespan, September 2026; Charity Digital Skills Report, July 2026; Humanitarian Leadership Academy and Data Friendly Space, August 2025 and March 2026. All self-reported; each survey defines "integrated" differently.<sup class="cite" data-claims="C-001 C-003 C-023 C-024 C-037 C-038 C-039 C-040">[<a href="evidence.html#C-001">C-001</a>, <a href="evidence.html#C-003">C-003</a>, <a href="evidence.html#C-023">C-023–C-024</a>, <a href="evidence.html#C-037">C-037–C-040</a>]</sup></p>
+      </div>
+    </section>
+
+    <hr class="report-divider">
+
+    <!-- 2 -->
+    <section class="report-sec" id="barriers">
+      <span class="report-sec__marker">02 · Barriers</span>
+      <h2>Privacy fears, skills, and money slow adoption, and small organizations fall furthest behind</h2>
+      <p>Privacy and security top the list of major barriers. Among the 404 executives in the NTEN and Bridgespan survey, 55 percent call data, privacy, or security concerns a major barrier, ahead of every other factor (Exhibit 2). The Center for Effective Philanthropy (CEP) found the same concern at 67 percent of 451 US non-profits in April and May 2025.<sup class="cite" data-claims="C-002 C-009 C-028 C-029">[<a href="evidence.html#C-002">C-002</a>, <a href="evidence.html#C-009">C-009</a>, <a href="evidence.html#C-028">C-028–C-029</a>]</sup></p>
+      <p>Skills come next. In CEP's survey, 62 percent of non-profits say none or only a few of their staff understand AI well. In the UK, the share of charities naming limited skills as a barrier rose from 43 percent in 2025 to 56 percent in 2026. Money is the most widely felt constraint: 79 percent of NTEN and Bridgespan executives call cost a major or partial barrier, 57 percent have no AI budget, and 41 percent spent under $5,000 on AI in 2025.<sup class="cite" data-claims="C-015 C-018 C-019 C-025 C-030">[<a href="evidence.html#C-015">C-015</a>, <a href="evidence.html#C-018">C-018–C-019</a>, <a href="evidence.html#C-025">C-025</a>, <a href="evidence.html#C-030">C-030</a>]</sup></p>
+      <p>Size widens every gap. Written AI guidance is in place at 27 percent of organizations with budgets under $10 million, against 56 percent of larger ones. In Imagine Canada's 2025 survey, 5 percent of organizations with income under $500,000 have an AI policy, against 40 percent of those over $25 million. Its regression analysis of 963 organizations adds a useful distinction: staff time and knowledge predict whether an organization starts using AI, while funding predicts how far use spreads. Small organizations need rules and skills first; money matters more later.<sup class="cite" data-claims="C-020 C-034 C-036">[<a href="evidence.html#C-020">C-020</a>, <a href="evidence.html#C-034">C-034</a>, <a href="evidence.html#C-036">C-036</a>]</sup></p>
+
+      <div class="exhibit">
+        <p class="exhibit__title"><span>Exhibit 2</span>Privacy is the barrier executives most often call major</p>
+        <table class="comparison-table report-table">
+          <thead>
+            <tr><th scope="col">Barrier</th><th scope="col" class="num">Major barrier</th><th scope="col" class="num">Somewhat a barrier</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-label="Barrier">Data, privacy, or security concerns</td><td data-label="Major barrier" class="num">55%</td><td data-label="Somewhat a barrier" class="num">36%</td></tr>
+            <tr><td data-label="Barrier">Staff capacity or time to learn</td><td data-label="Major barrier" class="num">34%</td><td data-label="Somewhat a barrier" class="num">51%</td></tr>
+            <tr><td data-label="Barrier">Trust or equity with communities served</td><td data-label="Major barrier" class="num">32%</td><td data-label="Somewhat a barrier" class="num">n/a</td></tr>
+            <tr><td data-label="Barrier">Limited understanding of use cases</td><td data-label="Major barrier" class="num">30%</td><td data-label="Somewhat a barrier" class="num">49%</td></tr>
+            <tr><td data-label="Barrier">Concern about biased outcomes</td><td data-label="Major barrier" class="num">29%</td><td data-label="Somewhat a barrier" class="num">n/a</td></tr>
+            <tr><td data-label="Barrier">Cost or funding constraints</td><td data-label="Major barrier" class="num">27%</td><td data-label="Somewhat a barrier" class="num">52%</td></tr>
+            <tr><td data-label="Barrier">Low confidence in output quality</td><td data-label="Major barrier" class="num">20%</td><td data-label="Somewhat a barrier" class="num">57%</td></tr>
+            <tr><td data-label="Barrier">Lack of leadership alignment</td><td data-label="Major barrier" class="num">16%</td><td data-label="Somewhat a barrier" class="num">n/a</td></tr>
+          </tbody>
+        </table>
+        <p class="exhibit__source">Source: <a href="https://content.nten.org/wp-content/uploads/2026/09/2026-State-of-Nonprofit-AI.pdf" target="_blank" rel="noopener noreferrer">NTEN and The Bridgespan Group, September 2026</a>, 404 non-profit executives, fielded late April to mid-June 2026. "n/a" marks values we didn't extract.<sup class="cite" data-claims="C-009 C-010 C-011 C-012 C-013 C-014 C-016 C-017">[<a href="evidence.html#C-009">C-009–C-014</a>, <a href="evidence.html#C-016">C-016–C-017</a>]</sup></p>
+      </div>
+
+      <h3>AI policy rates depend on who you ask</h3>
+      <p>Policy rates range from 10 percent to 38 percent across grade-A surveys (Exhibit 3). Question wording, survey year, organization size, and sample explain most of the spread, so we don't average them. Every survey agrees on the direction: most non-profits use AI without written rules.<sup class="cite" data-claims="C-007 C-026 C-035 C-041 C-043 C-045">[<a href="evidence.html#C-007">C-007</a>, <a href="evidence.html#C-026">C-026</a>, <a href="evidence.html#C-035">C-035</a>, <a href="evidence.html#C-041">C-041</a>, <a href="evidence.html#C-043">C-043</a>, <a href="evidence.html#C-045">C-045</a>]</sup></p>
+
+      <div class="exhibit">
+        <p class="exhibit__title"><span>Exhibit 3</span>One in 10 to four in 10 non-profits have AI rules, depending on the survey</p>
+        <table class="comparison-table report-table">
+          <thead>
+            <tr><th scope="col">Survey</th><th scope="col">Population</th><th scope="col" class="num">Sample</th><th scope="col">Date</th><th scope="col">Result</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-label="Survey"><a href="https://imaginecanada.ca/sites/default/files/the-state-of-ai-adoption-in-canadian-nonprofits-en.pdf" target="_blank" rel="noopener noreferrer">Imagine Canada</a></td><td data-label="Population">Canadian charities and non-profits</td><td data-label="Sample" class="num">963</td><td data-label="Date">Summer 2025</td><td data-label="Result">10% formal policy</td></tr>
+            <tr><td data-label="Survey"><a href="https://fsae.memberclicks.net/assets/docs/AI-in-Associations-Report.pdf" target="_blank" rel="noopener noreferrer">Association Societies Alliance</a></td><td data-label="Population">US association professionals</td><td data-label="Sample" class="num">305</td><td data-label="Date">November 2024</td><td data-label="Result">13% AI policy</td></tr>
+            <tr><td data-label="Survey"><a href="https://www.infoxchange.org/sites/default/files/infoxchanges_2025_digital_technology_in_the_not-for-profit_sector_report.pdf" target="_blank" rel="noopener noreferrer">Infoxchange</a></td><td data-label="Population">Australian and New Zealand not-for-profits</td><td data-label="Sample" class="num">824</td><td data-label="Date">November 2025</td><td data-label="Result">14% policy or guideline</td></tr>
+            <tr><td data-label="Survey"><a href="https://charitydigitalskills.co.uk/report/detailed-findings/artificial-intelligence/" target="_blank" rel="noopener noreferrer">Charity Digital Skills Report</a></td><td data-label="Population">UK charities</td><td data-label="Sample" class="num">807</td><td data-label="Date">2026</td><td data-label="Result">18% formal policy</td></tr>
+            <tr><td data-label="Survey"><a href="https://www.humanitarianleadershipacademy.org/wp-content/uploads/2026/03/Final-Humanitarian-AI-January-2026-pulse-survey-research-briefing-note-1.pdf" target="_blank" rel="noopener noreferrer">Humanitarian Leadership Academy</a></td><td data-label="Population">Humanitarian practitioners (individuals, self-selected)</td><td data-label="Sample" class="num">1,729</td><td data-label="Date">January 2026</td><td data-label="Result">23% report a formal policy (local 13%, international 31%)</td></tr>
+            <tr><td data-label="Survey"><a href="https://content.nten.org/wp-content/uploads/2026/09/2026-State-of-Nonprofit-AI.pdf" target="_blank" rel="noopener noreferrer">NTEN and Bridgespan</a></td><td data-label="Population">Non-profit executives</td><td data-label="Sample" class="num">404</td><td data-label="Date">2026</td><td data-label="Result">38% written guidance in place</td></tr>
+          </tbody>
+        </table>
+        <p class="exhibit__source">Sources linked in the table. Each survey asks a different question, so compare directions, not exact rates.<sup class="cite" data-claims="C-002 C-007 C-023 C-026 C-034 C-035 C-039 C-041 C-042 C-043 C-044 C-045">[<a href="evidence.html#C-002">C-002</a>, <a href="evidence.html#C-007">C-007</a>, <a href="evidence.html#C-023">C-023</a>, <a href="evidence.html#C-026">C-026</a>, <a href="evidence.html#C-034">C-034–C-035</a>, <a href="evidence.html#C-039">C-039</a>, <a href="evidence.html#C-041">C-041–C-045</a>]</sup></p>
+      </div>
+    </section>
+
+    <hr class="report-divider">
+
+    <!-- 3 -->
+    <section class="report-sec" id="funders">
+      <span class="report-sec__marker">03 · Funding</span>
+      <h2>Funders are largely absent</h2>
+      <p>Funders are the least engaged party. In CEP's 2025 survey, 90 percent of 209 foundation leaders say they give no AI implementation support to any grantee, and 83 percent of non-profits say none of their funders have talked with them about AI. In the 2026 NTEN and Bridgespan survey, 63 percent of executives received no AI-specific funding in any form. The share of UK charities receiving digital funding from trusts and foundations fell from 30 percent to 17 percent in a year.<sup class="cite" data-claims="C-021 C-027 C-031 C-032 C-033">[<a href="evidence.html#C-021">C-021</a>, <a href="evidence.html#C-027">C-027</a>, <a href="evidence.html#C-031">C-031–C-033</a>]</sup></p>
+      <p>Large new philanthropic money for AI mostly goes elsewhere. The Humanity AI coalition of 10 foundations <a href="https://www.macfound.org/press/press-releases/humanity-ai-commits-500-million-to-build-a-people-centered-future-for-ai" target="_blank" rel="noopener noreferrer">committed $500 million over five years</a> in October 2025, mainly to public-interest AI and governance, not to non-profits' own adoption. Where restricted AI grants do reach non-profits, executives report they go mostly to infrastructure (54 percent), then training (24 percent) and governance (10 percent).<sup class="cite" data-claims="C-022 C-046">[<a href="evidence.html#C-022">C-022</a>, <a href="evidence.html#C-046">C-046</a>]</sup></p>
+      <p>We think this is the widest open gap in the sector: non-profits need a plan a funder can back, and funders lack the confidence to judge one. In Project Evident's March 2025 study of 38 AI-active foundations, as reported by the Chronicle of Philanthropy, nearly two-thirds of program officers said they lack confidence assessing AI proposals. An organization that brings a costed plan with risk controls will stand out.<sup class="cite" data-claims="C-047 C-075">[<a href="evidence.html#C-047">C-047</a>, <a href="evidence.html#C-075">C-075</a>]</sup></p>
+    </section>
+
+    <hr class="report-divider">
+
+    <!-- 4 -->
+    <section class="report-sec" id="successes">
+      <span class="report-sec__marker">04 · Successes</span>
+      <h2>Successes share two habits: A person reviews the output, and the tool is tested before it scales</h2>
+      <p>Nine of the 10 measured successes kept a person between the AI and the final output. Nine tested the tool against a baseline or a control group before scaling it (Exhibit 4). The cases rarely credit leadership sponsorship or funding. Safeguards and measurement did the work.<sup class="cite" data-claims="I-008 I-013 I-014">[<a href="evidence.html#I-008">I-008</a>, <a href="evidence.html#I-013">I-013–I-014</a>]</sup></p>
+      <p>The clearest examples come from think tanks, associations, and convening organizations:</p>
+      <ul class="report-list">
+        <li><strong>International Conference on Learning Representations (ICLR), a convening non-profit.</strong> It ran a randomized trial across about 45,000 peer reviews in its 2025 cycle. About one in four reviewers who got AI feedback revised their reviews, and blinded raters judged quality improved in 89 percent of cases. Acceptance rates didn't change. The AI only advised; reviewers decided (<a href="https://blog.iclr.cc/2025/04/15/leveraging-llm-feedback-to-enhance-review-quality/" target="_blank" rel="noopener noreferrer">ICLR, April 2025</a>).<sup class="cite" data-claims="C-052 C-053 C-054">[<a href="evidence.html#C-052">C-052–C-054</a>]</sup></li>
+        <li><strong>Pew Research Center, a Washington, DC think tank.</strong> It checked AI coding of open-ended survey answers against 1,200 answers coded by people before using it, and reached 89 percent agreement. It publishes an AI-use policy, bars respondents' personal data from public AI tools, and discloses AI use in its methods (<a href="https://www.pewresearch.org/decoded/2024/08/27/how-pew-research-center-is-and-is-not-using-large-language-models-in-our-work/" target="_blank" rel="noopener noreferrer">Pew Research Center</a>).<sup class="cite" data-claims="C-055 C-070">[<a href="evidence.html#C-055">C-055</a>, <a href="evidence.html#C-070">C-070</a>]</sup></li>
+        <li><strong>Association for the Advancement of Artificial Intelligence (AAAI), an association.</strong> It added one labeled AI review for each of 22,977 submitted papers, at under $1 per paper, without replacing any human reviewer. Of 5,834 survey responses, 53.9 percent found the AI reviews useful, against 20.2 percent who didn't (<a href="https://aaai.org/aaai-launches-ai-powered-peer-review-assessment-system/" target="_blank" rel="noopener noreferrer">AAAI</a>).<sup class="cite" data-claims="C-056 C-057 C-071 C-072">[<a href="evidence.html#C-056">C-056–C-057</a>, <a href="evidence.html#C-071">C-071–C-072</a>]</sup></li>
+        <li><strong>Citizens Advice, a UK advice service.</strong> Its SORT assistant drafts answers to advisers' questions, and a supervisor approves each one. Supervisor time per query fell from 10 minutes to four (<a href="https://www.computing.co.uk/interview/2025/why-citizens-advice-built-a-chatbot" target="_blank" rel="noopener noreferrer">Computing, 2025</a>).<sup class="cite" data-claims="C-058">[<a href="evidence.html#C-058">C-058</a>]</sup></li>
+        <li><strong>MIT Solve, a convening and fellowship program.</strong> AI screening cut first-round review of 2,901 applications from about 24 working days to about 10. A human audit agreed with 70 of 80 AI decisions (<a href="https://solve.mit.edu/articles/how-ai-helped-us-screen-applications-in-half-the-time" target="_blank" rel="noopener noreferrer">MIT Solve</a>).<sup class="cite" data-claims="C-059 C-060 C-073">[<a href="evidence.html#C-059">C-059–C-060</a>, <a href="evidence.html#C-073">C-073</a>]</sup></li>
+      </ul>
+      <p>Most success evidence is self-reported. Only ICLR's trial and an outside survey of Digital Green's farmer chatbot rest on independent measurement, so treat outcome sizes as indicative. The full list is in the <a href="#cases">case library</a>.</p>
+
+      <div class="exhibit">
+        <p class="exhibit__title"><span>Exhibit 4</span>Successes rely on human review and testing; failures skip disclosure and consent</p>
+        <table class="comparison-table report-table">
+          <thead>
+            <tr><th scope="col">Condition</th><th scope="col" class="num">Credited in successes (of 10)</th><th scope="col" class="num">Missing or a cause in failures (of 13)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-label="Condition">Human review and safeguards</td><td data-label="Credited in successes (of 10)" class="num">9</td><td data-label="Missing or a cause in failures (of 13)" class="num">7</td></tr>
+            <tr><td data-label="Condition">Scoped test with metrics before scaling</td><td data-label="Credited in successes (of 10)" class="num">9</td><td data-label="Missing or a cause in failures (of 13)" class="num">3</td></tr>
+            <tr><td data-label="Condition">Disclosure, consent, and consultation</td><td data-label="Credited in successes (of 10)" class="num">4</td><td data-label="Missing or a cause in failures (of 13)" class="num">11</td></tr>
+            <tr><td data-label="Condition">Data rules and AI policy</td><td data-label="Credited in successes (of 10)" class="num">4</td><td data-label="Missing or a cause in failures (of 13)" class="num">6</td></tr>
+            <tr><td data-label="Condition">Leadership and mission fit</td><td data-label="Credited in successes (of 10)" class="num">1</td><td data-label="Missing or a cause in failures (of 13)" class="num">4</td></tr>
+            <tr><td data-label="Condition">Skills and training</td><td data-label="Credited in successes (of 10)" class="num">3</td><td data-label="Missing or a cause in failures (of 13)" class="num">1</td></tr>
+            <tr><td data-label="Condition">Funding</td><td data-label="Credited in successes (of 10)" class="num">2</td><td data-label="Missing or a cause in failures (of 13)" class="num">1</td></tr>
+            <tr><td data-label="Condition">Technology infrastructure</td><td data-label="Credited in successes (of 10)" class="num">1</td><td data-label="Missing or a cause in failures (of 13)" class="num">1</td></tr>
+          </tbody>
+        </table>
+        <p class="exhibit__source">Source: IIIBC case library, November 2026. Counts are cases, not survey respondents; one case can carry several conditions. Failures are the 13 non-profit pitfalls; the four adjacent cases are excluded.<sup class="cite" data-claims="I-008 I-010 I-011 I-013 I-014 I-015 I-016 I-017 I-018 I-019 I-020 I-021 I-022 I-023 I-024 I-025 I-026 I-027 I-028">[<a href="evidence.html#I-008">I-008</a>, <a href="evidence.html#I-010">I-010–I-011</a>, <a href="evidence.html#I-013">I-013–I-028</a>]</sup></p>
+      </div>
+    </section>
+
+    <hr class="report-divider">
+
+    <!-- 5 -->
+    <section class="report-sec" id="failures">
+      <span class="report-sec__marker">05 · Failures</span>
+      <h2>Failures share one blind spot: The people affected weren't told or asked</h2>
+      <p>In 11 of the 13 non-profit failures, the people affected weren't told about the AI use, didn't consent to it, or weren't consulted before it. Surveys rarely name this as a barrier, but it appears in more failures than any other cause. The pattern runs across every function:<sup class="cite" data-claims="I-010 I-023">[<a href="evidence.html#I-010">I-010</a>, <a href="evidence.html#I-023">I-023</a>]</sup></p>
+      <ul class="report-list">
+        <li><strong>Programs.</strong> The National Eating Disorders Association took its "Tessa" chatbot offline on May 30, 2023, after users reported it advised counting calories and restricting their diet. Koko sent about 4,000 people replies partly written by AI, marked only with a short note, and drew criticism for testing on vulnerable people without informed consent.<sup class="cite" data-claims="C-066">[<a href="evidence.html#C-066">C-066</a>]</sup></li>
+        <li><strong>Data.</strong> Crisis Text Line announced on January 31, 2022, that it had ended data sharing with its for-profit spinoff Loris.ai, after public criticism that people in crisis couldn't meaningfully consent. It predates our window, but it's still the precedent most often cited.</li>
+        <li><strong>Fundraising and campaigns.</strong> Charity Right's unlabeled AI images of children led viewers to suspect fraud, and by its own figures its team photos drew more clicks per impression than the AI images.<sup class="cite" data-claims="C-067">[<a href="evidence.html#C-067">C-067</a>]</sup> Amnesty International and Plan International Netherlands withdrew or revised AI imagery after criticism.</li>
+        <li><strong>Community and governance.</strong> NaNoWriMo's September 2024 AI statement, issued without consulting its community, led to resignations and lost support before the organization closed in 2025. Seattle Worldcon 2025 vetted proposed panelists with ChatGPT without telling them, then re-vetted everyone by hand after resignations.</li>
+        <li><strong>Publications.</strong> The Chicago Sun-Times, owned by the non-profit Chicago Public Media, printed an AI-generated summer reading list of books that don't exist on May 18, 2025. In 2026, consulting firms withdrew published reports with AI-invented citations. For think tanks and associations whose product is credible research, this is the most transferable risk.</li>
+      </ul>
+      <p>Public opinion explains why disclosure matters. In Independent Sector's July 2026 trust report, based on 3,000 US adults surveyed April 3–20, 2026, 37 percent would trust a non-profit they support less if it used gen AI widely, and 22 percent would trust it more. In a YouGov survey of 1,291 US adults fielded August 20–21, 2026, 55 percent called fictional AI stories or images of the people a charity helps unacceptable.<sup class="cite" data-claims="C-048 C-049 C-050 C-051">[<a href="evidence.html#C-048">C-048–C-051</a>]</sup></p>
+      <p>Missing human review drives severity. Both high-severity non-profit cases, NEDA's chatbot and a pending lawsuit alleging that Sharp HealthCare recorded patients with an AI scribe without consent, involved vulnerable people and no human check or consent.</p>
+    </section>
+
+    <hr class="report-divider">
+
+    <!-- ACTIONS -->
+    <section class="report-sec" id="actions">
+      <span class="report-sec__marker">What to do</span>
+      <h2>What leaders should do now</h2>
+      <p>Each action answers one finding above. None needs new technology.</p>
+      <ol class="action-list">
+        <li><strong>Publish a short AI-use rule before you buy more tools.</strong> Name what data may go into AI tools, which uses need human review, and who owns AI decisions. Your staff likely already use the tools: 53 percent of survey respondents report shadow use.<sup class="cite" data-claims="C-006">[<a href="evidence.html#C-006">C-006</a>]</sup></li>
+        <li><strong>Tell and ask the people affected.</strong> Disclose AI use in content, campaigns, and services, and consult members, beneficiaries, and donors before AI touches them. This was the most common failure in the cases.</li>
+        <li><strong>Keep a person between the AI and anything that leaves the building.</strong> Review every published citation, every message to a vulnerable person, and every decision about an applicant.</li>
+        <li><strong>Test one use against a baseline before you scale it.</strong> Set a metric, such as time saved, error rate, or agreement with experts, and run a scoped pilot. Nine of the 10 successes did this.<sup class="cite" data-claims="I-008 I-014">[<a href="evidence.html#I-008">I-008</a>, <a href="evidence.html#I-014">I-014</a>]</sup></li>
+        <li><strong>Take a fundable plan to your funders.</strong> With 83 percent of non-profits never asked about AI by a funder, organizations that bring a costed plan with risk controls will stand out.<sup class="cite" data-claims="C-032">[<a href="evidence.html#C-032">C-032</a>]</sup></li>
+      </ol>
+    </section>
+
+    <hr class="report-divider">
+
+    <!-- CASE LIBRARY -->
+    <section class="report-sec" id="cases">
+      <span class="report-sec__marker">Case library</span>
+      <h2>Thirty-two cases, each traced to a public source</h2>
+      <p>A success needs a named organization, AI in regular use for at least six months or across a team, a measured result against a baseline, and grade-A or grade-B evidence. Cases that meet the first two tests on weaker evidence are listed as promising. A pitfall is a case where AI use led to harm, a public withdrawal, legal or regulatory action, a data incident, documented reputational damage, or an abandoned project.<sup class="cite" data-claims="I-007 I-008 I-009 I-010 I-011">[<a href="evidence.html#I-007">I-007–I-011</a>]</sup></p>
+
+      <div class="exhibit">
+        <p class="exhibit__title"><span>Exhibit 5</span>Ten successes: Each kept people in control and measured the result</p>
+        <table class="comparison-table report-table">
+          <thead>
+            <tr><th scope="col">Organization</th><th scope="col">What the AI did</th><th scope="col">Reported result</th><th scope="col">Grade</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-label="Organization"><a href="https://www.computing.co.uk/interview/2025/why-citizens-advice-built-a-chatbot" target="_blank" rel="noopener noreferrer">Citizens Advice (UK)</a></td><td data-label="What the AI did">Drafts answers to advisers' questions; a supervisor approves each</td><td data-label="Reported result">Supervisor time per query fell from 10 to 4 minutes<sup class="cite" data-claims="C-058">[<a href="evidence.html#C-058">C-058</a>]</sup></td><td data-label="Grade">B</td></tr>
+            <tr><td data-label="Organization"><a href="https://www.pewresearch.org/methods/2026/08/27/bogus-respondents-methodology/" target="_blank" rel="noopener noreferrer">Pew Research Center (US)</a></td><td data-label="What the AI did">Codes open-ended survey answers</td><td data-label="Reported result">89% agreement with 1,200 human-coded answers<sup class="cite" data-claims="C-055 C-070">[<a href="evidence.html#C-055">C-055</a>, <a href="evidence.html#C-070">C-070</a>]</sup></td><td data-label="Grade">A</td></tr>
+            <tr><td data-label="Organization"><a href="https://aaai.org/aaai-launches-ai-powered-peer-review-assessment-system/" target="_blank" rel="noopener noreferrer">AAAI (US)</a></td><td data-label="What the AI did">Adds one labeled AI review per submitted paper</td><td data-label="Reported result">22,977 papers at under $1 each; 53.9% of respondents found it useful<sup class="cite" data-claims="C-056 C-071 C-072">[<a href="evidence.html#C-056">C-056</a>, <a href="evidence.html#C-071">C-071–C-072</a>]</sup></td><td data-label="Grade">A</td></tr>
+            <tr><td data-label="Organization"><a href="https://blog.iclr.cc/2025/04/15/leveraging-llm-feedback-to-enhance-review-quality/" target="_blank" rel="noopener noreferrer">ICLR (US)</a></td><td data-label="What the AI did">Gives reviewers optional feedback on their reviews</td><td data-label="Reported result">Randomized trial: quality improved in 89% of rated cases; acceptance unchanged<sup class="cite" data-claims="C-054">[<a href="evidence.html#C-054">C-054</a>]</sup></td><td data-label="Grade">A</td></tr>
+            <tr><td data-label="Organization"><a href="https://solve.mit.edu/articles/how-ai-helped-us-screen-applications-in-half-the-time" target="_blank" rel="noopener noreferrer">MIT Solve (US)</a></td><td data-label="What the AI did">Screens challenge applications in the first round</td><td data-label="Reported result">About 24 working days cut to about 10; humans agreed with 70 of 80 decisions<sup class="cite" data-claims="C-060 C-073">[<a href="evidence.html#C-060">C-060</a>, <a href="evidence.html#C-073">C-073</a>]</sup></td><td data-label="Grade">B</td></tr>
+            <tr><td data-label="Organization"><a href="https://blog.ted.com/announcing-ai-adapted-multilingual-ted-talks/amp/" target="_blank" rel="noopener noreferrer">TED (US)</a></td><td data-label="What the AI did">Dubs talks into other languages; volunteer translators review them</td><td data-label="Reported result">Views on dubbed talks up 115%<sup class="cite" data-claims="C-061">[<a href="evidence.html#C-061">C-061</a>]</sup></td><td data-label="Grade">B</td></tr>
+            <tr><td data-label="Organization"><a href="https://www.nbcnews.com/tech/tech-news/technology-group-hopes-help-democrats-win-ai-generated-ads-emails-rcna140505" target="_blank" rel="noopener noreferrer">Tech for Campaigns (US)</a></td><td data-label="What the AI did">Helps staff draft fundraising emails</td><td data-label="Reported result">Three to four times more dollars raised per work hour<sup class="cite" data-claims="C-074">[<a href="evidence.html#C-074">C-074</a>]</sup></td><td data-label="Grade">B</td></tr>
+            <tr><td data-label="Organization"><a href="https://scienceportal.msf.org/assets/8782" target="_blank" rel="noopener noreferrer">Médecins Sans Frontières</a></td><td data-label="What the AI did">Antibiogo app reads antibiotic resistance tests</td><td data-label="Reported result">88.8% agreement with a blinded expert across 378 samples<sup class="cite" data-claims="C-062">[<a href="evidence.html#C-062">C-062</a>]</sup></td><td data-label="Grade">A</td></tr>
+            <tr><td data-label="Organization"><a href="https://www.psu.edu/news/information-sciences-and-technology/story/new-ai-tool-helps-provide-better-care-pregnant-women" target="_blank" rel="noopener noreferrer">Jacaranda Health (Kenya)</a></td><td data-label="What the AI did">Triages mothers' text messages for risk</td><td data-label="Reported result">About 17% more accurate than its earlier model; help-desk workload down about 12%<sup class="cite" data-claims="C-063">[<a href="evidence.html#C-063">C-063</a>]</sup></td><td data-label="Grade">B</td></tr>
+            <tr><td data-label="Organization"><a href="https://60decibels.com/wp-content/uploads/2025/11/25.11.03_Digital-Green-Farmer.Chat_Report_Final_Updated.pdf" target="_blank" rel="noopener noreferrer">Digital Green (Kenya)</a></td><td data-label="What the AI did">Farmer.Chat answers farmers' questions</td><td data-label="Reported result">61% of 450 surveyed users showed meaningful use, against a 27% benchmark<sup class="cite" data-claims="C-064">[<a href="evidence.html#C-064">C-064</a>]</sup></td><td data-label="Grade">B</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="exhibit">
+        <p class="exhibit__title"><span>Exhibit 6</span>Five promising cases still lack measured results</p>
+        <table class="comparison-table report-table">
+          <thead>
+            <tr><th scope="col">Organization</th><th scope="col">What the AI does</th><th scope="col">What's missing</th><th scope="col">Grade</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-label="Organization"><a href="https://fullfact.org/documents/414/Full_Fact_Annual_Review_2025.pdf" target="_blank" rel="noopener noreferrer">Full Fact (UK)</a></td><td data-label="What the AI does">Monitors claims for fact checkers; tools used by 29 organizations in 14 countries<sup class="cite" data-claims="C-065">[<a href="evidence.html#C-065">C-065</a>]</sup></td><td data-label="What's missing">Scale is reported, not a measured effect</td><td data-label="Grade">C</td></tr>
+            <tr><td data-label="Organization"><a href="https://www.rescue.org/irc-responsible-ai-humanitarian-sector" target="_blank" rel="noopener noreferrer">International Rescue Committee</a></td><td data-label="What the AI does">Signpost AI agents answer information requests</td><td data-label="What's missing">Productivity gains reported without a baseline</td><td data-label="Grade">C</td></tr>
+            <tr><td data-label="Organization"><a href="https://www.lsc.gov/press-release/texas-legal-services-organization-built-three-ai-chatbots" target="_blank" rel="noopener noreferrer">Lone Star Legal Aid (US)</a></td><td data-label="What the AI does">Three in-house chatbots for staff and the public</td><td data-label="What's missing">No outcome published</td><td data-label="Grade">C</td></tr>
+            <tr><td data-label="Organization"><a href="https://huridocs.org/?p=55830" target="_blank" rel="noopener noreferrer">UPR Info (Switzerland)</a></td><td data-label="What the AI does">Extracts human rights recommendations from UN documents</td><td data-label="What's missing">Before and after workloads differ, so not a like-for-like comparison</td><td data-label="Grade">C</td></tr>
+            <tr><td data-label="Organization"><a href="https://ascopost.com/issues/september-25-2025/how-the-ai-powered-asco-guidelines-assistant-is-improving-clinical-decision-making/" target="_blank" rel="noopener noreferrer">American Society of Clinical Oncology</a></td><td data-label="What the AI does">Guidelines assistant for members</td><td data-label="What's missing">No usage or outcome figures published</td><td data-label="Grade">C</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="exhibit">
+        <p class="exhibit__title"><span>Exhibit 7</span>Thirteen non-profit pitfalls: Most began with people who weren't told or asked</p>
+        <table class="comparison-table report-table">
+          <thead>
+            <tr><th scope="col">Organization</th><th scope="col">What happened</th><th scope="col">Severity</th><th scope="col">Grade</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-label="Organization"><a href="https://www.nbcnews.com/tech/neda-pulls-chatbot-eating-advice-rcna87231" target="_blank" rel="noopener noreferrer">National Eating Disorders Association</a></td><td data-label="What happened">Helpline chatbot withdrawn in May 2023 after it gave dieting advice</td><td data-label="Severity">High</td><td data-label="Grade">B</td></tr>
+            <tr><td data-label="Organization"><a href="https://www.crisistextline.org/blog/2022/01/31/an-update-on-data-privacy-our-community-and-our-service/" target="_blank" rel="noopener noreferrer">Crisis Text Line</a></td><td data-label="What happened">Ended sharing crisis-conversation data with an AI spinoff after criticism (2022 precedent)</td><td data-label="Severity">Medium</td><td data-label="Grade">B</td></tr>
+            <tr><td data-label="Organization"><a href="https://www.nbcnews.com/tech/internet/chatgpt-ai-experiment-mental-health-tech-app-koko-rcna65110" target="_blank" rel="noopener noreferrer">Koko</a></td><td data-label="What happened">Sent about 4,000 people AI-assisted support replies without clear consent<sup class="cite" data-claims="C-066">[<a href="evidence.html#C-066">C-066</a>]</sup></td><td data-label="Severity">Medium</td><td data-label="Grade">B</td></tr>
+            <tr><td data-label="Organization"><a href="https://hyperallergic.com/820339/amnesty-international-slammed-over-ai-protest-images/" target="_blank" rel="noopener noreferrer">Amnesty International</a></td><td data-label="What happened">Removed AI-generated images of real protests after criticism</td><td data-label="Severity">Low</td><td data-label="Grade">B</td></tr>
+            <tr><td data-label="Organization"><a href="https://futurism.com/artificial-intelligence/charities-ai-poverty-porn" target="_blank" rel="noopener noreferrer">Plan International Netherlands</a></td><td data-label="What happened">Criticized for AI images of girls in a child-marriage campaign; since advises against AI images of individual children</td><td data-label="Severity">Low</td><td data-label="Grade">C</td></tr>
+            <tr><td data-label="Organization"><a href="https://www.charityright.org.uk/blog/post/ai-vs-team-a-deep-dive-into-whose-photography-works-best/" target="_blank" rel="noopener noreferrer">Charity Right (UK)</a></td><td data-label="What happened">Unlabeled AI images of children led viewers to suspect fraud; team photos performed better<sup class="cite" data-claims="C-067">[<a href="evidence.html#C-067">C-067</a>]</sup></td><td data-label="Severity">Low</td><td data-label="Grade">B</td></tr>
+            <tr><td data-label="Organization"><a href="https://chicago.suntimes.com/news/2025/05/20/syndicated-content-sunday-print-sun-times-ai-misinformation" target="_blank" rel="noopener noreferrer">Chicago Public Media</a></td><td data-label="What happened">Its Sun-Times printed an AI-generated reading list of books that don't exist</td><td data-label="Severity">Medium</td><td data-label="Grade">B</td></tr>
+            <tr><td data-label="Organization"><a href="https://techcrunch.com/2025/06/11/wikipedia-pauses-ai-generated-summaries-pilot-after-editors-protest" target="_blank" rel="noopener noreferrer">Wikimedia Foundation</a></td><td data-label="What happened">Paused AI article summaries after volunteer editors objected</td><td data-label="Severity">Low</td><td data-label="Grade">B</td></tr>
+            <tr><td data-label="Organization"><a href="https://techcrunch.com/2025/04/01/nanowrimo-shut-down-after-ai-content-moderation-scandals" target="_blank" rel="noopener noreferrer">NaNoWriMo</a></td><td data-label="What happened">AI statement issued without consulting members led to board resignations before closure</td><td data-label="Severity">Medium</td><td data-label="Grade">B</td></tr>
+            <tr><td data-label="Organization"><a href="https://seattlein2025.org/2025/05/06/may-6th-statement-from-chair-and-program-division-head/" target="_blank" rel="noopener noreferrer">Seattle Worldcon 2025</a></td><td data-label="What happened">Vetted proposed panelists with ChatGPT without telling them; re-vetted by hand</td><td data-label="Severity">Medium</td><td data-label="Grade">B</td></tr>
+            <tr><td data-label="Organization"><a href="https://www.kpbs.org/news/health/2025/12/11/lawsuit-claims-sharp-healthcare-secretly-recorded-exam-room-conversations-without-patient-consent" target="_blank" rel="noopener noreferrer">Sharp HealthCare</a></td><td data-label="What happened">A pending lawsuit alleges an AI scribe recorded patients without consent; the claims are unproven</td><td data-label="Severity">High (alleged)</td><td data-label="Grade">B</td></tr>
+            <tr><td data-label="Organization"><a href="https://oecd.ai/en/incidents/2026-02-27-33f6" target="_blank" rel="noopener noreferrer">Pratham (India)</a></td><td data-label="What happened">India's human rights commission issued notices over children's data in an AI education project; no breach reported</td><td data-label="Severity">Medium</td><td data-label="Grade">B</td></tr>
+            <tr><td data-label="Organization"><a href="https://ia.acs.org.au/article/2023/australian-academics-caught-in-generative-ai-scandal.html" target="_blank" rel="noopener noreferrer">Australian university academics</a></td><td data-label="What happened">A Senate inquiry submission included AI-invented allegations against two firms; the authors apologized</td><td data-label="Severity">Medium</td><td data-label="Grade">B</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="exhibit">
+        <p class="exhibit__title"><span>Exhibit 8</span>Four adjacent cases show the same failures outside the sector</p>
+        <table class="comparison-table report-table">
+          <thead>
+            <tr><th scope="col">Organization</th><th scope="col">What happened</th><th scope="col">Lesson for non-profits</th><th scope="col">Grade</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-label="Organization"><a href="https://ia.acs.org.au/article/2026/ey-retracts-cyber-report-littered-with-ai-errors.html" target="_blank" rel="noopener noreferrer">KPMG and EY</a></td><td data-label="What happened">Withdrew published reports with fabricated citations in 2026</td><td data-label="Lesson for non-profits">Check every citation before research goes out</td><td data-label="Grade">B</td></tr>
+            <tr><td data-label="Organization"><a href="https://www.michiganpublic.org/post/state-review-93-state-unemployment-fraud-findings-were-wrong" target="_blank" rel="noopener noreferrer">Michigan Unemployment Insurance Agency</a></td><td data-label="What happened">An automated system issued fraud findings without human review; a state review of a sample found 93% wrong<sup class="cite" data-claims="C-069">[<a href="evidence.html#C-069">C-069</a>]</sup></td><td data-label="Lesson for non-profits">Never let a system decide about a person alone</td><td data-label="Grade">B</td></tr>
+            <tr><td data-label="Organization"><a href="https://www.nbcnews.com/news/us-news/california-bar-discloses-ai-used-develop-questions-problem-exam-rcna202713" target="_blank" rel="noopener noreferrer">State Bar of California</a></td><td data-label="What happened">Used AI to draft licensing-exam questions without telling the state Supreme Court</td><td data-label="Lesson for non-profits">Associations that certify members must disclose AI use</td><td data-label="Grade">B</td></tr>
+            <tr><td data-label="Organization"><a href="https://www.canarymedia.com/articles/heat-pumps/did-fake-comments-sink-socal-clean-heat-rules" target="_blank" rel="noopener noreferrer">South Coast air district comment campaign</a></td><td data-label="What happened">Public comments were sent in the names of people who say they didn't send them (allegations)</td><td data-label="Lesson for non-profits">Advocacy tools that write in members' names need their consent</td><td data-label="Grade">B</td></tr>
+          </tbody>
+        </table>
+        <p class="exhibit__source">Grades: A, primary data with a stated method or an official record; B, reputable reporting of primary data, or an organization's own figures without a stated method; C, vendor or sponsored material, or a named case with no numbers. Severity follows the effect on people, not on the organization.</p>
+      </div>
+    </section>
+
+    <hr class="report-divider">
+
+    <!-- METHOD -->
+    <section class="report-sec" id="method">
+      <span class="report-sec__marker">Method and limits</span>
+      <h2>How we did this research, and what it can't tell you</h2>
+      <p>We ran 202 logged web searches in November 2026, split evenly between success and failure queries, and kept 147 sources: 31 grade A, 73 grade B, 39 grade C, and four grade D. Survey statistics cover January 2025 onward; cases cover January 2023 onward. We coded each case against eight conditions, from leadership to technology, and marked each as an enabler or a barrier. A second reviewer then checked every headline figure in this report against its source and a random 20 percent of the source register. All headline figures matched; three of 29 sampled rows needed a corrected title or wording, and none changed a finding.<sup class="cite" data-claims="I-001 I-002 I-003 I-004 I-005 I-006 I-029 I-030 I-031 I-032">[<a href="evidence.html#I-001">I-001–I-006</a>, <a href="evidence.html#I-029">I-029–I-032</a>]</sup></p>
+      <p>Every figure in this report carries a marker such as [C-006]. It links to a row in the <a href="evidence.html">evidence register</a> that names the source, quotes the passage word for word from a saved copy, and gives that copy's SHA-256 fingerprint. Counts about the research itself, such as "9 of 10 successes", are recounted by script from the case files.</p>
+      <p>The evidence has five limits, and we'd rather state them than overclaim:</p>
+      <ul class="report-list">
+        <li><strong>Self-report.</strong> Most survey figures are perceptions from samples that weren't drawn at random. Most success results come from the organizations themselves.</li>
+        <li><strong>Publication bias.</strong> Failures are under-reported, and no near miss met our definition.</li>
+        <li><strong>Segment gaps.</strong> We found no survey of Washington, DC non-profits or of advocacy organizations, no think-tank or association failure, and one association success. Two of the three convening successes are AI research conferences, which know AI unusually well.</li>
+        <li><strong>Causation.</strong> Exhibit 4 shows patterns across 23 non-profit cases.<sup class="cite" data-claims="I-012">[<a href="evidence.html#I-012">I-012</a>]</sup> It suggests which conditions matter; it doesn't prove them.</li>
+        <li><strong>Dropped figures.</strong> We dropped three widely repeated statistics we couldn't trace to their stated source, including a claim that 76 percent of non-profits have no AI policy. The source it's attributed to measures AI strategy, not policy.</li>
+      </ul>
+    </section>
+
+    <hr class="report-divider">
+
+    <!-- SOURCES -->
+    <section class="report-sec" id="sources">
+      <span class="report-sec__marker">Sources</span>
+      <h2>Principal sources</h2>
+      <ul class="report-list">
+        <li>NTEN and The Bridgespan Group, <a href="https://content.nten.org/wp-content/uploads/2026/09/2026-State-of-Nonprofit-AI.pdf" target="_blank" rel="noopener noreferrer"><em>2026 State of Nonprofit AI: Adoption and Governance Report</em></a>, September 10, 2026. 917 respondents, including 404 executives; fielded late April to mid-June 2026.</li>
+        <li>Center for Effective Philanthropy, <a href="https://cep.org/wp-content/uploads/2025/09/CEP_AI_Layout_FINAL.pdf" target="_blank" rel="noopener noreferrer"><em>AI With Purpose</em></a>, September 2025. 451 non-profits and 215 foundations; fielded April and May 2025.</li>
+        <li>Charity Digital Skills Report 2026, <a href="https://charitydigitalskills.co.uk/report/detailed-findings/artificial-intelligence/" target="_blank" rel="noopener noreferrer">AI findings</a> and <a href="https://charitydigitalskills.co.uk/report/detailed-findings/digital-funding/" target="_blank" rel="noopener noreferrer">digital funding findings</a>, July 2026. 807 UK charities.</li>
+        <li>Imagine Canada, <a href="https://imaginecanada.ca/sites/default/files/the-state-of-ai-adoption-in-canadian-nonprofits-en.pdf" target="_blank" rel="noopener noreferrer"><em>The State of Artificial Intelligence Adoption in Canadian Nonprofits</em></a>, 2025. 963 organizations; fielded June 26 to September 6, 2025.</li>
+        <li>Humanitarian Leadership Academy and Data Friendly Space, <a href="https://www.humanitarianleadershipacademy.org/wp-content/uploads/2025/08/Full-insights-report-How-are-humanitarians-using-AI-in-2025.pdf" target="_blank" rel="noopener noreferrer">2025 insights report</a> (2,539 respondents) and <a href="https://www.humanitarianleadershipacademy.org/wp-content/uploads/2026/03/Final-Humanitarian-AI-January-2026-pulse-survey-research-briefing-note-1.pdf" target="_blank" rel="noopener noreferrer">January 2026 pulse survey</a> (1,729 respondents).</li>
+        <li>Association Societies Alliance, <a href="https://fsae.memberclicks.net/assets/docs/AI-in-Associations-Report.pdf" target="_blank" rel="noopener noreferrer"><em>AI Usage in Associations</em></a>, November 2024. 305 association professionals.</li>
+        <li>Infoxchange, <a href="https://www.infoxchange.org/sites/default/files/infoxchanges_2025_digital_technology_in_the_not-for-profit_sector_report.pdf" target="_blank" rel="noopener noreferrer"><em>Digital Technology in the Not-for-Profit Sector</em></a>, November 2025. 824 organizations in Australia and New Zealand.</li>
+        <li>Independent Sector, <a href="https://independentsector.org/wp-content/uploads/2026/07/Trust-in-Nonprofits-and-Philanthropy-Report-July-2026.pdf" target="_blank" rel="noopener noreferrer"><em>Trust in Nonprofits and Philanthropy Report</em></a>, July 2026. 3,000 US adults; fielded April 3–20, 2026.</li>
+        <li>YouGov, <a href="https://yougov.com/en-us/articles/55996-ai-use-in-the-charity-sector-where-people-in-the-us-draw-the-line" target="_blank" rel="noopener noreferrer">"AI use in the charity sector: where people in the US draw the line"</a>, November 19, 2026. 1,291 US adults; fielded August 20–21, 2026.</li>
+        <li>Project Evident, <a href="https://projectevident.org/wp-content/uploads/2025/03/EXECUTIVE-SUMMARY-Funding-the-Future_-Grantmaker-Strategies-in-AI-Investment.pdf" target="_blank" rel="noopener noreferrer"><em>Funding the Future: Grantmaker Strategies in AI Investment</em></a>, March 2025. 38 AI-active foundations.</li>
+        <li>Case sources are linked from each organization in Exhibits 5 to 8. Every figure's source, quote, and page is in the <a href="evidence.html">evidence register</a>.</li>
+      </ul>
+    </section>
+
+  </div>
+</article>
+
+<!-- CLOSING CTA -->
+<section class="report-cta" aria-labelledby="cta-title">
+  <div class="container report-cta__inner">
+    <h2 id="cta-title">Find your organization's gap in 30 minutes</h2>
+    <p>The AI Strategy Diagnostic is a 30-minute call built on five questions. You leave with one named gap and one action for this week. It isn't a pitch.</p>
+    <p class="report-cta__question">One of the five: "Has your leadership defined what AI is not allowed to decide without human review?"</p>
+    <div class="report-cta__actions">
+      <a href="https://cal.com/iii-bc-zwbptm" class="btn btn--white" target="_blank" rel="noopener noreferrer">Book the diagnostic</a>
+      <a href="mailto:hello@iiibc.com" class="report-cta__mail">hello@iiibc.com</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <img src="../assets/logo-white.svg" alt="IIIBC — Beyond Cognition" width="160" height="24">
+        <p class="footer__tagline">
+          <strong>Beyond Cognition.</strong><br>
+          Setting the standard for human-AI business excellence. Structured AI strategy for enterprise leaders who demand more than slide decks.
+        </p>
+        <p class="footer__pillars mono">
+          INTELLIGENT  ·  INNOVATION  ·  INTERCONNECT
+        </p>
+      </div>
+      <div>
+        <p class="footer__col-title">Institute</p>
+        <ul class="footer__links" role="list">
+          <li><a href="../index.html#why-iiibc">About IIIBC</a></li>
+          <li><a href="../index.html#digest">IIIBC Digest</a></li>
+          <li><a href="../non-profit-training.html">Non-profit training</a></li>
+          <li><a href="../non-profilt-assessment.html">Non-profit assessment</a></li>
+          <li><a href="mailto:hello@iiibc.com">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__col-title">This report</p>
+        <ul class="footer__links" role="list">
+          <li><a href="#use">Adoption</a></li>
+          <li><a href="#barriers">Barriers</a></li>
+          <li><a href="#funders">Funding</a></li>
+          <li><a href="#successes">Successes</a></li>
+          <li><a href="#failures">Failures</a></li>
+          <li><a href="#actions">What to do now</a></li>
+          <li><a href="#cases">Case library</a></li>
+          <li><a href="#method">Method and limits</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2026 IIIBC — Beyond Cognition. All rights reserved.</p>
+      <nav class="footer__legal" aria-label="Legal">
+        <a href="#">Privacy policy</a>
+        <a href="#">Terms of use</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script src="../script.js"></script>
+</body>
+</html>

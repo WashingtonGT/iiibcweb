@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Non-profit AI adoption research abstract — IIIBC</title>
+<meta name="description" content="One-page abstract of IIIBC's November 2026 research on non-profit AI adoption: 147 graded sources and 32 cases.">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Tokens: identical to web/styles.css :root */
+  :root {
+    --color-navy: #0F172A;
+    --color-blue: #1D4ED8;
+    --color-teal: #0EA5E9;
+    --color-ink: #1E293B;
+    --color-slate: #64748B;
+    --color-feather: #E2E8F0;
+    --color-cloud: #F8FAFC;
+    --color-white: #FFFFFF;
+    --font-display: 'Sora', -apple-system, 'Helvetica Neue', sans-serif;
+    --font-body: 'Inter', -apple-system, 'Helvetica Neue', sans-serif;
+    --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+    --gutter: 16mm;
+  }
+
+  /* Print model A: @page margin 0, margins live in section padding */
+  @page { size: letter; margin: 0; }
+  html, body { margin: 0; padding: 0; }
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--color-ink);
+    font-size: 9.5pt;
+    line-height: 1.42;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    width: 8.5in;
+    height: 11in;
+    margin: 0 auto;
+    overflow: hidden;
+    background: var(--color-white);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Header */
+  .head { padding: 8.5mm var(--gutter) 0; }
+  .head__top {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 2px solid var(--color-navy);
+    padding-bottom: 2.5mm; margin-bottom: 4mm;
+  }
+  .logo { height: 6.5mm; width: auto; display: block; }
+  .eyebrow {
+    font-family: var(--font-mono); font-size: 8pt; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--color-blue); margin: 0;
+  }
+  h1 {
+    font-family: var(--font-display); font-weight: 800; font-size: 19pt;
+    line-height: 1.15; color: var(--color-navy); margin: 0 0 2mm; text-wrap: balance;
+  }
+  .dek { font-size: 10.5pt; line-height: 1.4; color: var(--color-slate); margin: 0; max-width: 168mm; }
+
+  .body { padding: 4.5mm var(--gutter) 0; flex: 1; display: flex; flex-direction: column; }
+  p { margin: 0 0 2mm; }
+  strong { color: var(--color-navy); font-weight: 600; }
+
+  .answer {
+    background: var(--color-cloud);
+    border-left: 4px solid var(--color-blue);
+    padding: 3mm 4.5mm;
+    font-size: 10.5pt;
+    line-height: 1.45;
+    margin-bottom: 4mm;
+  }
+  .answer p { margin: 0; }
+  .answer__label {
+    display: block; font-size: 7.5pt; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--color-blue); margin-bottom: 1mm;
+  }
+
+  /* Stat tiles */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; }
+  .stat { border: 1px solid var(--color-feather); border-top: 3px solid var(--color-blue); border-radius: 6px; padding: 2mm 3mm 2.5mm; }
+  .stat__num { font-family: var(--font-mono); font-weight: 500; font-size: 17pt; line-height: 1.1; color: var(--color-navy); }
+  .stat__label { font-size: 8.5pt; line-height: 1.3; margin-top: 0.8mm; }
+  .source { font-size: 7.5pt; line-height: 1.35; color: var(--color-slate); margin: 1.5mm 0 4mm; }
+
+  h2 {
+    font-family: var(--font-display); font-weight: 700; font-size: 11pt;
+    color: var(--color-navy); margin: 0 0 2mm; padding-left: 2.5mm;
+    border-left: 3px solid var(--color-blue);
+  }
+
+  /* Findings */
+  .findings { list-style: none; margin: 0 0 4mm; padding: 0; counter-reset: f; }
+  .findings li {
+    counter-increment: f; position: relative;
+    padding: 1.3mm 0 1.3mm 9mm; border-top: 1px solid var(--color-feather);
+  }
+  .findings li:last-child { border-bottom: 1px solid var(--color-feather); }
+  .findings li::before {
+    content: counter(f, decimal-leading-zero); position: absolute; left: 0; top: 1.4mm;
+    font-family: var(--font-mono); font-weight: 500; color: var(--color-blue); font-size: 9pt;
+  }
+  .findings strong { display: inline; }
+
+  /* Two columns */
+  .cols { display: grid; grid-template-columns: 1.08fr 1fr; gap: 7mm; }
+  .actions { margin: 0; padding-left: 4.5mm; }
+  .actions li { margin-bottom: 1.3mm; padding-left: 0.5mm; }
+  .actions li::marker { color: var(--color-blue); font-family: var(--font-mono); font-weight: 500; }
+  .method p { margin-bottom: 1.6mm; }
+
+  /* Footer */
+  .foot { margin-top: auto; padding-top: 3mm; }
+  .sources { font-size: 7.5pt; line-height: 1.4; color: var(--color-slate); border-top: 1px solid var(--color-feather); padding-top: 2mm; margin: 0 0 3mm; }
+  .band {
+    background: var(--color-navy); color: #E2E8F0;
+    padding: 3.5mm var(--gutter) 3.5mm;
+    display: flex; justify-content: space-between; align-items: center; gap: 6mm;
+    font-size: 9pt;
+  }
+  .band strong { color: var(--color-white); }
+  .band__contact { white-space: nowrap; }
+  .band a { color: var(--color-white); text-decoration: none; font-family: var(--font-mono); font-size: 8.5pt; }
+  .band__copy { font-size: 7.5pt; color: #94A3B8; padding: 0 var(--gutter) 4mm; background: var(--color-navy); display: flex; justify-content: space-between; }
+
+  /* Screen-only */
+  .print-note {
+    max-width: 8.5in; margin: 0 auto 16px; padding: 10px 14px;
+    background: #FEF3C7; color: #78350F; border-radius: 4px;
+    font: 13px/1.5 var(--font-body);
+  }
+  .print-note a { color: #78350F; }
+  @media screen {
+    body { background: #525659; padding: 24px 0; }
+    .page { box-shadow: 0 2px 12px rgba(0,0,0,.4); }
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .print-note { display: none; }
+    .page { box-shadow: none; margin: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="print-note" role="note">
+  <strong>One-page abstract.</strong> To print or save as PDF, set Margins to None, turn Background graphics on, and keep Scale at 100 percent. Paper: US Letter. <a href="index.html">Read the full report</a> or <a href="non-profit-ai-adoption-research-abstract.pdf" download>download this abstract as a PDF</a>.
+</div>
+
+<main class="page" aria-label="Abstract: non-profit AI adoption research">
+
+  <header class="head">
+    <div class="head__top">
+      <p class="eyebrow">Abstract · IIIBC research · November 2026</p>
+      <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 48" role="img" aria-label="IIIBC — Beyond Cognition">
+        <rect x="0" y="6" width="7" height="36" rx="1.5" fill="#0F172A"/>
+        <rect x="11" y="0" width="7" height="42" rx="1.5" fill="#0EA5E9"/>
+        <rect x="22" y="6" width="7" height="36" rx="1.5" fill="#0F172A"/>
+        <text x="40" y="38" font-family="Sora, -apple-system, 'Helvetica Neue', sans-serif" font-weight="800" font-size="32" fill="#0F172A" letter-spacing="2">BC</text>
+      </svg>
+    </div>
+    <h1>Non-profit AI adoption: Money and skills slow it down, missing safeguards make it fail</h1>
+    <p class="dek">What 147 graded sources and 32 cases tell executive directors and boards.</p>
+  </header>
+
+  <div class="body">
+
+    <div class="answer">
+      <span class="answer__label">The answer</span>
+      <p>Almost every non-profit uses AI, but few have built it into how they work. Money, skills, and privacy fears slow adoption. What decides the outcome is whether people check the AI's output, test it before scaling it, and tell the people it affects. Write those three habits down before buying more tools.</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="stat__num">4%</div><div class="stat__label">of staff and executives call AI fully integrated</div></div>
+      <div class="stat"><div class="stat__num">53%</div><div class="stat__label">report AI use outside approved tools</div></div>
+      <div class="stat"><div class="stat__num">55%</div><div class="stat__label">of executives call privacy a major barrier</div></div>
+      <div class="stat"><div class="stat__num">90%</div><div class="stat__label">of foundations give grantees no AI support</div></div>
+    </div>
+    <p class="source">NTEN and The Bridgespan Group, September 2026 (917 respondents; 404 executives). Center for Effective Philanthropy, September 2025 (209 foundations).</p>
+
+    <h2>Five findings</h2>
+    <ol class="findings">
+      <li><strong>Use is common; integration is rare.</strong> Every grade-A survey puts full integration at 4 to 9 percent. Only 38 percent of executives have written AI guidance, and 24 percent say their data is organized enough for AI.</li>
+      <li><strong>Privacy, skills, and money slow adoption.</strong> Privacy is the barrier executives most often call major, and 57 percent have no AI budget. Organizations with budgets under $10 million trail on every measure.</li>
+      <li><strong>Funders are largely absent.</strong> In a 2025 survey, 90 percent of foundations gave grantees no AI implementation support, and 83 percent of non-profits said no funder had raised AI with them.</li>
+      <li><strong>Successes review and test.</strong> Nine of the 10 measured successes kept a person reviewing the output, and nine tested against a baseline first, as Pew Research Center did with 1,200 human-coded answers.</li>
+      <li><strong>Failures skip telling people.</strong> In 11 of the 13 non-profit failures, the people affected weren't told, didn't consent, or weren't asked. In a 2026 survey of 3,000 US adults, 37 percent would trust a non-profit less if it used generative AI widely.</li>
+    </ol>
+
+    <div class="cols">
+      <section aria-labelledby="h-act">
+        <h2 id="h-act">What leaders should do now</h2>
+        <ol class="actions">
+          <li><strong>Publish a short AI-use rule</strong> before buying more tools.</li>
+          <li><strong>Tell and ask the people affected</strong> first.</li>
+          <li><strong>Keep a person reviewing</strong> what goes out.</li>
+          <li><strong>Test one use against a baseline</strong> before scaling it.</li>
+          <li><strong>Take a fundable plan</strong> to your funders.</li>
+        </ol>
+      </section>
+      <section class="method" aria-labelledby="h-method">
+        <h2 id="h-method">Method and limits</h2>
+        <p>In November 2026 we logged 202 searches, graded 147 sources, and coded 32 cases. A second reviewer checked every headline figure.</p>
+        <p>Limits: most data is self-reported, failures are under-reported, and no survey covers Washington, DC non-profits.</p>
+      </section>
+    </div>
+
+    <div class="foot">
+      <p class="sources"><strong>Principal sources:</strong> NTEN and The Bridgespan Group (2026); Center for Effective Philanthropy (2025); Charity Digital Skills Report (2026); Imagine Canada (2025); Humanitarian Leadership Academy (2025, 2026); Independent Sector (2026). Full report and a quoted source for every figure: <a href="index.html">iiibc.com/non-ai-research</a> · <a href="evidence.html">/evidence</a></p>
+    </div>
+
+  </div>
+
+  <div class="band">
+    <span><strong>Find your gap in 30 minutes:</strong> book the AI Strategy Diagnostic.</span>
+    <span class="band__contact"><a href="https://cal.com/iii-bc-zwbptm">cal.com/iii-bc-zwbptm</a> · <a href="mailto:hello@iiibc.com">hello@iiibc.com</a></span>
+  </div>
+  <div class="band__copy">
+    <span>© 2026 IIIBC — Beyond Cognition. All rights reserved.</span>
+    <span>Abstract · v1.0 · November 27, 2026</span>
+  </div>
+
+</main>
+</body>
+</html>

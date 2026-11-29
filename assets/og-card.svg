@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="IIIBC — Beyond Cognition. Built for Business.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="IIIBC — Beyond Cognition">
   <title>IIIBC Social Preview Card</title>
   <!-- Background: Deep Navy -->
   <rect width="1200" height="630" fill="#0F172A"/>
@@ -43,19 +43,13 @@
   <!-- Teal separator line -->
   <rect x="100" y="370" width="440" height="2" rx="1" fill="#0EA5E9"/>
 
-  <!-- Primary tagline -->
-  <text x="100" y="430"
+  <!-- Brand line (no tagline since November 28, 2026) -->
+  <text x="100" y="458"
         font-family="'Sora', 'Helvetica Neue', Arial, sans-serif"
         font-weight="700"
-        font-size="40"
+        font-size="44"
         fill="#FFFFFF"
-        letter-spacing="0.5">Beyond Cognition.</text>
-  <text x="100" y="478"
-        font-family="'Sora', 'Helvetica Neue', Arial, sans-serif"
-        font-weight="700"
-        font-size="40"
-        fill="#F59E0B"
-        letter-spacing="0.5">Built for Business.</text>
+        letter-spacing="0.5">Beyond Cognition</text>
 
   <!-- Three-pillar line -->
   <text x="100" y="540"
