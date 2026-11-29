@@ -1,6 +1,6 @@
 <!-- INTERNAL: HTML conversion spec for IIIBC non-profit module web pages. Not a delivered page. -->
 
-# Module Page — HTML Conversion Spec
+# Module page: HTML conversion spec
 
 Convert one source module markdown (`/training/non-profit/module-N-*.md`) into a styled HTML page at
 `/home/bgao/ai-success/web/non-profit/module-N-<slug>.html`. **Preserve ALL substantive content** — every table,
@@ -8,6 +8,8 @@ callout, code/ASCII block, list, exercise, answer key, template, knowledge-check
 conversion, not a summary.
 
 All styling comes from `training.css` (already created). You mostly emit semantic HTML; the stylesheet handles looks.
+
+**Language:** page copy follows `design/language-guide.md`. Headings, TOC labels, and badges use sentence case and the same wording as the markdown source. The `<title>` keeps the spaced separator (`Module N: <Title> — IIIBC Non-Profit AI Training`). Never change ids, classes, or hrefs when copy is edited.
 
 ## Required page skeleton
 
@@ -31,7 +33,7 @@ All styling comes from `training.css` (already created). You mostly emit semanti
 <header class="nav"><div class="container nav__inner">
   <a class="nav__logo" href="../non-profit-training.html"><img src="../assets/logo.svg" alt="IIIBC — Beyond Cognition" width="140" height="24"></a>
   <nav class="nav__links">
-    <a href="../non-profit-training.html">All Modules</a>
+    <a href="../non-profit-training.html">All modules</a>
     <a href="../non-profilt-assessment.html">Assessment</a>
     <a href="../index.html">IIIBC</a>
   </nav>
@@ -52,9 +54,9 @@ All styling comes from `training.css` (already created). You mostly emit semanti
 
   <!-- LEFT: sticky in-page TOC, one link per ## section -->
   <aside class="toc"><div class="toc__title">On this page</div><ul>
-    <li><a href="#glance">At a Glance</a></li>
-    <li><a href="#why">Why This Module Exists</a></li>
-    <li><a href="#objectives">Learning Objectives</a></li>
+    <li><a href="#glance">At a glance</a></li>
+    <li><a href="#why">Why this module exists</a></li>
+    <li><a href="#objectives">Learning objectives</a></li>
     ... one <li><a href="#id">…</a></li> per ## heading ...
   </ul></aside>
 
@@ -64,7 +66,7 @@ All styling comes from `training.css` (already created). You mostly emit semanti
     <!-- "At a Glance" becomes a definition-list card, NOT a table -->
     <section id="glance">
       <div class="glance">
-        <div class="glance__head">At a Glance</div>
+        <div class="glance__head">At a glance</div>
         <dl>
           <dt>Module</dt><dd>…</dd>
           <dt>Maps to assessment section</dt><dd>…</dd>
@@ -73,8 +75,8 @@ All styling comes from `training.css` (already created). You mostly emit semanti
       </div>
     </section>
 
-    <section id="why"><h2>Why This Module Exists</h2> … </section>
-    <section id="objectives"><h2>Learning Objectives</h2> <ol>…</ol></section>
+    <section id="why"><h2>Why this module exists</h2> … </section>
+    <section id="objectives"><h2>Learning objectives</h2> <ol>…</ol></section>
     ... one <section id="…"> per remaining ## heading, in order ...
 
   </div>
@@ -91,11 +93,11 @@ All styling comes from `training.css` (already created). You mostly emit semanti
   <div class="footer__top">
     <div>
       <img src="../assets/logo-white.svg" alt="IIIBC — Beyond Cognition" width="150" height="24">
-      <p class="footer__tag"><strong>Beyond Cognition. Built for Business.</strong><br>AI training that amplifies your mission — not your risk.</p>
+      <p class="footer__tag"><strong>Beyond Cognition.</strong><br>AI training that amplifies your mission — not your risk.</p>
       <p class="footer__pillars">INTELLIGENT · INNOVATION · INTERCONNECT</p>
     </div>
     <div class="footer__links">
-      <a href="../non-profit-training.html">All Modules</a>
+      <a href="../non-profit-training.html">All modules</a>
       <a href="../non-profilt-assessment.html">Readiness Assessment</a>
       <a href="mailto:hello@iiibc.com">hello@iiibc.com</a>
     </div>
