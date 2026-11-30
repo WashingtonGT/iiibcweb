@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI readiness assessment — Technology-Driven Business Edition | IIIBC</title>
-  <meta name="description" content="IIIBC AI Readiness Assessment for growth-stage technology operators (SaaS, fintech, healthtech, legaltech, marketplaces). Complete the diagnostic, receive a scored readiness report, and have it emailed to your leadership team.">
+  <meta name="description" content="IIIBC AI readiness assessment for growth-stage technology operators (SaaS, fintech, healthtech, legaltech, marketplaces). Answer 80 questions and receive a readiness score, a maturity stage, and an AI risk heat map.">
   <meta name="author" content="IIIBC">
 
   <!-- Open Graph -->
   <meta property="og:type"        content="website">
   <meta property="og:url"         content="https://iiibc.com/tech-driven-assessment">
   <meta property="og:title"       content="AI Readiness Assessment — Technology-Driven Business Edition | IIIBC">
-  <meta property="og:description" content="Diagnose your company's AI readiness across 8 dimensions. Receive a scored report calibrated for growth-stage technology operators.">
+  <meta property="og:description" content="Find your AI readiness score, maturity stage, and risk heat map across eight areas, calibrated for growth-stage technology operators.">
   <meta property="og:image"       content="assets/og-card.svg">
 
   <!-- Favicon -->
@@ -288,7 +288,51 @@
     #report{display:block!important;}
     body{font-size:12px;}
   }
-  </style>
+  
+  /* ── v3: anchored answers, gates, risk heat map ── */
+  fieldset.q{border:0;border-bottom:1px solid var(--feather);padding:var(--s4) 0;margin:0;min-width:0;}
+  fieldset.q:last-of-type{border-bottom:none;}
+  fieldset.q legend.q__label{display:block;width:100%;padding:0;float:left;font-weight:600;}
+  fieldset.q legend + *{clear:both;}
+  .opts--anchored{display:grid;gap:6px;margin-top:var(--s3);}
+  .opts--anchored .opt{align-items:flex-start;gap:10px;padding:9px 12px;border:1px solid var(--feather);border-radius:var(--r-sm);background:#fff;transition:border-color .15s,background .15s;}
+  .opts--anchored .opt:hover{border-color:var(--mist);}
+  .opts--anchored .opt:has(input:checked){border-color:var(--blue);background:rgba(29,78,216,.05);}
+  .opts--anchored .opt input{margin-top:4px;}
+  .opts--anchored .opt span{font-size:14px;color:var(--ink);line-height:1.5;}
+  .opts--anchored .opt span b{display:inline-block;min-width:16px;}
+  .q__tags{font-family:var(--f-mono);font-size:11.5px;color:var(--slate);margin-top:var(--s2);}
+  .q__tags .is-gate{color:var(--blue);font-weight:500;}
+  .scale{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:var(--s3);background:#fff;}
+  .scale th,.scale td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--feather);vertical-align:top;}
+  .scale th{font-weight:600;color:var(--ink);background:var(--cloud);}
+  .intro-note ul{list-style:disc;padding-left:var(--s4);margin-top:var(--s2);display:grid;gap:4px;font-size:14.5px;}
+  .sec--optional .sec__head{border-bottom-style:dashed;}
+  .optional-tag{display:inline-block;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);border-radius:99px;padding:1px 8px;margin-left:8px;vertical-align:middle;}
+  .expo{margin-top:var(--s5);padding:var(--s4);border:1px solid var(--feather);border-radius:var(--r-md);background:var(--cloud);}
+  .expo h3{font-size:17px;margin-bottom:4px;}
+  .expo > p{font-size:14px;color:var(--slate);margin-bottom:var(--s4);}
+  .expo .field select{font-size:14px;}
+  .risk-pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap;}
+  .risk-Critical{color:#fff;background:#b91c1c;}
+  .risk-High{color:#b91c1c;background:rgba(239,68,68,.12);}
+  .risk-Medium{color:#b45309;background:rgba(245,158,11,.14);}
+  .risk-Low{color:#047857;background:rgba(16,185,129,.12);}
+  .gate-ok{color:#047857;font-weight:600;}
+  .gate-fail{color:#b91c1c;font-weight:600;}
+  .cap-note{background:rgba(245,158,11,.1);border-left:4px solid var(--caution);padding:var(--s3) var(--s4);border-radius:0 var(--r-sm) var(--r-sm) 0;font-size:14.5px;margin-top:var(--s4);}
+  .gap-card.is-critical{border-left-color:#b91c1c;}
+  .gap-card__kind{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);}
+  .report-note{font-size:15px;color:var(--slate);margin-bottom:var(--s4);}
+  .table-scroll{overflow-x:auto;}
+  .q__how{font-weight:400;color:var(--slate);font-size:13.5px;}
+  .q__hint{font-size:13px;color:var(--slate);margin-top:var(--s2);font-style:italic;}
+  fieldset.q.is-na{opacity:.6;}
+  fieldset.q.is-na .opts{display:none;}
+  .q__na{display:none;font-size:13.5px;color:var(--slate);margin-top:var(--s2);font-style:italic;}
+  fieldset.q.is-na .q__na{display:block;}
+  @media (max-width:760px){ table.scorecard thead th, table.scorecard tbody td{padding:10px 8px;} }
+</style>
 </head>
 <body>
 
@@ -311,12 +355,11 @@
   <div class="container">
     <span class="hero__eyebrow">IIIBC · Beyond Cognition · Technology-Driven Business Edition</span>
     <h1>AI readiness assessment for technology-driven businesses</h1>
-    <p class="hero__sub">AI should compound your advantage, not your risk. This diagnostic shows whether it does for growth-stage technology operators: SaaS, fintech, healthtech, legaltech, marketplaces, and AI-enabled platforms. Answer honestly across eight dimensions, and you will receive a scored readiness report, emailed to your leadership team.</p>
+    <p class="hero__sub">AI should compound your advantage, not your risk. This assessment shows where your company stands across eight areas, with 10 questions each. For every question, pick the answer that describes your company today. You get a readiness score, a maturity stage, and an AI risk heat map, which you can email to your leadership team.</p>
     <div class="hero__meta">
-      <div class="hero__meta-item"><span class="hero__meta-k">Time</span><span class="hero__meta-v">20–30 minutes</span></div>
-      <div class="hero__meta-item"><span class="hero__meta-k">Dimensions</span><span class="hero__meta-v">8 readiness areas</span></div>
-      <div class="hero__meta-item"><span class="hero__meta-k">Output</span><span class="hero__meta-v">Scored report and email</span></div>
-      <div class="hero__meta-item"><span class="hero__meta-k">Cost</span><span class="hero__meta-v">No charge</span></div>
+      <div class="hero__meta-item"><span class="hero__meta-k">Time</span><span class="hero__meta-v">90–120 minutes</span></div>
+      <div class="hero__meta-item"><span class="hero__meta-k">Questions</span><span class="hero__meta-v">80, in 8 areas</span></div>
+      <div class="hero__meta-item"><span class="hero__meta-k">Output</span><span class="hero__meta-v">Stage, scores, and risk map</span></div>
     </div>
   </div>
 </section>
@@ -336,18 +379,37 @@
 
     <div class="intro-note">
       <p class="label">How to use this assessment</p>
-      <p>Use this assessment to find where your AI readiness is weakest and what to fix first. It is built for CTOs, CEOs, VPs of engineering, chief data officers, chief AI officers (CAIOs), and board technology committees. Score each question from 0 to 3: <b>0</b> = not in place / no awareness · <b>1</b> = awareness only · <b>2</b> = in progress / partial · <b>3</b> = fully in place and practiced. There are no trick questions; treat it as a diagnostic, not a grade. Your answers save automatically in this browser, so you can close this page and return to finish later.</p>
+      <p>Each question has six answers, scored 0 to 5. Every answer describes what that level looks like for that practice, and the levels follow one pattern:</p>
+      <div class="table-scroll">
+      <table class="scale">
+        <thead><tr><th>Score</th><th>Level</th><th>What you could show a reviewer</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>None</td><td>Nothing, or nobody is sure</td></tr>
+          <tr><td>1</td><td>Aware</td><td>Someone can describe the need</td></tr>
+          <tr><td>2</td><td>Started</td><td>A draft, a pilot, or one team's habit</td></tr>
+          <tr><td>3</td><td>Defined</td><td>An approved document with a named owner</td></tr>
+          <tr><td>4</td><td>Managed</td><td>Records showing it is used across the company</td></tr>
+          <tr><td>5</td><td>Improving</td><td>A yearly review, the changes it led to, and results</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <ul>
+        <li>Pick the highest answer that is fully true for the whole company. If you are between two answers, choose the lower one.</li>
+        <li>If nobody is sure, choose 0. A few questions do not apply to every organization: your answers in Section 0 switch those off, and they score 1.</li>
+        <li>To save time, ask each section's owner to answer their section first. Your answers save automatically in this browser, so you can close the page and return later.</li>
+      </ul>
+      <p style="margin-top:var(--s3);">The result is a structured starting point for a leadership conversation, not an industry benchmark.</p>
     </div>
 
     <div class="precheck">
-      <p class="label">Quick pre-check: Five questions every technology leader should be able to answer</p>
+      <p class="label">Quick pre-check: The five diagnostic questions</p>
       <p class="precheck__hint">If your team cannot answer these with confidence, this assessment will show you exactly why.</p>
       <ol class="precheck__list">
-        <li>What AI tools are currently in use across the organization—and who approved them?</li>
-        <li>When an AI system produces a wrong or unexpected output, what is the escalation path?</li>
-        <li>Has leadership defined what AI is <em>not</em> allowed to decide without human review?</li>
+        <li>What AI tools are currently in use across your organization—and who approved them?</li>
+        <li>When an AI system produces a wrong or unexpected output, what is your escalation path?</li>
+        <li>Has your board or leadership defined what AI is <em>not</em> allowed to decide without human review?</li>
         <li>Can you name the one AI initiative in the next 12 months that would most change your competitive position?</li>
-        <li>Who owns AI strategy accountability today?</li>
+        <li>Who owns AI strategy accountability in your organization today?</li>
       </ol>
     </div>
 
@@ -358,7 +420,7 @@
         <div class="sec__head">
           <div class="sec__num">Section 0</div>
           <h2 class="sec__title">Company profile</h2>
-          <p class="sec__sub">Complete this profile before you score. It shapes how you interpret your results, and we use it to address your report.</p>
+          <p class="sec__sub">Part A addresses your report. Part B asks six facts about how you use AI today. None of Section 0 is scored.</p>
         </div>
 
         <div class="field--grid">
@@ -371,56 +433,36 @@
             <input type="text" id="contactName" name="contactName" placeholder="e.g., Dana Okoro, CTO">
           </div>
         </div>
-
         <div class="field--grid">
           <div class="field">
             <label for="email">Email to send the report to <span style="color:var(--risk)">*</span></label>
             <input type="email" id="email" name="email" autocomplete="email" placeholder="you@company.com" required>
-            <p class="hint">Your scored report will be emailed here when you submit.</p>
+            <p class="hint">Your report goes to this address when you submit.</p>
           </div>
           <div class="field">
             <label for="sector">Sector</label>
             <select id="sector" name="sector">
               <option value="">Select…</option>
-              <option>SaaS / B2B software</option>
-              <option>Fintech</option>
-              <option>Healthtech</option>
-              <option>Legaltech</option>
-              <option>Marketplace / platform</option>
-              <option>AI-native / AI platform</option>
-              <option>Other technology</option>
+              <option>SaaS / B2B software</option><option>Fintech</option><option>Healthtech</option><option>Legaltech</option>
+              <option>Marketplace / platform</option><option>AI-native / AI platform</option><option>Other technology</option>
             </select>
           </div>
         </div>
-
         <div class="field--grid">
           <div class="field">
             <label for="revenue">Annual revenue / ARR (USD)</label>
             <select id="revenue" name="revenue">
-              <option value="">Select…</option>
-              <option>Under $10M</option>
-              <option>$10M – $25M</option>
-              <option>$25M – $50M</option>
-              <option>$50M – $100M</option>
-              <option>Over $100M</option>
+              <option value="">Select…</option><option>Under $10M</option><option>$10M–$25M</option><option>$25M–$50M</option><option>$50M–$100M</option><option>Over $100M</option>
             </select>
           </div>
           <div class="field">
             <label for="stage">Funding stage</label>
             <select id="stage" name="stage">
-              <option value="">Select…</option>
-              <option>Bootstrapped</option>
-              <option>Seed</option>
-              <option>Series A</option>
-              <option>Series B</option>
-              <option>Series C</option>
-              <option>Series D+</option>
-              <option>PE-backed</option>
-              <option>Public</option>
+              <option value="">Select…</option><option>Bootstrapped</option><option>Seed</option><option>Series A</option><option>Series B</option>
+              <option>Series C</option><option>Series D+</option><option>PE-backed</option><option>Public</option>
             </select>
           </div>
         </div>
-
         <div class="field--grid">
           <div class="field">
             <label for="employees">Number of employees</label>
@@ -432,44 +474,16 @@
           </div>
         </div>
 
-        <div class="field--grid">
-          <div class="field">
-            <label for="aiUse">Where is AI used today?</label>
-            <select id="aiUse" name="aiUse">
-              <option value="">Select…</option>
-              <option>In our product (customer-facing)</option>
-              <option>Internal operations only</option>
-              <option>Both product and internal</option>
-              <option>Not yet</option>
-            </select>
+        <div class="expo">
+          <h3>Part B: How you use AI today</h3>
+          <p>These six questions are not scored, and there are no good or bad answers. They tell us how much is at stake, so the risk map rates each gap by its consequences. They also switch off later questions that do not apply to you, so no fact is asked twice.</p>
+          <fieldset class="q q--profile" id="wrap_p1"><legend class="q__label"><span class="q__id">0.1</span>Which kinds of data could AI tools touch, including data that staff paste into them? <span class="q__how">(Tick all that apply.)</span></legend><div class="opts opts--anchored"><label class="opt"><input type="checkbox" name="p1" value="public"><span>Only public or general internal information</span></label><label class="opt"><input type="checkbox" name="p1" value="personal"><span>Customer personal data</span></label><label class="opt"><input type="checkbox" name="p1" value="confidential"><span>Source code or confidential business data</span></label><label class="opt"><input type="checkbox" name="p1" value="special"><span>Health, financial-account, biometric, children's, or legally privileged data</span></label><label class="opt"><input type="checkbox" name="p1" value="unsure"><span>Not sure</span></label></div></fieldset>
+          <fieldset class="q q--profile" id="wrap_p2"><legend class="q__label"><span class="q__id">0.2</span>Who sees work that AI helped produce? <span class="q__how">(Tick all that apply.)</span></legend><div class="opts opts--anchored"><label class="opt"><input type="checkbox" name="p2" value="staff"><span>Staff only</span></label><label class="opt"><input type="checkbox" name="p2" value="public"><span>Customers or the public</span></label><label class="opt"><input type="checkbox" name="p2" value="reliant"><span>Customers who rely on it for financial, health, legal, or other regulated decisions</span></label><label class="opt"><input type="checkbox" name="p2" value="unsure"><span>Not sure</span></label></div></fieldset>
+          <fieldset class="q q--profile" id="wrap_p3"><legend class="q__label"><span class="q__id">0.3</span>Does AI play any part in decisions about people, such as hiring, credit, pricing, or access to a service? <span class="q__how">(Tick one.)</span></legend><div class="opts opts--anchored"><label class="opt"><input type="radio" name="p3" value="no"><span>No</span></label><label class="opt"><input type="radio" name="p3" value="informs"><span>It informs decisions that a person makes</span></label><label class="opt"><input type="radio" name="p3" value="shapes"><span>It materially shapes the decision</span></label><label class="opt"><input type="radio" name="p3" value="unsure"><span>Not sure</span></label></div></fieldset>
+          <fieldset class="q q--profile" id="wrap_p4"><legend class="q__label"><span class="q__id">0.4</span>What is the most independent AI in use today? <span class="q__how">(Tick one.)</span></legend><div class="opts opts--anchored"><label class="opt"><input type="radio" name="p4" value="a0"><span>None</span></label><label class="opt"><input type="radio" name="p4" value="a1"><span>People chat with AI tools and copy the output themselves</span></label><label class="opt"><input type="radio" name="p4" value="a2"><span>AI features inside our software, coding assistants, or assistants that search our documents</span></label><label class="opt"><input type="radio" name="p4" value="a3"><span>AI agents complete tasks or act in our systems, and a person approves each consequential action</span></label><label class="opt"><input type="radio" name="p4" value="a4"><span>AI agents act in our systems on their own, through tools, connectors (such as MCP servers), or code execution</span></label><label class="opt"><input type="radio" name="p4" value="unsure"><span>Not sure (unapproved use is common, so this counts as the third answer)</span></label></div></fieldset>
+          <fieldset class="q q--profile" id="wrap_p5"><legend class="q__label"><span class="q__id">0.5</span>Which of these apply to you? <span class="q__how">(Tick all that apply.)</span></legend><div class="opts opts--anchored"><label class="opt"><input type="checkbox" name="p5" value="buyers"><span>Enterprise customers ask about our AI in contracts or security questionnaires</span></label><label class="opt"><input type="checkbox" name="p5" value="eu"><span>We have customers or operations in the EU</span></label><label class="opt"><input type="checkbox" name="p5" value="sector"><span>We operate in a regulated sector (financial services, health, or legal)</span></label><label class="opt"><input type="checkbox" name="p5" value="none"><span>None of these</span></label><label class="opt"><input type="checkbox" name="p5" value="unsure"><span>Not sure</span></label></div></fieldset>
+          <fieldset class="q q--profile" id="wrap_p6"><legend class="q__label"><span class="q__id">0.6</span>How much does the business depend on AI? <span class="q__how">(Tick one.)</span></legend><div class="opts opts--anchored"><label class="opt"><input type="radio" name="p6" value="helper"><span>AI is an optional helper</span></label><label class="opt"><input type="radio" name="p6" value="daily"><span>Core workflows or engineering use AI daily</span></label><label class="opt"><input type="radio" name="p6" value="product"><span>Our product includes AI features that customers use</span></label><label class="opt"><input type="radio" name="p6" value="depends"><span>Our product cannot run, or our margins cannot hold, without AI</span></label><label class="opt"><input type="radio" name="p6" value="unsure"><span>Not sure</span></label></div></fieldset>
           </div>
-          <div class="field">
-            <label for="regulated">Do you process regulated / sensitive data?</label>
-            <select id="regulated" name="regulated">
-              <option value="">Select…</option>
-              <option>Yes (PII, PHI, financial, biometric, privileged)</option>
-              <option>No</option>
-              <option>Unsure</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="field">
-          <label>Primary markets <span class="hint" style="display:inline">(check all that apply)</span></label>
-          <div class="checks">
-            <label><input type="checkbox" name="markets" value="US"> United States</label>
-            <label><input type="checkbox" name="markets" value="UK"> United Kingdom</label>
-            <label><input type="checkbox" name="markets" value="EU"> EU</label>
-            <label><input type="checkbox" name="markets" value="Canada"> Canada</label>
-            <label><input type="checkbox" name="markets" value="Australia"> Australia</label>
-            <label><input type="checkbox" name="markets" value="Other"> Other</label>
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="aiOwner">Who owns AI strategy accountability today?</label>
-          <input type="text" id="aiOwner" name="aiOwner" placeholder="e.g., VP Engineering — or 'no one yet'">
-        </div>
       </section>
 
       <!-- Scored sections injected here -->
@@ -478,7 +492,7 @@
       <!-- SUBMIT -->
       <div class="submit-bar">
         <h3>Generate your AI readiness report</h3>
-        <p>We will score all eight dimensions, build your readiness profile, and email the report to the address above. We share nothing with third parties.</p>
+        <p>We will score all eight areas, find your maturity stage, rate your risk areas, and prepare the report for the address above. We share nothing with third parties.</p>
         <button type="submit" class="btn btn--primary btn--lg" id="submitBtn">Submit and generate report</button>
         <div class="submit-error" id="submitError"></div>
       </div>
@@ -491,69 +505,82 @@
 <section id="report" aria-live="polite">
   <div class="container">
 
-    <!-- Cover -->
     <div class="report-cover">
       <div class="report-cover__brand">IIIBC · Beyond Cognition</div>
       <h2>AI readiness report</h2>
-      <p class="report-cover__sub" id="rcSub">Prepared for your company</p>
+      <p class="report-cover__sub" id="rcSub">Prepared for you</p>
       <div class="report-cover__meta">
         <div><span>Edition</span>Technology-Driven · Growth-Stage</div>
         <div><span>Prepared for</span><span id="rcOrg" style="color:#fff;text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;"></span></div>
         <div><span>Date</span><span id="rcDate" style="color:#fff;text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;"></span></div>
-        <div><span>Version</span>1.1</div>
+        <div><span>Version</span>3.0</div>
       </div>
     </div>
 
-    <!-- Verdict -->
     <div class="report-section">
-      <h3>Overall readiness profile</h3>
+      <h3>Your maturity stage</h3>
       <div class="verdict" id="verdict">
-        <div class="verdict__score"><span id="vScore">0</span><small>/159</small></div>
+        <div class="verdict__score"><span id="vScore">0</span><small>/400</small></div>
         <div class="verdict__body">
           <div class="verdict__profile" id="vProfile">—</div>
           <div class="verdict__path" id="vPath"></div>
         </div>
       </div>
       <div class="intro-note"><p class="label">What this means</p><p id="vNarrative"></p></div>
+      <div id="capNote"></div>
     </div>
 
-    <!-- Scorecard -->
     <div class="report-section">
-      <h3>Dimension scorecard</h3>
-      <table class="scorecard">
-        <thead><tr><th>Dimension</th><th class="num">Your score</th><th class="num">Max</th><th>Readiness level</th></tr></thead>
-        <tbody id="scoreBody"></tbody>
-        <tfoot><tr><td>Total</td><td class="num" id="tfScore">0</td><td class="num">159</td><td id="tfLevel"></td></tr></tfoot>
-      </table>
-    </div>
-
-    <!-- Bars -->
-    <div class="report-section">
-      <h3>Readiness by dimension</h3>
-      <div class="bars" id="bars"></div>
-    </div>
-
-    <!-- Gap analysis -->
-    <div class="report-section">
-      <h3>Priority gap analysis</h3>
-      <p style="font-size:15px;color:var(--slate);margin-bottom:var(--s4);">Fix the dimensions scoring <b>Foundational</b> or <b>Developing</b> first; that is where your next moves pay off most.</p>
+      <h3>Your three named gaps</h3>
+      <p class="report-note">Close these in the next 90 days, in this order: Critical risks first, then the gate controls that cap your stage, then your weakest areas.</p>
       <div id="gaps"></div>
     </div>
 
-    <!-- Recommended use cases -->
     <div class="report-section">
-      <h3>Recommended AI use cases</h3>
-      <p style="font-size:15px;color:var(--slate);margin-bottom:var(--s4);" id="ucIntro"></p>
+      <h3>Risk heat map</h3>
+      <p class="report-note">Each rating compares the strength of your controls (the average of the questions tagged to that risk area) with your exposure from Section 0.</p>
+      <div class="table-scroll">
+      <table class="scorecard">
+        <thead><tr><th>Risk area</th><th class="num">Control strength (of 5)</th><th>Exposure</th><th>Rating</th></tr></thead>
+        <tbody id="riskBody"></tbody>
+      </table>
+      </div>
+    </div>
+
+    <div class="report-section">
+      <h3>Gate controls</h3>
+      <p class="report-note">A gate is a basic control that must reach a set level before you can claim a stage. Your stage is the lower of your score stage and your gate stage.</p>
+      <div class="table-scroll">
+      <table class="scorecard">
+        <thead><tr><th>Gate control</th><th>Needed for</th><th class="num">Your answer</th><th>Status</th></tr></thead>
+        <tbody id="gateBody"></tbody>
+      </table>
+      </div>
+    </div>
+
+    <div class="report-section">
+      <h3>Area scorecard</h3>
+      <div class="table-scroll">
+      <table class="scorecard">
+        <thead><tr><th>Area</th><th class="num">Your score</th><th class="num">Max</th><th>Readiness level</th></tr></thead>
+        <tbody id="scoreBody"></tbody>
+        <tfoot><tr><td>Total</td><td class="num" id="tfScore">0</td><td class="num">400</td><td id="tfLevel"></td></tr></tfoot>
+      </table>
+      </div>
+      <div class="bars" id="bars" style="margin-top:var(--s5);"></div>
+    </div>
+
+    <div class="report-section">
+      <h3>Recommended first AI uses</h3>
+      <p class="report-note" id="ucIntro"></p>
       <div class="uc-list" id="useCases"></div>
     </div>
 
-    <!-- Next steps -->
     <div class="report-section">
-      <h3>Recommended next step with IIIBC</h3>
+      <h3>Your next step on the AI roadmap</h3>
       <div class="next-step" id="nextStep"></div>
     </div>
 
-    <!-- EMAIL -->
     <div class="report-section">
       <h3>Email this report</h3>
       <div class="email-panel">
@@ -568,7 +595,6 @@
         </div>
         <button type="button" class="preview-toggle" id="previewToggle">Preview the email that was sent ▾</button>
 
-        <!-- HTML email preview (per design guide §9.2) -->
         <div class="email-preview" id="emailPreview" style="display:none;">
           <div class="email-preview__bar">
             <img src="assets/logo.svg" alt="IIIBC — Beyond Cognition" width="150" height="26" style="margin:0 auto;">
@@ -578,11 +604,11 @@
             <h5 id="emOrg">Your AI readiness report</h5>
             <p id="emIntro"></p>
             <div class="email-preview__score">
-              <span>Overall readiness</span>
-              <b><span id="emScore">0</span>/159 · <span id="emProfile"></span></b>
+              <span>Maturity stage</span>
+              <b><span id="emScore">0</span>/400 · <span id="emProfile"></span></b>
             </div>
             <p id="emPath"></p>
-            <p style="margin-bottom:0;"><a href="#report">View your full report and dimension breakdown →</a></p>
+            <p style="margin-bottom:0;"><a href="#report">View your full report, risk heat map, and gaps →</a></p>
           </div>
           <div class="email-preview__footer">
             IIIBC · Beyond Cognition &nbsp;|&nbsp; hello@iiibc.com &nbsp;|&nbsp; iiibc.com<br>
@@ -592,7 +618,7 @@
       </div>
 
       <div class="actions-row">
-        <a href="index.html#diagnostic" class="btn btn--ghost">Book the 30-minute diagnostic</a>
+        <a href="index.html#diagnostic" class="btn btn--ghost">Book the diagnostic</a>
         <button type="button" class="btn btn--ghost" id="restartBtn">Retake the assessment</button>
       </div>
     </div>
@@ -600,83 +626,75 @@
   </div>
 </section>
 
-<!-- REFERENCE ZONE — board guide + sources -->
+<!-- REFERENCE ZONE -->
 <section class="ref-zone">
   <div class="container">
-
     <div class="ref-zone__head">
       <h2 class="ref-zone__title">Investor and board conversation guide</h2>
       <p class="ref-zone__sub">Use these framings when you discuss AI strategy and ROI with your board and investors. Each answer holds only if the evidence behind it exists.</p>
     </div>
+    <div class="table-scroll">
     <table class="ref-table ref-table--guide">
-      <thead><tr><th>Board / investor concern</th><th>Your response</th></tr></thead>
+      <thead><tr><th>Board or investor concern</th><th>Your response</th></tr></thead>
       <tbody>
-        <tr><td>"Where is the ROI on AI spend?"</td><td>"Every material initiative is mapped to a board KPI on a scorecard, with X% of AI workflows now in production—not pilots—and measured impact on cycle time, cost-to-serve, or margin."</td></tr>
-        <tr><td>"Are we exposed on data or security?"</td><td>"We have an acceptable-use policy and shadow-AI controls, an AI model inventory and risk register, and our controls map to the OWASP LLM Top 10 and NIST AI RMF."</td></tr>
+        <tr><td>"Where is the ROI on AI spend?"</td><td>"Every material initiative is mapped to a board KPI on a scorecard, with X% of AI workflows now in production—not pilots—and measured impact on [cycle time / cost-to-serve / margin]."</td></tr>
+        <tr><td>"Are we exposed on data or security?"</td><td>"We have an acceptable-use policy and shadow-AI controls, an AI inventory and risk register, and our controls map to the OWASP LLM and agentic Top 10 lists and the NIST AI RMF."</td></tr>
+        <tr><td>"What can our AI agents do without a human?"</td><td>"Each agent has its own identity, least-privilege access, a spend cap, and a kill switch. High-impact actions need human approval, and every action is logged."</td></tr>
         <tr><td>"Will AI erode our gross margin?"</td><td>"We track AI cost as a % of COGS and contribution margin by segment, with caching, model routing, and usage-aligned pricing to protect margin as usage grows."</td></tr>
-        <tr><td>"What is our competitive moat in AI?"</td><td>"Our proprietary transactional, behavioral, or clinical data compounds with usage and grounds product features that generic models cannot replicate."</td></tr>
-        <tr><td>"Are we compliant as regulation lands?"</td><td>"We risk-tier every AI system against the EU AI Act and sector rules, and we treat ISO 42001-style governance as a sales advantage, not just a cost."</td></tr>
-        <tr><td>"Why not just build it all ourselves?"</td><td>"We build only where AI is a true differentiator and buy the commodity layer. Buying or partnering succeeds roughly twice as often as internal builds at our stage."</td></tr>
+        <tr><td>"What is our competitive moat in AI?"</td><td>"Our proprietary [transactional/behavioral/clinical] data compounds with usage and grounds product features that generic models cannot replicate."</td></tr>
+        <tr><td>"Are we compliant as regulation lands?"</td><td>"We risk-tier every AI system against the EU AI Act and state rules, and we treat ISO 42001-style governance as a sales advantage, not just a cost."</td></tr>
+        <tr><td>"Why not just build it all ourselves?"</td><td>"We build only where AI is a true differentiator and buy the commodity layer. Agentic coding has made building cheaper, so we revisit the line every quarter."</td></tr>
       </tbody>
     </table>
+    </div>
 
     <details class="appendix">
       <summary>Appendix: Sources and calibration</summary>
       <div class="appendix__body">
         <p>This assessment is calibrated against 2024–2026 research and standards. These references ground the questions and thresholds:</p>
-
         <h4>Maturity and adoption</h4>
         <ul>
-          <li>Gartner: <em>AI Maturity Model &amp; Roadmap</em> and AI production-durability survey (June 2025): 45 percent of high-maturity organizations keep AI in production for 3 or more years, compared with 20 percent of low-maturity organizations.</li>
-          <li>McKinsey QuantumBlack: <em>The State of AI</em> (2024; 2025): leaders, not employees, are the bottleneck; workflow redesign is the strongest predictor of EBIT impact; only about 20 percent measure AI with business metrics.</li>
-          <li>MIT NANDA: <em>The GenAI Divide: State of AI in Business 2025</em>: 95 percent of generative-AI pilots show no measurable P&amp;L return; buying or partnering succeeds about 67 percent of the time, against about 33 percent for internal builds.</li>
-          <li>BCG: <em>AI Adoption Puzzle</em> / <em>AI at Work 2025</em> and the 10-20-70 operating-model rule (70 percent of value is people and process).</li>
-          <li>a16z: <em>Generative AI in the Enterprise</em> (2024) and <em>AI Application Spending Report</em> (2025): bottom-up tool adoption; internal versus customer-facing deployment rates.</li>
+        <li>McKinsey &amp; Company: <em>The state of AI in 2026: On the road to ROI</em> (1,719 respondents, May 4 to June 8, 2026): 37 percent report EBIT contribution from AI; about 6 percent are high performers; 40 percent of large-company respondents scale agents, against 22 percent at smaller companies; about 20 percent say AI operating costs limit use; 32 percent decided against buying some software because they could build it with agentic coding tools.</li>
+        <li>Gartner: <em>AI Maturity Model &amp; Roadmap</em> and <em>AI maturity / production-durability survey</em> (June 2025): 45 percent of high-maturity organizations keep AI in production for 3 or more years, compared with 20 percent of low-maturity organizations. Press release, June 25, 2025: more than 40 percent of agentic AI projects will be canceled by the end of 2027.</li>
+        <li>MIT NANDA: <em>The GenAI Divide: State of AI in Business 2025</em>: 95 percent of generative-AI pilots show no measurable P&amp;L return; buying or partnering succeeds about 67 percent of the time, against about 33 percent for internal builds.</li>
+        <li>BCG: <em>AI at Work 2025</em> and the 10-20-70 operating-model rule (70 percent of value is people and process).</li>
         </ul>
-
         <h4>Data, platform, and people</h4>
         <ul>
-          <li>Gartner, <i>Lack of AI-Ready Data Puts AI Projects at Risk</i> (February 26, 2025): 60 percent of AI projects unsupported by AI-ready data will be abandoned through 2026.</li>
-          <li>MLOps/LLMOps maturity literature (arXiv 2025; practitioner LLMOps guides): version everything, run CI/CD with eval gates, and monitor production for drift.</li>
-          <li>IBM / agility-at-scale: CAIO role failure patterns; hub-and-spoke operating models deliver about 36 percent higher ROI than decentralized ones.</li>
-          <li>Workday (2026, via CIO.com): about 40 percent of AI time savings lost to reworking AI output when roles are not redesigned. HBS: talent-density amplification. WEF: workforce and skills shift.</li>
+        <li>Gartner, <em>Lack of AI-Ready Data Puts AI Projects at Risk</em> (February 26, 2025): 60 percent of AI projects unsupported by AI-ready data will be abandoned through 2026.</li>
+        <li>MLOps/LLMOps maturity literature (arXiv 2025; practitioner LLMOps guides): version everything, run CI/CD with eval gates, and monitor production for drift.</li>
+        <li>IBM / agility-at-scale: CAIO role failure patterns; hub-and-spoke operating models deliver about 36 percent higher ROI than decentralized ones.</li>
+        <li>Workday (2026, via CIO.com): about 40 percent of AI time savings lost to reworking AI output when roles are not redesigned.</li>
         </ul>
-
         <h4>Security and reliability</h4>
         <ul>
-          <li>OWASP: <em>Top 10 for LLM Applications (v2025)</em> and <em>Top 10 for Agentic Applications (2026)</em>: prompt injection, sensitive-information disclosure, improper output handling, excessive agency, vector and embedding weaknesses, unbounded consumption.</li>
-          <li>IDC / IBM / Harmonic Security: shadow AI: only about 23 percent of employees use organization-provided AI tools (IDC, July 2025); sensitive-data exposure on consumer tiers; about $670,000 higher average breach cost where shadow AI is high.</li>
-          <li>LLM observability and eval practice: hallucination and silent drift require quality monitoring beyond uptime; red-teaming is now expected.</li>
+        <li>OWASP GenAI Security Project: <em>Top 10 for LLM Applications (2025)</em> and <em>Top 10 for Agentic Applications</em> (December 9, 2025): prompt injection, sensitive-information disclosure, improper output handling, excessive agency, agent goal hijack, tool misuse, vector and embedding weaknesses, unbounded consumption.</li>
+        <li>NIST: <em>Cyber AI Profile</em> (IR 8596, preliminary draft, December 16, 2025) and the AI Agent Standards Initiative (agent identity, authentication, and a planned control overlay for agent systems).</li>
+        <li>IDC / IBM / Harmonic Security: shadow AI: only about 23 percent of employees use organization-provided AI tools (IDC, July 2025); about $670,000 higher average breach cost where shadow AI is high.</li>
         </ul>
-
         <h4>Regulation</h4>
         <ul>
-          <li>EU AI Act: four-tier risk model; staggered obligations (prohibited practices and AI literacy from February 2025; GPAI from August 2025; transparency and GPAI enforcement from August 2026; high-risk (Annex III) from December 2027 and product-embedded high-risk from August 2028, after the July 2026 Digital Omnibus); penalties up to €35 million or 7 percent of global turnover.</li>
-          <li>NIST: <em>AI Risk Management Framework 1.0</em> (Govern / Map / Measure / Manage) and the Generative AI Profile.</li>
-          <li>ISO/IEC 42001:2023: certifiable AI management system.</li>
-          <li>US patchwork: NYC Local Law 144 (AEDT bias audits, live since 2023); California AI Transparency Act (SB 942 / AB 853); Colorado SB 26-189 (replacement AI act, applies from January 1, 2027; enforcement stayed in court); California CCPA ADMT regulations (from January 1, 2027); revised federal bank model-risk guidance (2026, superseding SR 11-7).</li>
-          <li>Sector overlays: fintech (model-risk management), healthtech (HIPAA and FDA SaMD / PCCPs), legaltech (ABA Formal Opinion 512; UPL).</li>
+        <li>EU AI Act, as amended by the 2026 Digital Omnibus: four-tier risk model; prohibited practices and AI literacy from February 2025; general-purpose AI duties from August 2025; Article 50 transparency from August 2, 2026; Annex III high-risk from December 2, 2027; product-embedded high-risk from August 2, 2028; penalties up to €35 million or 7 percent of global turnover.</li>
+        <li>NIST: <em>AI Risk Management Framework 1.0</em> (Govern / Map / Measure / Manage) and the Generative AI Profile.</li>
+        <li>ISO/IEC 42001:2023 (certifiable AI management system) and ISO/IEC 42005:2025 (AI system impact assessment).</li>
+        <li>US patchwork: NYC Local Law 144 (bias audits of automated employment decision tools, live since 2023); California AI Transparency Act (SB 942 / AB 853); Colorado SB 26-189 (replacement AI act, applies from January 1, 2027; enforcement stayed in court); California CCPA automated decision-making regulations (from January 1, 2027); revised federal bank model-risk guidance (2026, superseding SR 11-7).</li>
+        <li>Sector overlays: fintech (model-risk management), healthtech (HIPAA and FDA software-as-a-medical-device rules, including predetermined change control plans), legaltech (ABA Formal Opinion 512; unauthorized practice of law).</li>
         </ul>
-
         <h4>Value and economics</h4>
         <ul>
-          <li>CloudZero, <i>State of AI Costs 2025</i>: monthly AI spend projected up 36 percent, and only 51 percent can confidently evaluate AI ROI; AI-native product margins trend well below traditional SaaS.</li>
-          <li>Drivetrain / CFO practice (2025): track cost per workflow, AI cost as a percentage of COGS, and contribution margin by segment; treat power-user concentration as a margin risk; run a balanced AI scorecard with an outcome-appropriate cadence.</li>
+        <li>CloudZero, <em>State of AI Costs 2025</em>: monthly AI spend projected up 36 percent, and only 51 percent can confidently evaluate AI ROI.</li>
+        <li>Drivetrain / CFO practice (2025): track cost per workflow, AI cost as a percentage of COGS, and contribution margin by segment; treat power-user concentration as a margin risk.</li>
         </ul>
-
-        <h4>Engineering operating-model shift (IIIBC field synthesis)</h4>
+        <h4>Engineering operating-model shift (IIIBC field synthesis: "Where are the bottlenecks")</h4>
         <ul>
-          <li>Theory of constraints applied to engineering: about 30–40 percent of effort is coding and 60–70 percent is surrounding work, so a tenfold coding speedup yields only a two- to threefold overall gain without process redesign. Measure where time goes first.</li>
-          <li>Spec-first and verification-first delivery: "AI executes; the engineer specifies and verifies." Specs become the new code review; build verification infrastructure before scaling AI code generation.</li>
-          <li>Multi-agent chains (planner → implementer → reviewer) over single trusted agents; agent-ready codebases (monorepos, <code>AGENT.md</code>, clean boundaries) as a prerequisite.</li>
-          <li>Engineering AI maturity and cost curve (L1–L5, ~$20 → ~$20,000 per engineer per month) and the new measurement stack (AI code share, complexity-adjusted velocity, code turnover ratio, cost per ticket or feature, DX pulse).</li>
-          <li>New risk classes: bad code at scale, activity bloat, runaway token spend, single-vendor dependency, agent tech debt. Enterprise alignment (procurement, security, legal, finance, HR) is the gating factor; accountability for outcomes remains human.</li>
+        <li>Theory of constraints applied to engineering: about 30–40 percent of effort is coding and 60–70 percent is surrounding work, so a tenfold coding speedup yields only a two- to threefold overall gain without process redesign.</li>
+        <li>Spec-first and verification-first delivery; multi-agent chains (planner → implementer → reviewer); agent-ready codebases as a prerequisite.</li>
+        <li>Engineering AI maturity and cost curve (L1–L5, ~$20 → ~$20,000 per engineer per month) and the new measurement stack.</li>
         </ul>
-
-        <div class="appendix__caveat"><strong>Calibration caveats.</strong> Several 2026 regulatory items (EU Digital Omnibus, Colorado repeal-and-replace, revised US bank model-risk guidance) were in flux at publication; verify the specifics for your markets. The pilot-failure statistics (95 percent with no measurable P&amp;L return from MIT NANDA, more than 80 percent failing from RAND, and only 12 percent of proofs of concept reaching production from Lenovo) come from different studies with different definitions, so compare them directionally, not precisely.</div>
+        <div class="appendix__caveat"><strong>Calibration caveats.</strong> Several regulatory items (EU Digital Omnibus implementation guidance, Colorado's repeal-and-replace litigation, revised US bank model-risk guidance) were in flux at this update; verify the specifics for your markets. The pilot-failure statistics (95 percent with no measurable P&amp;L return from MIT NANDA, more than 80 percent failing from RAND, and only 12 percent of proofs of concept reaching production from Lenovo) come from different studies with different definitions, so compare them directionally, not precisely. Stage thresholds and gates are IIIBC judgment and have not yet been calibrated against a large sample.</div>
+        <div class="appendix__caveat"><strong>How the result is calculated.</strong> Each area has 10 questions and 50 points, with levels at 0–15 (Foundational), 16–30 (Developing), 31–42 (Capable), and 43–50 (Advanced). Totals out of 400 set a provisional stage (0–99, 100–199, 200–299, 300–349, 350–400). Gate controls cap it: stage 3 and 4 gates need an answer of 3 or higher, and stage 5 needs every gate at 4 or higher with no risk area rated High or Critical. Risk ratings compare the average of tagged questions (Weak below 2.5, Partial 2.5 to 3.9, Strong 4.0 or higher) with your exposure. IIIBC has not yet calibrated these thresholds against a large sample.</div>
       </div>
     </details>
-
   </div>
 </section>
 
@@ -698,314 +716,234 @@
     </div>
     <div class="footer__bottom">
       <span>© 2026 IIIBC — Beyond Cognition. All rights reserved.</span>
-      <span class="mono">Assessment v1.1 · Technology-Driven Business Edition</span>
+      <span class="mono">Assessment v3.0 · Technology-Driven Business Edition · November 2026</span>
     </div>
   </div>
 </footer>
 
+<script id="model">
+const MODEL = {"edition": "Technology-Driven Business Edition", "orgDefault": "Your company", "storage": "iiibc-td-assessment-v3.1", "risks": {"R1": "Privacy and confidentiality", "R2": "Security and misuse", "R3": "Output integrity", "R4": "Harm to people and fairness", "R5": "Legal and regulatory", "R6": "Trust and disclosure", "R7": "Dependency and continuity", "R8": "Cost and value"}, "profile": [{"id": "0.1", "name": "p1", "factor": "E1", "opts": [{"v": "public", "lvl": 1, "auto": null}, {"v": "personal", "lvl": 2, "auto": null}, {"v": "confidential", "lvl": 2, "auto": null}, {"v": "special", "lvl": 3, "auto": null}, {"v": "unsure", "lvl": null, "auto": null}]}, {"id": "0.2", "name": "p2", "factor": "E2", "opts": [{"v": "staff", "lvl": 1, "auto": null}, {"v": "public", "lvl": 2, "auto": null}, {"v": "reliant", "lvl": 3, "auto": null}, {"v": "unsure", "lvl": null, "auto": null}]}, {"id": "0.3", "name": "p3", "factor": "E3", "opts": [{"v": "no", "lvl": 1, "auto": null}, {"v": "informs", "lvl": 2, "auto": null}, {"v": "shapes", "lvl": 3, "auto": null}, {"v": "unsure", "lvl": null, "auto": null}]}, {"id": "0.4", "name": "p4", "factor": "E4", "opts": [{"v": "a0", "lvl": null, "auto": "A0"}, {"v": "a1", "lvl": null, "auto": "A1"}, {"v": "a2", "lvl": null, "auto": "A2"}, {"v": "a3", "lvl": null, "auto": "A3"}, {"v": "a4", "lvl": null, "auto": "A4"}, {"v": "unsure", "lvl": null, "auto": "A2"}]}, {"id": "0.5", "name": "p5", "factor": "E5", "opts": [{"v": "buyers", "lvl": 2, "auto": null}, {"v": "eu", "lvl": 2, "auto": null}, {"v": "sector", "lvl": 3, "auto": null}, {"v": "none", "lvl": 1, "auto": null}, {"v": "unsure", "lvl": null, "auto": null}]}, {"id": "0.6", "name": "p6", "factor": "E6", "opts": [{"v": "helper", "lvl": 1, "auto": null}, {"v": "daily", "lvl": 2, "auto": null}, {"v": "product", "lvl": 2, "auto": null}, {"v": "depends", "lvl": 3, "auto": null}, {"v": "unsure", "lvl": null, "auto": null}]}], "naRules": {"noagents": ["p4", ["a3", "a4", "unsure"]], "nosector": ["p5", ["sector", "unsure"]], "nodecisions": ["p3", ["informs", "shapes", "unsure"]], "noproduct": ["p6", ["product", "depends", "unsure"]]}, "naText": {"noagents": "your answer to 0.4 is one of the first three (no AI agents act in your systems)", "nosector": "you did not tick a regulated sector in 0.5", "nodecisions": "you answered No to 0.3", "noproduct": "your answer to 0.6 shows no AI in your product"}, "overlayTrigger": null, "sections": [{"id": "1", "title": "AI strategy and leadership alignment", "short": "Strategy and leadership", "sub": "Does a technical leader actually steer AI, or is it drifting bottom-up?", "intro": ["AI needs an owner, a thesis, and a prioritized portfolio, and this section tests whether you have all three. In McKinsey's 2026 survey, about 6 percent of respondents qualify as AI high performers (at least 5 percent of EBIT attributed to AI), and that share has not moved in a year. What separates them is leadership that redesigns workflows and pursues growth, not just efficiency. In founder- and CTO-led growth firms, AI direction is often informal, which is how bottom-up drift starts."], "impl": {"Foundational": "AI is drifting bottom-up; establish ownership and a position before spending more", "Developing": "A direction exists; sharpen the competitive thesis and prioritize the portfolio", "Capable": "Leadership is aligned; focus on resourcing the one initiative that moves competitive position", "Advanced": "Strategy is a strength; press the advantage and instrument it tightly"}, "questions": [{"id": "1.1", "risk": null, "gate": 3, "label": "AI owner", "na": null, "a": ["No one owns it, or we are not sure who does.", "Ownership is informal and spread across several leaders.", "A leader is named, but without real authority or budget.", "A named senior leader (CTO, CEO, CDO, or CAIO) has written authority to prioritize, fund, and stop AI initiatives.", "That leader uses the mandate and budget across all teams.", "The board reviews the mandate yearly against results."], "q": "Who owns AI strategy, and what authority do they have?"}, {"id": "1.2", "risk": null, "gate": null, "label": "", "na": null, "a": ["No position exists.", "Leaders hold different, unstated views.", "Leaders have discussed a position informally.", "A written position (aggressive adopter, fast follower, or risk-conservative operator) states the rationale.", "Investment and hiring decisions follow the position.", "The position is revisited at least yearly as the market moves."], "q": "Can leadership state the company's AI position and the reason for it?"}, {"id": "1.3", "risk": null, "gate": null, "label": "", "na": null, "a": ["No.", "Leaders have opinions but nothing written.", "Threats and opportunities have been discussed informally.", "A written thesis says where AI widens our moat, where it commoditizes us, and which AI-native entrants threaten us.", "The thesis drives product and investment choices.", "The thesis is tested against competitor moves at least twice a year."], "q": "Do you have a competitive thesis on AI?"}, {"id": "1.4", "risk": "R8", "gate": null, "label": "", "na": null, "a": ["Teams run scattered experiments with no overview.", "Leaders know a portfolio is needed.", "A list of initiatives exists, without priorities.", "A prioritized portfolio links every initiative to a business outcome.", "Funding follows the priorities, and the portfolio is tracked monthly.", "Initiatives are stopped or scaled at quarterly reviews based on results."], "q": "How do you manage your AI initiatives as a portfolio?"}, {"id": "1.5", "risk": null, "gate": null, "label": "", "na": null, "a": ["No.", "Leaders disagree on what it is.", "A candidate is named but not resourced.", "The initiative is named in writing, with an owner, budget, and milestones.", "It is fully staffed and on track against its milestones.", "Its results are reviewed quarterly, and the choice is revisited yearly."], "q": "Can you name the one AI initiative that would most change your competitive position in the next 12 months?"}, {"id": "1.6", "risk": "R7", "gate": null, "label": "", "na": null, "a": ["Teams decide on their own, case by case.", "We know we need criteria.", "Leaders decide informally.", "Written criteria say we build only where AI differentiates us and buy commodity capability.", "Every material AI decision applies the criteria and records the reasoning.", "The criteria are revisited at least yearly as agentic coding lowers the cost of building."], "q": "How do you make build-versus-buy decisions for AI?"}, {"id": "1.7", "risk": null, "gate": null, "label": "", "na": null, "a": ["They have not discussed it.", "They ask questions we cannot yet answer with evidence.", "AI comes up occasionally in board meetings.", "An agreed board reporting format covers AI strategy, risk, and ROI.", "Leadership reports AI results with evidence at least quarterly.", "The board reviews AI strategy yearly and holds leadership to the measures."], "q": "How do the board and investors engage with your AI strategy?"}, {"id": "1.8", "risk": null, "gate": null, "label": "", "na": null, "a": ["It does not.", "AI features come from ad hoc customer requests.", "Some AI features are planned.", "A written product AI strategy names the customer problems, pricing model, and differentiation.", "The roadmap and pricing follow the strategy, backed by customer evidence.", "The strategy is reviewed quarterly against adoption and margin."], "q": "How does AI shape your product roadmap and pricing?"}, {"id": "1.9", "risk": null, "gate": null, "label": "", "na": null, "a": ["Executives do not use AI tools.", "Some executives have tried them.", "Most executives use AI occasionally.", "All executives have completed training on AI capabilities, limits, and risks.", "Executives use AI in their own work and can explain its limits to the board.", "Executive training is refreshed at least yearly."], "q": "How fluent in AI is the executive team?"}, {"id": "1.10", "risk": null, "gate": null, "label": "", "na": null, "a": ["We do not track them.", "Individuals follow the news.", "Occasional briefings happen.", "A named owner runs a quarterly scan that feeds the strategy.", "Each scan leads to recorded decisions (adopt, wait, or avoid).", "The strategy is formally revised at least twice a year, and past decisions are reviewed."], "q": "How do you track AI technology changes (new models, agents, pricing) and update your strategy?"}]}, {"id": "2", "title": "Data readiness and proprietary advantage", "short": "Data and proprietary advantage", "sub": "Is your data ready to power AI, and does it compound into a moat?", "intro": ["Your data decides whether AI works and whether it builds a moat, so this section assesses readiness and advantage together. Gartner forecasts that <strong>60 percent of AI projects will be abandoned through 2026 due to data that is not AI-ready<\/strong>. For technology operators, proprietary data is also the durable moat that foundation models cannot replicate. As agents gain access to company systems, the question shifts from \"can AI read our data?\" to \"does AI see only what it should?\""], "impl": {"Foundational": "Data infrastructure and governance must be addressed before AI is viable at scale", "Developing": "Targeted data quality, lineage, and access work makes production AI viable", "Capable": "Data supports production AI; prioritize use cases matching your strongest data", "Advanced": "Data is a strategic asset and a moat; compound it deliberately"}, "questions": [{"id": "2.1", "risk": "R1", "gate": null, "label": "", "na": null, "a": ["No.", "We know roughly what we hold.", "Some systems are inventoried.", "A complete inventory classifies each data set by sensitivity, with an owner.", "Classification drives access controls in all systems.", "The inventory is reviewed at least yearly and whenever a new data source is added."], "q": "Do you have an inventory of your data with sensitivity classification?"}, {"id": "2.2", "risk": "R3", "gate": null, "label": "", "na": null, "a": ["We do not know.", "We know it is not ready.", "It works for demos, not production.", "Readiness criteria (representative, labeled, clean, covering edge cases) are documented for each priority use case.", "Data meets the criteria for all production AI use cases.", "Readiness is re-checked whenever use cases or data change."], "q": "Is your data ready for your priority AI use cases?"}, {"id": "2.3", "risk": "R3", "gate": null, "label": "", "na": null, "a": ["No.", "We know lineage is missing.", "Some pipelines have lineage.", "Lineage requirements are documented for all AI-relevant data.", "Lineage is captured automatically and used in debugging and audits.", "Lineage coverage is reviewed and expanded yearly."], "q": "Can you trace an AI output back through its data sources and transformations?"}, {"id": "2.4", "risk": null, "gate": null, "label": "", "na": null, "a": ["We have no distinctive data.", "We believe our data is valuable but have not assessed it.", "We have identified candidate data assets.", "A documented data strategy states which proprietary data creates advantage and how it is captured.", "The product captures and structures that data as customers use it.", "The data advantage is measured and reviewed yearly."], "q": "How does your proprietary data create advantage?"}, {"id": "2.5", "risk": null, "gate": null, "label": "", "na": null, "a": ["Data is stranded in silos.", "We know access is a problem.", "Some data is reachable through ad hoc exports.", "Documented APIs, a data catalog, or governed connectors cover priority data.", "AI teams use them routinely, without one-off extracts.", "Coverage is reviewed and extended quarterly."], "q": "How easily can AI tools reach the data they need?"}, {"id": "2.6", "risk": "R1", "gate": null, "label": "", "na": null, "a": ["None.", "We know we need one.", "Informal rules or a draft exist.", "An approved policy covers ownership, access, retention, acceptable use, and which data may go to third-party AI services.", "The policy is enforced and audited.", "The policy is reviewed yearly."], "q": "What policy governs data ownership, access, retention, and use with third-party AI?"}, {"id": "2.7", "risk": "R1", "gate": null, "label": "", "na": null, "a": ["We have not considered it.", "We know retrieval may expose restricted data.", "Some systems respect permissions.", "A documented design requires permission-aware retrieval and controls against embedding leakage.", "Every grounded AI system meets the design and is tested for leakage.", "Controls are re-tested after every major change."], "q": "When AI is grounded in company knowledge (retrieval, connectors, or agent memory), does it see only what each user may see?"}, {"id": "2.8", "risk": "R5", "gate": null, "label": "", "na": null, "a": ["We have not checked.", "We know there is uncertainty.", "Some contracts have been reviewed.", "A documented position states which customer data may be used for which AI purposes, reflected in terms and the privacy notice.", "The position is enforced technically (data tags, opt-outs honored).", "The position is reviewed yearly with legal counsel and customer feedback."], "q": "Do customer contracts and privacy notices allow your AI uses of customer data?"}, {"id": "2.9", "risk": "R3", "gate": null, "label": "", "na": null, "a": ["No.", "We know we should.", "Some features collect feedback.", "A documented design captures user feedback, corrections, and outcomes for each AI system.", "The data feeds evaluation sets and improvement work.", "The loop is reviewed quarterly for coverage and quality."], "q": "Do you capture feedback and outcome data from real use to evaluate and improve AI?"}, {"id": "2.10", "risk": "R1", "gate": null, "label": "", "na": null, "a": ["Developers use production data freely.", "We know this is a risk.", "Some teams mask data.", "A written rule requires masked or synthetic data for development and testing.", "The rule is enforced technically, and exceptions are approved and logged.", "The rule is reviewed yearly."], "q": "How do you keep production personal data out of AI development and testing?"}]}, {"id": "3", "title": "AI platform, engineering, and software delivery", "short": "Platform and engineering", "sub": "Can you ship AI to production reliably—and is AI re-engineering how you build software?", "intro": ["<strong>Map where engineering time actually goes before you measure AI productivity, and build verification before you scale AI code generation.<\/strong> This section covers two axes that matter to a technology operator: shipping <strong>AI in your product<\/strong> (MLOps/LLMOps) and using <strong>AI to rebuild your own software delivery<\/strong>.", "Writing code takes only <strong>about 30–40 percent of engineering effort<\/strong>. The other 60–70 percent goes to incident response, reviews, design, requirements, and testing. A tenfold speedup in coding therefore yields only a <strong>two- to threefold overall gain<\/strong> if those surrounding workflows stay unchanged. The most expensive mistake teams make in 2026 is scaling AI code generation and coding agents <em>before<\/em> building the verification infrastructure (tests, validators, guardrails) to catch what they produce."], "impl": {"Foundational": "AI lives in notebooks and demos; build the path to production first", "Developing": "Basics exist; add versioning, evals, and observability before scaling", "Capable": "Production engineering supports multiple AI features; harden monitoring and rollback", "Advanced": "Mature LLMOps; AI ships and is governed like any production system"}, "questions": [{"id": "3.1", "risk": "R3", "gate": null, "label": "", "na": null, "a": ["AI lives in notebooks and demos.", "We know we lack a path.", "Some features were deployed by hand.", "A documented path separates experimentation, staging, and production.", "Every AI feature follows the path.", "The path is reviewed and improved quarterly."], "q": "How do AI features get to production?"}, {"id": "3.2", "risk": "R3", "gate": null, "label": "", "na": null, "a": ["No.", "We know we should.", "Some teams version prompts or models.", "Prompts, models, retrieval settings, agent tool definitions, and specifications are versioned and peer-reviewed by policy.", "Every change goes through review, and specifications and tests for AI-written code are checked into the repository.", "Review practice is audited and improved quarterly."], "q": "Do you version and review what determines AI behavior?"}, {"id": "3.3", "risk": "R3", "gate": 4, "label": "evaluation suites", "na": null, "a": ["We do not test them.", "We rely on vendor benchmarks.", "Some teams run manual spot checks.", "Domain-specific evaluation suites and regression tests are defined for each AI system.", "Every prompt, model, or agent change must pass the suite before release, and agent-written code passes an independent reviewer.", "Suites grow from production failures and are reviewed quarterly."], "q": "How do you test AI outputs before promoting a change?"}, {"id": "3.4", "risk": "R3", "gate": null, "label": "", "na": null, "a": ["Nothing AI-specific.", "Uptime only.", "Some logging of prompts and responses.", "A monitoring standard covers prompts, responses, tool calls, latency, and cost, including multi-step agent traces.", "All production AI systems meet the standard, with alerts on anomalies.", "Alerts and dashboards are tuned quarterly from incidents."], "q": "What do you monitor for AI systems in production?"}, {"id": "3.5", "risk": "R7", "gate": null, "label": "", "na": null, "a": ["No rollback and no clear owner.", "We know this is a gap.", "Some systems can be rolled back by hand.", "Each production AI system has a named owner and a documented rollback procedure.", "Rollbacks have been exercised and complete within an agreed time.", "Rollback times are reviewed and improved."], "q": "Can you roll back an AI change quickly, and who owns each system?"}, {"id": "3.6", "risk": "R8", "gate": null, "label": "", "na": null, "a": ["No controls.", "We review invoices after the fact.", "Some teams set limits.", "An AI gateway or equivalent enforces rate limits, quotas, caching, and model routing.", "Spend caps apply per team and per agent, with alerts.", "Cost controls are reviewed monthly and tuned."], "q": "How do you control AI spend at the engineering layer?"}, {"id": "3.7", "risk": "R8", "gate": null, "label": "", "na": null, "a": ["No.", "We have a rough sense.", "We made a one-off estimate.", "A measured baseline exists for each team.", "Time allocation is tracked continuously and used to target AI.", "Workflows are redesigned based on quarterly reviews of the data."], "q": "Do you know where engineering time goes (coding, reviews, incidents, design, testing)?"}, {"id": "3.8", "risk": "R2", "gate": null, "label": "", "na": null, "a": ["Developers use any tool on personal accounts.", "We know this is a risk.", "Some tools are approved.", "Approved tools run on company accounts with IP and data settings and repository access rules.", "Agent-written changes always pass review and CI, and usage is tracked.", "Configuration is reviewed quarterly."], "q": "How are coding assistants and coding agents governed?"}, {"id": "3.9", "risk": null, "gate": null, "label": "", "na": null, "a": ["Legacy code with little documentation or tests.", "We know it frustrates both people and agents.", "Some repositories are documented.", "A standard covers agent onboarding files (such as AGENTS.md), module boundaries, and test coverage.", "Core repositories meet the standard.", "The standard is reviewed as agent tooling changes."], "q": "How ready is your codebase for AI agents?"}, {"id": "3.10", "risk": "R7", "gate": null, "label": "", "na": null, "a": ["No; we are tied to one model.", "We know this is a risk.", "Some code is abstracted.", "An architecture standard requires a model-agnostic layer and routing.", "Production systems can switch models, tested with the evaluation suites.", "Switching options are reviewed whenever prices or models change."], "q": "Can you switch AI models or providers without rewriting your product?"}], "reference": "<div class=\"sec__ref\">\n      <div class=\"sec__ref-label\">Reference · self-placement<\/div>\n      <h4>Engineering AI maturity and cost<\/h4>\n      <p>Monthly AI cost per engineer rises roughly 1,000 times from L1 to L5, so token spend is becoming a real line item in engineering budgets. Place your engineering organization on this curve.<\/p>\n      <table class=\"ref-table\">\n        <thead><tr><th>Level<\/th><th>Mode<\/th><th>Monthly AI cost per engineer<\/th><th>Implication<\/th><\/tr><\/thead>\n        <tbody>\n          <tr><td>L1–L2<\/td><td>AI-assisted / augmented (autocomplete, chat)<\/td><td>~$20<\/td><td>Tool adoption; little process change<\/td><\/tr>\n          <tr><td>L3<\/td><td>Spec-centric (spec-first; AI implements to spec)<\/td><td>~$200<\/td><td>Process redesign begins; verification-first<\/td><\/tr>\n          <tr><td>L4<\/td><td>Agentic (chained agents plan/implement/review)<\/td><td>~$2,000<\/td><td>Cost shifts from headcount to compute<\/td><\/tr>\n          <tr><td>L5<\/td><td>Full autonomy (agents own multi-step delivery)<\/td><td>~$20,000<\/td><td>Capital-vs-operating mix reshapes workforce planning<\/td><\/tr>\n        <\/tbody>\n      <\/table>\n      <p class=\"ref-note\"><strong>Three cost levers for the C-suite:<\/strong> (1) <strong>model specialization:<\/strong> use expensive reasoning models for planning only and cheap, fast models for bulk implementation; (2) <strong>own the inference stack where it earns its keep:<\/strong> rent APIs for experiments, but sovereign workloads (regulated data, residency, 24/7 operations) may justify an in-house AI Factory; (3) <strong>capital vs. operating mix:<\/strong> higher maturity trades engineer headcount for inference spend, so plan the curve instead of lagging it. Agent-ready codebases (monorepos, <code>AGENTS.md<\/code> onboarding docs, clean module boundaries) are a prerequisite. Legacy codebases that frustrate humans frustrate agents at machine speed.<\/p>\n    <\/div>"}, {"id": "4", "title": "People, talent, and human-AI collaboration", "short": "People and talent", "sub": "Do your people—and your workflows—actually capture the value?", "intro": ["AI pays off only when workflows are redesigned around it and humans stay accountable for results, and this section assesses both. McKinsey's <em>State of AI<\/em> research has found in consecutive years that <strong>workflow redesign is the strongest predictor of AI business impact<\/strong>, and its 2026 high performers redesign workflows rather than adding AI to existing ones. Workday (2026) found that about 40 percent of AI time savings is lost to reworking AI output when roles are not redesigned. As AI executes more of the work, <strong>human leverage moves upstream<\/strong>: engineers work more as architects and specifiers, and managers review designs and specs rather than diffs. <strong>Accountability for outcomes stays human.<\/strong> AI can draft, execute, and review, but it cannot own a result."], "impl": {"Foundational": "Invest in AI literacy and a first workflow redesign before scaling tools", "Developing": "Champion-led adoption with workflow redesign is the right entry point", "Capable": "People are ready; close the two-track gap and protect against skill atrophy", "Advanced": "Talent density and workflow design are a strength; scale at organizational pace"}, "questions": [{"id": "4.1", "risk": null, "gate": null, "label": "", "na": null, "a": ["Few people use AI.", "A small group of enthusiasts uses it heavily.", "Use varies widely between teams.", "Expected AI skills are defined for every role.", "Most staff meet the expectation, closing the gap between AI users and non-users.", "Fluency is measured yearly and gaps are closed."], "q": "How broad is AI fluency across your teams?"}, {"id": "4.2", "risk": null, "gate": null, "label": "", "na": null, "a": ["No; AI is added to unchanged processes.", "We know redesign is needed.", "One workflow redesign is in progress.", "At least one core workflow has redesigned roles, handoffs, and accountability, documented.", "Several core workflows run in the redesigned form, with measured results.", "Redesigns are reviewed quarterly and extended."], "q": "Have you redesigned a core workflow around AI?"}, {"id": "4.3", "risk": null, "gate": null, "label": "", "na": null, "a": ["We roll out tools only.", "We know change support is needed.", "Some teams run enablement sessions.", "A change plan covers AI champions, role-based training, and manager sponsorship.", "The plan is carried out across the company.", "Its effect is measured and the plan improved yearly."], "q": "How do you support people through AI change?"}, {"id": "4.4", "risk": null, "gate": null, "label": "", "na": null, "a": ["There is no AI leader or function.", "An AI title exists without authority.", "The leader has some authority but no budget.", "A documented mandate covers the reporting line, pilot budget, and data access.", "The leader uses the mandate to run a funded program.", "The mandate is reviewed yearly against results."], "q": "Does your AI leader or function have a real mandate?"}, {"id": "4.5", "risk": "R7", "gate": null, "label": "", "na": null, "a": ["No.", "We know there is a gap.", "Some skills exist in individuals.", "A talent plan matches skills to what we chose to build.", "The plan is staffed through hiring or training.", "The plan is reviewed yearly."], "q": "Do you have the AI builder talent your build-versus-buy choices require?"}, {"id": "4.6", "risk": "R7", "gate": null, "label": "", "na": null, "a": ["This has not been considered.", "We know the risk.", "Managers remind people informally.", "Written expectations require experts to own AI-assisted decisions and to understand code agents write.", "Reviews check that engineers can explain and debug AI-written code.", "The safeguards are reviewed yearly against incidents."], "q": "How do you guard against over-reliance and skill atrophy?"}, {"id": "4.7", "risk": "R7", "gate": null, "label": "", "na": null, "a": ["They depend on single people.", "We know this is a risk.", "Some documentation exists.", "Every AI system and workflow is documented, with an owner and a backup.", "Handovers have worked in practice.", "Documentation is reviewed yearly."], "q": "Do AI systems and workflows survive turnover?"}, {"id": "4.8", "risk": null, "gate": null, "label": "", "na": null, "a": ["Not at all.", "We know they need to change.", "Some job descriptions mention AI.", "Updated role definitions cover new work, such as specification, verification, and AI engineering.", "Hiring and promotion use the new definitions.", "Role definitions are reviewed yearly."], "q": "How have roles, career paths, and hiring profiles changed for AI?"}, {"id": "4.9", "risk": null, "gate": null, "label": "", "na": null, "a": ["Incentives ignore AI.", "We know incentives may reward the wrong things.", "Some teams set AI goals.", "Goal-setting guidance rewards outcomes and quality, not usage volume.", "Goals across the company follow the guidance.", "Incentives are reviewed yearly for unintended effects."], "q": "Do goals and incentives reward AI-enabled outcomes and quality, not activity?"}, {"id": "4.10", "risk": "R8", "gate": null, "label": "", "na": null, "a": ["We do not.", "We know plans must change.", "Some managers adjust plans informally.", "The workforce plan models AI's effect on headcount, skills, and the shift from salaries to compute spend.", "Hiring and budgets follow the plan.", "The plan is reviewed at least twice a year."], "q": "How do you plan headcount and skills as AI changes the work?"}]}, {"id": "5", "title": "Governance, risk, and operating model", "short": "Governance and operating model", "sub": "Is AI governed proportionately—or is risk concentrating in the gaps?", "intro": ["Growth-stage firms need governance that is lightweight but real, because unmanaged risk concentrates where governance is <em>absent<\/em>. This section assesses governance in proportion to your stage and data sensitivity. According to IBM, hub-and-spoke (\"hybrid\") operating models deliver about 36 percent higher AI ROI than decentralized ones. <strong>Engineering cannot change the operating model alone.<\/strong> Alignment across procurement, security, legal, finance, and HR is the gating factor: an AI Factory built without cost guardrails, data sovereignty, or role realignment stalls."], "impl": {"Foundational": "Establish a lightweight AI policy, acceptable-use policy (AUP), and AI inventory immediately", "Developing": "Core artifacts exist; add human-in-the-loop rules, an incident path, and an operating model", "Capable": "Governance is functioning; formalize the council and embed risk as a design input", "Advanced": "Governance is a competitive asset; ready for enterprise buyers and audits"}, "questions": [{"id": "5.1", "risk": "R5", "gate": null, "label": "", "na": null, "a": ["None.", "We know we need one.", "A draft exists.", "An approved policy sets principles, roles, and approval gates in proportion to our stage and data sensitivity.", "The policy is applied in every AI approval.", "The policy is reviewed yearly."], "q": "What AI policy sets principles, roles, and approval gates?"}, {"id": "5.2", "risk": "R1", "gate": 3, "label": "acceptable-use policy", "na": null, "a": ["None.", "We know rules are needed.", "Informal guidance exists.", "An approved acceptable-use policy states what data may and may not be entered into AI tools.", "All staff are trained on it, and compliance is checked.", "The policy is reviewed at least twice a year."], "q": "What rules govern employee use of public and third-party AI tools?"}, {"id": "5.3", "risk": "R5", "gate": 4, "label": "AI inventory and risk register", "na": null, "a": ["No.", "We know we cannot.", "A partial list exists.", "An inventory and risk register cover third-party models, AI features in purchased software, agents, and their connectors, each with purpose, risk tier, and owner.", "The inventory is kept current through the approval process.", "It is reviewed quarterly and reconciled against usage data."], "q": "Can you list every AI system you operate, with its risk and owner?"}, {"id": "5.4", "risk": "R4", "gate": 3, "label": "human-in-the-loop rules", "na": null, "a": ["Not defined.", "We know it needs defining.", "Teams decide on their own.", "Written rules define where human review and override are required.", "The rules are built into systems and followed.", "The rules are reviewed yearly against outcomes."], "q": "Where must a person review or be able to override AI-influenced decisions?"}, {"id": "5.5", "risk": "R4", "gate": 4, "label": "incident path and kill switch", "na": null, "a": ["Nothing is defined.", "We know we need a path.", "Engineers handle it informally.", "A written incident path covers detection, escalation, a kill switch for each agent, and communication.", "Staff know the path, and every AI incident is logged and reviewed.", "Lessons from incidents change controls quarterly."], "q": "What happens when an AI system produces a wrong or damaging output?"}, {"id": "5.6", "risk": null, "gate": null, "label": "", "na": null, "a": ["There is no operating model.", "We know we need one.", "Engineering runs AI alone.", "A defined operating model (centralized, federated, or hub-and-spoke) is backed by a cross-functional AI council spanning engineering, security, legal, finance, and HR.", "The council meets regularly and makes binding decisions.", "The model is reviewed yearly."], "q": "How is AI organized across the company?"}, {"id": "5.7", "risk": "R4", "gate": null, "label": "", "na": null, "a": ["Only after problems appear.", "At a final review, if at all.", "Some teams consider them early.", "Design templates require risk, safety, and bias inputs from the start.", "Every new AI project uses the templates.", "The templates are improved yearly."], "q": "When do risk, safety, and bias enter new AI work?"}, {"id": "5.8", "risk": "R5", "gate": null, "label": "", "na": null, "a": ["No process.", "Ad hoc.", "Informal review by a leader.", "A written intake process tiers each use by risk and sets approval levels.", "Every new AI use goes through it, including product features and purchased AI, and turnaround is tracked.", "The process is reviewed quarterly and is faster for low-risk uses."], "q": "How does a new AI use case get approved?"}, {"id": "5.9", "risk": "R5", "gate": null, "label": "", "na": null, "a": ["No.", "We know it should be.", "We have done an informal self-review.", "An assurance plan defines internal audit or outside review of AI governance.", "An internal audit or outside review has been completed.", "Audits recur, findings are closed, and certification (such as ISO/IEC 42001) is held or planned."], "q": "Is your AI governance independently checked?"}, {"id": "5.10", "risk": "R5", "gate": null, "label": "", "na": null, "a": ["We do not.", "We know we should.", "Some anecdotes.", "Defined measures cover policy compliance, exceptions, and approval time.", "The measures are reported to leadership regularly.", "The measures drive yearly changes to governance."], "q": "How do you measure whether AI governance is working?"}]}, {"id": "6", "title": "Security and operational reliability", "short": "Security and reliability", "sub": "Are your AI systems safe from attack, leakage, and silent failure?", "intro": ["AI opens a new attack surface and new failure modes, and this section tests whether your security and reliability controls cover them. The <strong>OWASP Top 10 for LLM Applications (2025)<\/strong> and the <strong>OWASP Top 10 for Agentic Applications<\/strong> (released December 9, 2025) define the modern AI attack surface: prompt injection, sensitive-information disclosure, excessive agency, agent goal hijack, and tool misuse. Roughly <strong>half to three-fifths of employees use unapproved AI tools<\/strong> (BlackFog and Cybernews, 2025), and IBM finds that high shadow-AI use raises the average breach cost by about $670,000. AI also creates risk classes that did not exist three years ago: <strong>bad code at scale, activity bloat (motion mistaken for progress), runaway token spend, single-vendor dependency, and agent tech debt.<\/strong>"], "impl": {"Foundational": "Shadow-AI and injection exposure is likely live today; close it first", "Developing": "Basic controls exist; add drift monitoring, red-teaming, and vendor diligence", "Capable": "Security is structured; tighten agent identity, access, and reliability monitoring", "Advanced": "AI security is mature and defensible to customers and regulators"}, "questions": [{"id": "6.1", "risk": "R2", "gate": null, "label": "", "na": null, "a": ["No specific defenses.", "We know the risks.", "Some systems have defenses.", "Controls are mapped to the OWASP Top 10 lists for LLM and agentic applications, covering direct and indirect injection.", "Every AI system that feeds downstream systems meets the controls.", "The controls are reviewed when OWASP or threat intelligence updates."], "q": "How do you defend AI systems against prompt injection and insecure output handling?"}, {"id": "6.2", "risk": "R1", "gate": 3, "label": "shadow-AI controls", "na": null, "a": ["No controls.", "We know staff use unapproved tools.", "Guidance has been issued.", "An approved-tool catalog, enterprise tiers (no training on our data, single sign-on, data processing agreements), and data-loss guidance are in place.", "Unsanctioned use, including unapproved coding agents and browser extensions, is detected and acted on.", "Controls are reviewed quarterly."], "q": "How do you control shadow AI and data leakage?"}, {"id": "6.3", "risk": "R3", "gate": null, "label": "", "na": null, "a": ["We do not.", "We rely on user complaints.", "Some outputs are spot-checked.", "Quality monitoring with defined thresholds covers high-stakes outputs.", "Monitoring runs continuously with alerts.", "Thresholds are reviewed quarterly."], "q": "How do you catch hallucinations and quality loss in high-stakes outputs?"}, {"id": "6.4", "risk": "R3", "gate": null, "label": "", "na": null, "a": ["We do not.", "We know drift happens.", "We check manually after incidents.", "Drift monitoring is defined for each production AI system.", "Drift is monitored continuously, and provider updates trigger re-evaluation.", "The approach is reviewed quarterly."], "q": "How do you detect model and data drift, including provider-side model updates?"}, {"id": "6.5", "risk": "R2", "gate": null, "label": "", "na": null, "a": ["We do not.", "We know we should.", "Some ad hoc tests have been run.", "A red-team plan covers jailbreaks, injection, goal hijack, and data exfiltration in proportion to risk.", "Tests run before and after release for every high-risk system.", "Findings feed controls, and the plan is updated quarterly."], "q": "How do you red-team AI systems?"}, {"id": "6.6", "risk": "R2", "gate": 4, "label": "agent controls", "na": "noagents", "a": ["Agents use shared human credentials with broad access.", "We know controls are needed.", "Some agents have restricted access.", "A standard requires a separate identity per agent, least-privilege scopes, an approved tool list, and human approval for high-impact actions.", "Every agent meets the standard, and we can show what each agent can access and has done.", "Agent access is reviewed quarterly."], "q": "Where agents have tool or system access, how is that access controlled?"}, {"id": "6.7", "risk": "R7", "gate": null, "label": "", "na": null, "a": ["We do not.", "We check price and features only.", "Some vendors are reviewed.", "A due-diligence checklist covers training opt-out, retention, residency, SOC 2, a data processing agreement, lock-in, and failover.", "Every AI vendor passes the checklist before use.", "Vendors are re-assessed yearly, including whether some workloads justify in-house inference."], "q": "How do you assess AI vendors and foundation-model providers?"}, {"id": "6.8", "risk": "R2", "gate": null, "label": "", "na": null, "a": ["Anyone can install them.", "We know this is a risk.", "Some are reviewed.", "An approved list and vetting criteria (source, permissions, data flows) are in place.", "The list is enforced technically, versions are pinned, and changes are monitored.", "The list is reviewed quarterly against new advisories."], "q": "How do you vet connectors, plug-ins, and MCP servers that AI tools and agents use?"}, {"id": "6.9", "risk": "R7", "gate": null, "label": "", "na": null, "a": ["The feature fails.", "We know this is a risk.", "Some systems retry.", "A documented fallback exists for each critical AI system.", "Fallbacks have been tested.", "Failure drills run at least twice a year."], "q": "What happens when an AI provider is down or rate-limits you?"}, {"id": "6.10", "risk": "R2", "gate": null, "label": "", "na": null, "a": ["Nothing specific.", "We know the risk.", "Manual review only.", "A written standard requires static analysis, dependency and secrets scanning, and review for AI-written code.", "The standard is enforced in CI for all repositories.", "Findings are reviewed and rules tuned quarterly."], "q": "How do you catch security flaws in AI-generated code?"}]}, {"id": "7", "title": "Regulatory and compliance readiness", "short": "Regulatory and compliance", "sub": "Can you defend your AI to regulators, enterprise buyers, and courts?", "intro": ["Regulators and enterprise buyers now expect you to defend your AI, and this section assesses whether you can. Under the <strong>EU AI Act<\/strong>, as amended by the 2026 Digital Omnibus, transparency duties for chatbots and AI-generated content apply from August 2, 2026, high-risk duties for Annex III uses (such as hiring and credit) from December 2, 2027, and duties for AI in regulated products from August 2, 2028. Penalties reach €35 million or 7 percent of global turnover. In the US, California's automated decision-making regulations and Colorado SB 26-189 apply from January 1, 2027. The <strong>NIST AI RMF<\/strong>, certifiable <strong>ISO/IEC 42001<\/strong>, and <strong>ISO/IEC 42005<\/strong> for impact assessments are the reference frameworks, with sector overlays for fintech, healthtech, and legaltech. <em>(Several items are in flux; see the sources appendix and verify the specifics that apply to you.)<\/em>"], "impl": {"Foundational": "Map your regimes and risk-tier your systems before regulation or a buyer forces it", "Developing": "Awareness exists; adopt a framework and meet the nearest deadlines", "Capable": "Compliance is structured; formalize transparency and sector overlays", "Advanced": "Compliance is a sales advantage (e.g., ISO 42001) and a moat as rules tighten"}, "questions": [{"id": "7.1", "risk": "R5", "gate": null, "label": "", "na": null, "a": ["No.", "We know rules exist.", "Some systems have been reviewed.", "A regulatory map covers our markets and use cases, with each system placed in a risk tier (such as EU AI Act unacceptable, high, limited, or minimal).", "The map is kept current as systems are added.", "The map is reviewed quarterly with counsel."], "q": "Do you know which AI regimes apply to you and each system's risk tier?"}, {"id": "7.2", "risk": "R5", "gate": null, "label": "", "na": null, "a": ["No.", "We know deadlines exist.", "We track some dates.", "A compliance calendar covers the dates that affect us (for example, EU AI Act transparency and high-risk dates, and the January 1, 2027 state rules on automated decisions), each with a plan.", "The plans are on track, with owners.", "The calendar is reviewed monthly."], "q": "Do you track enforcement dates and plan for them?"}, {"id": "7.3", "risk": "R5", "gate": null, "label": "", "na": null, "a": ["No.", "We know the frameworks.", "We have read them.", "Our practices are mapped to the NIST AI RMF or ISO/IEC 42001, calibrated to our strictest obligation.", "The mapping is used in reviews and audits.", "The mapping is updated yearly; certification is held or planned."], "q": "Have you adopted a recognized AI risk framework?"}, {"id": "7.4", "risk": "R6", "gate": null, "label": "", "na": null, "a": ["We do not.", "We know they apply.", "Some disclosures exist.", "A written standard covers chatbot disclosure, labeling of synthetic content, and provenance where required.", "Every product and communication meets the standard.", "The standard is reviewed as rules change."], "q": "How do you meet transparency duties for AI chatbots and AI-generated content?"}, {"id": "7.5", "risk": "R5", "gate": null, "label": "", "na": "nosector", "a": ["We have not considered them.", "We know it applies.", "Some requirements are met informally.", "The sector requirements are documented and mapped to our AI systems.", "The requirements are met and evidenced.", "The mapping is reviewed with sector counsel yearly."], "q": "How do you address the sector rules that apply to your AI (model-risk management in fintech, HIPAA and FDA rules in healthtech, professional duties in legaltech)?"}, {"id": "7.6", "risk": "R4", "gate": null, "label": "", "na": "nodecisions", "a": ["We have not considered them.", "We know obligations apply.", "Some steps are taken.", "An impact assessment (ISO/IEC 42005 is a usable template), bias audit, pre-use notice, and human-review path are required before launch.", "Every such system meets the requirements.", "Assessments and audits are repeated at least yearly."], "q": "Where AI shapes consequential decisions (hiring, credit, eligibility), how do you meet your obligations?"}, {"id": "7.7", "risk": "R1", "gate": null, "label": "", "na": null, "a": ["We do not.", "We know we should.", "Some uses have been reviewed.", "A privacy assessment is required for every AI use that handles personal data.", "Assessments are completed before launch.", "Assessments are reviewed yearly and when uses change."], "q": "How do you assess privacy for AI uses that handle personal data?"}, {"id": "7.8", "risk": "R6", "gate": null, "label": "", "na": null, "a": ["We struggle with each questionnaire.", "We answer case by case.", "Some standard answers exist.", "A standard answer pack and trust page cover AI governance, security, and data use.", "The pack is used in every deal, and AI contract clauses are tracked.", "The pack is updated quarterly and used as a sales asset."], "q": "How well can you answer enterprise customers' AI security and governance questions?"}, {"id": "7.9", "risk": "R5", "gate": null, "label": "", "na": null, "a": ["We have not considered it.", "We know there is risk.", "Some guidance exists.", "A written policy covers training-data rights, licenses of AI-generated code, and ownership of outputs.", "The policy is applied, and scanning checks license issues.", "The policy is reviewed yearly with counsel."], "q": "How do you manage intellectual property risk from AI?"}, {"id": "7.10", "risk": "R5", "gate": null, "label": "", "na": null, "a": ["No.", "We know records are missing.", "Some documentation exists.", "A records standard covers model documentation, decisions, logs, and assessments.", "Records exist for every production AI system.", "Records are tested in mock audits."], "q": "Could you produce the records a regulator or auditor would request?"}]}, {"id": "8", "title": "AI value, ROI, and unit economics", "short": "Value and unit economics", "sub": "Can you prove AI is working—and that it does not quietly destroy your margin?", "intro": ["Measure AI like a business investment, or you can neither prove it works nor see it eroding your margin. According to MIT (2025), <strong>95 percent of enterprise generative-AI pilots show zero measurable P&amp;L return<\/strong>, and the cause is integration and measurement, not model quality. Only 51 percent of organizations can confidently evaluate the ROI of their AI spend (CloudZero, 2025). The old engineering metrics (lines of code, raw PR velocity, defect count, cost per engineer) no longer capture AI's effect. Without a refreshed measurement stack, <strong>AI investment is unfalsifiable and unprovable.<\/strong>"], "impl": {"Foundational": "AI value is anecdotal; build a scorecard before spending more", "Developing": "Some metrics exist; tie initiatives to business KPIs and track unit economics", "Capable": "Measurement is working; protect margin and enforce production-vs-pilot discipline", "Advanced": "AI is run like a P&amp;L; value and economics are instrumented and defensible"}, "questions": [{"id": "8.1", "risk": "R8", "gate": 4, "label": "KPI mapping", "na": null, "a": ["No.", "We know it should be.", "Some initiatives are mapped.", "Every material initiative has a KPI, and unmapped initiatives are treated as red flags.", "KPIs are tracked and reported.", "KPIs are reviewed quarterly, and initiatives are stopped if they miss."], "q": "Is each material AI initiative mapped to a business KPI the board reviews?"}, {"id": "8.2", "risk": null, "gate": null, "label": "", "na": null, "a": ["We do not.", "We know seat counts only.", "Some usage data is collected.", "Defined measures cover active use per seat and tasks per user.", "Measures are tracked and treated as a leading indicator, not proof of value.", "Measures are reviewed quarterly."], "q": "How do you track adoption and depth of use?"}, {"id": "8.3", "risk": "R8", "gate": null, "label": "", "na": null, "a": ["We do not know.", "It is mostly pilots.", "Some pilots have shipped.", "A rule sets when a pilot must be moved to production or stopped.", "The rule is enforced, and the production share is tracked.", "The share is reviewed quarterly."], "q": "How much of your AI work is in production rather than in pilots?"}, {"id": "8.4", "risk": "R8", "gate": null, "label": "", "na": null, "a": ["No.", "Token spend only.", "Some estimates exist.", "Defined measures cover cost per workflow, ticket, or feature, AI cost as a percentage of COGS, and contribution margin.", "The measures are tracked, and token spend is forecast as a budget line.", "The measures are reviewed monthly."], "q": "Do you track AI unit economics?"}, {"id": "8.5", "risk": "R8", "gate": null, "label": "", "na": "noproduct", "a": ["We do not.", "We know margin is at risk.", "Some caching or routing is in place.", "A margin-protection plan covers caching, batching, routing, fine-tuning, and usage-aligned pricing.", "The plan is in effect, and heavy users do not erode margin.", "The plan is reviewed quarterly."], "q": "How do you protect gross margin from product AI costs?"}, {"id": "8.6", "risk": "R8", "gate": null, "label": "", "na": null, "a": ["Never.", "Ad hoc.", "Some teams review metrics.", "A cadence is set: operational metrics weekly or monthly, business-value metrics quarterly, each with an owner.", "The cadence is followed.", "The cadence and metrics are reviewed yearly."], "q": "How often are AI metrics reviewed, and by whom?"}, {"id": "8.7", "risk": "R8", "gate": null, "label": "", "na": null, "a": ["No.", "We know we should.", "Sometimes.", "A baseline is required before launch.", "Every AI use has a baseline, and impact is measured against it.", "Baseline methods are reviewed yearly."], "q": "Do you measure a baseline before launching an AI use?"}, {"id": "8.8", "risk": "R8", "gate": null, "label": "", "na": null, "a": ["Lines of code and raw velocity.", "We know the old metrics mislead.", "Some new metrics are tracked.", "The new measurement stack is defined: AI code share, complexity-adjusted velocity, code turnover ratio, cost per ticket or feature, and a quarterly developer-experience pulse.", "The stack is tracked across teams.", "The stack is reviewed and refined quarterly."], "q": "Which engineering metrics do you use to judge AI's effect?"}, {"id": "8.9", "risk": "R8", "gate": null, "label": "", "na": null, "a": ["It disappears unnoticed.", "We know it is not tracked.", "Some managers redeploy it informally.", "A written approach sets how saved capacity is redeployed or turned into cost savings.", "Redeployment is tracked against the approach.", "Results are reviewed quarterly."], "q": "When AI saves time, what happens to the capacity?"}, {"id": "8.10", "risk": "R8", "gate": null, "label": "", "na": "noproduct", "a": ["No.", "We know we should.", "Some usage data exists.", "Defined measures cover usage, retention, and willingness to pay for AI features.", "The measures are tracked and drive roadmap decisions.", "The measures are reviewed quarterly."], "q": "Do you measure whether customers get value from AI features?"}], "reference": "<div class=\"sec__ref\">\n      <div class=\"sec__ref-label\">Reference<\/div>\n      <h4>The new measurement stack<\/h4>\n      <p>Replacing the old metrics with the new ones is what makes AI investment falsifiable: as AI reshapes engineering, only the right-hand column can prove, or disprove, its value.<\/p>\n      <table class=\"ref-table\">\n        <thead><tr><th>Old metric<\/th><th>New metric<\/th><\/tr><\/thead>\n        <tbody>\n          <tr><td>Lines of code<\/td><td>AI code share (% AI-generated)<\/td><\/tr>\n          <tr><td>PR / raw velocity<\/td><td>Complexity-adjusted velocity<\/td><\/tr>\n          <tr><td>Defect count<\/td><td>Code turnover ratio (churn of recently shipped code)<\/td><\/tr>\n          <tr><td>Cost per engineer<\/td><td>Cost per ticket / cost per feature<\/td><\/tr>\n          <tr><td>Annual engagement survey<\/td><td>Quarterly developer-experience (DX) pulse<\/td><\/tr>\n        <\/tbody>\n      <\/table>\n    <\/div>"}], "overlay": null, "stages": [{"max": 99, "name": "AI Unaware", "looks": "AI use is individual and invisible to leadership", "path": "Foundation work only: ownership, AI policy, acceptable use, shadow-AI control, data basics"}, {"max": 199, "name": "AI Exploring", "looks": "Pilots and tools, but rules are drafts", "path": "Structured strategy plus low-risk internal pilots; close governance and security gaps in parallel"}, {"max": 299, "name": "AI Developing", "looks": "A named owner, written rules, human review, and some AI in production", "path": "Move proven pilots to production; stand up evals, measurement, and a real operating model"}, {"max": 349, "name": "AI Capable", "looks": "AI run as a portfolio, with inventory, evals, incident handling, and KPIs", "path": "Develop an organization-wide AI strategy and department blueprint; scale supervised agents"}, {"max": 400, "name": "AI Leading", "looks": "AI is part of how you compete, and its controls help you sell", "path": "Press the advantage: product-embedded AI, proprietary-data moat, compliance as a sales asset"}], "useCases": [{"title": "If you are at AI Exploring (stage 2)", "intro": "Start here. These use cases carry low risk, deliver fast value, and expose no regulated or customer data. <em>Required first: an acceptable-use policy (5.2) and shadow-AI controls (6.2).<\/em>", "items": [["Internal knowledge assistant", "retrieval over docs and wikis for support and onboarding, on a governed tier that respects existing permissions"], ["Engineering acceleration", "coding assistants with review gates and IP-safe configuration"], ["Content and go-to-market drafting", "marketing, sales collateral, and proposal drafts with human review"], ["Meeting and ticket summarization", "less internal admin work"]]}, {"title": "If you are at AI Developing (stage 3)", "intro": "Move proven pilots into production with governance and measurement. <em>Required first: evaluation suites (3.3), an AI inventory (5.3), and KPI mapping (8.1).<\/em>", "items": [["Spec-first software delivery", "specifications and verification built first, AI implementing to reviewed specs, measured with the new metric stack"], ["Customer support assistant", "deflection and agent-assist with evals, guardrails, escalation, and chatbot disclosure"], ["Internal ops automation", "back-office automation, where MIT found the largest measured ROI"], ["Sales and pipeline intelligence", "lead scoring and proposal automation tied to win-rate metrics"], ["Product-embedded AI (v1)", "a customer-facing AI feature with latency and cost targets and eval coverage"]]}, {"title": "If you are at AI Capable or AI Leading (stages 4–5)", "intro": "Build strategic, product-defining AI. <em>Required first: agent identity and least-privilege access (6.6), an incident path with kill switches (5.5), and an impact assessment for any AI that shapes decisions about people (7.6).<\/em>", "items": [["Agent-ready engineering", "chained planner, implementer, and reviewer delivery on agent-ready codebases (monorepos, <code>AGENTS.md<\/code>, clean boundaries), governed by the L1–L5 cost curve"], ["Supervised agentic workflows", "multi-step agents under least-privilege scopes, spend caps, and human approval gates"], ["Differentiated product-embedded AI", "features grounded in proprietary data that competitors cannot replicate"], ["Proprietary-data moat", "data products and feedback loops that compound with usage"], ["Sovereign AI Factory", "in-house inference (owned GPUs or weights) where regulated, residency, or 24/7 workloads justify it"], ["Compliance as a product asset", "ISO 42001 or auditable governance as an enterprise-sales differentiator"], ["Model-agnostic architecture", "orchestration that reduces vendor lock-in risk and protects margin"]]}], "next": [{"when": "Any risk area rated Critical", "step": "<strong>Comply<\/strong>", "offer": "Foundation Starter ($18K, 6 weeks): AI principles policy, starter risk register, human-review path, agent controls, and a 90-day roadmap"}, {"when": "AI Unaware or AI Exploring", "step": "<strong>Train<\/strong>, then <strong>Comply<\/strong>", "offer": "The tech-driven training track (13 modules), mapped section by section to this assessment, followed by Foundation Starter"}, {"when": "AI Developing", "step": "<strong>Adopt<\/strong>", "offer": "Foundation Standard ($38K, 10 weeks), which includes the department blueprint, governance charter, full risk register, and CAIO onboarding kit, plus the Pillar Adoption Framework for your sharpest gap (for example, the <em>AI-Assisted SDLC &amp; Architecture Decision Framework<\/em> or the <em>AI Governance &amp; Regulatory Compliance Framework<\/em>)"}, {"when": "AI Capable", "step": "<strong>Adopt<\/strong> across business units", "offer": "Foundation Enterprise ($72K+, 12 weeks), with the Intelligence Subscription to stay current"}, {"when": "AI Leading", "step": "<strong>Embed<\/strong>", "offer": "Embedded Advisory: a fractional CAIO (management side) or a senior technical advisor beside your engineers, 2–4 days a month ($15K–$30K/month)"}], "facilitated": "A facilitated AI Readiness Assessment ($15,000–$35,000) checks the evidence behind each score and delivers the stage, the heat map, a starter risk register, and a 90-day plan.", "guideTitle": "Investor and board conversation guide", "guideSub": "Use these framings when you discuss AI strategy and ROI with your board and investors. Each answer holds only if the evidence behind it exists.", "guide": [["\"Where is the ROI on AI spend?\"", "\"Every material initiative is mapped to a board KPI on a scorecard, with X% of AI workflows now in production—not pilots—and measured impact on [cycle time / cost-to-serve / margin].\""], ["\"Are we exposed on data or security?\"", "\"We have an acceptable-use policy and shadow-AI controls, an AI inventory and risk register, and our controls map to the OWASP LLM and agentic Top 10 lists and the NIST AI RMF.\""], ["\"What can our AI agents do without a human?\"", "\"Each agent has its own identity, least-privilege access, a spend cap, and a kill switch. High-impact actions need human approval, and every action is logged.\""], ["\"Will AI erode our gross margin?\"", "\"We track AI cost as a % of COGS and contribution margin by segment, with caching, model routing, and usage-aligned pricing to protect margin as usage grows.\""], ["\"What is our competitive moat in AI?\"", "\"Our proprietary [transactional/behavioral/clinical] data compounds with usage and grounds product features that generic models cannot replicate.\""], ["\"Are we compliant as regulation lands?\"", "\"We risk-tier every AI system against the EU AI Act and state rules, and we treat ISO 42001-style governance as a sales advantage, not just a cost.\""], ["\"Why not just build it all ourselves?\"", "\"We build only where AI is a true differentiator and buy the commodity layer. Agentic coding has made building cheaper, so we revisit the line every quarter.\""]]};
+</script>
 <script>
 /* ============================================================
-   ASSESSMENT MODEL — Technology-Driven Business Edition
+   IIIBC AI readiness assessment v3 — scoring model and page logic.
+   Method: assessment/assess-method.md (v1.2). Content: MODEL (generated
+   from assessment/*.md). Scoring functions are pure so they can be tested.
    ============================================================ */
 const LEVELS = ['Foundational','Developing','Capable','Advanced'];
+const BANDS = [15,30,42];                       // per 50-point area
+const STRENGTH = s => s < 2.5 ? 'Weak' : (s < 4 ? 'Partial' : 'Strong');
+const EXPO_NAME = {1:'Low',2:'Medium',3:'High'};
+const MATRIX = {3:{Weak:'Critical',Partial:'High',Strong:'Medium'},
+                2:{Weak:'High',Partial:'Medium',Strong:'Low'},
+                1:{Weak:'Medium',Partial:'Low',Strong:'Low'}};
+const RATING_ORDER = {Critical:0,High:1,Medium:2,Low:3};
+const AUTONOMY_EXPO = {A0:1,A1:1,A2:2,A3:2,A4:3};
 
-// bands: [maxForFoundational, maxForDeveloping, maxForCapable] (Advanced = above)
-const SECTIONS = [
-  { id:1, title:"AI strategy and leadership alignment", short:"Strategy and leadership",
-    sub:"Does a technical leader actually steer AI, or is it drifting bottom-up?",
-    intro:"AI needs an owner, a thesis, and a prioritized portfolio, and this section tests whether you have all three. McKinsey's <em>State of AI 2025</em> found that the binding constraint on AI value is <strong>leaders not steering fast enough</strong>, not employee willingness. Only about 1 percent of companies rate themselves \"AI mature.\" In founder- and CTO-led growth firms, AI direction is often informal, which is how bottom-up drift starts.",
-    bands:[6,12,17],
-    impl:{"Foundational":"AI is drifting bottom-up; establish ownership and a position before spending more.","Developing":"A direction exists; sharpen the competitive thesis and prioritize the portfolio.","Capable":"Leadership is aligned; focus on resourcing the one initiative that moves competitive position.","Advanced":"Strategy is a strength; press the advantage and instrument it tightly."},
-    questions:[
-      "A named senior leader (CTO, CEO, CDO, or CAIO) owns AI strategy accountability—including the authority to prioritize, fund, and kill or scale initiatives.",
-      "Leadership can articulate a clear <strong>AI position</strong>—whether the company is an aggressive adopter, fast follower, or risk-conservative operator—and the rationale for it.",
-      "We have a documented <strong>competitive thesis</strong> on AI: where AI widens our moat, where it commoditizes us, and which AI-native entrants could disintermediate us.",
-      "We maintain a <strong>prioritized portfolio</strong> of AI initiatives, each traceable to a business outcome, rather than scattered, team-level experiments.",
-      "We can name the single AI initiative in the next 12 months that would most change our competitive position—and we are resourcing it deliberately.",
-      "We make <strong>build-vs-buy</strong> decisions deliberately: we build only where AI is a true product differentiator, and we buy or integrate commodity capability. (Research signal: according to MIT (2025), buying or partnering succeeds about 67 percent of the time, against about 33 percent for internal builds.)",
-      "The board or investors are engaged on AI as a strategic topic, and leadership can answer their AI ROI and governance questions with evidence, not assertions."
-    ]},
-  { id:2, title:"Data readiness and proprietary advantage", short:"Data and proprietary advantage",
-    sub:"Is your data ready to power AI, and does it compound into a moat?",
-    intro:"Your data decides whether AI works and whether it builds a moat, so this section assesses readiness and advantage together. Gartner forecasts that <strong>60 percent of AI projects will be abandoned through 2026 due to data that is not AI-ready</strong> (about 80 percent for generative AI). For technology operators, proprietary data is also the durable moat that foundation models cannot replicate.",
-    bands:[6,12,17],
-    impl:{"Foundational":"Data infrastructure and governance must be addressed before AI is viable at scale.","Developing":"Targeted data quality, lineage, and access work makes production AI viable.","Capable":"Data supports production AI; prioritize use cases matching your strongest data.","Advanced":"Data is a strategic asset and a moat; compound it deliberately."},
-    questions:[
-      "We have an inventory of the data we collect and store across the product and operations, with clear classification of sensitivity.",
-      "Our data is <strong>AI-ready</strong> for our priority use cases: representative of real patterns and edge cases, consistently labeled, and clean enough to ground a model (not just demo-clean).",
-      "We have <strong>data lineage</strong>: we can trace an AI-relevant output back through its sources and transformations. (Few organizations have this visibility yet, and its absence is a common reason AI audits fail.)",
-      "We hold <strong>proprietary data</strong> (transactional, behavioral, clinical, or domain-specific) structured so that it compounds as a competitive advantage as the product is used.",
-      "Our data is <strong>accessible to AI tools</strong> through documented APIs, a data catalog, or pipelines. It is not stranded in silos that AI cannot reach.",
-      "We have a data governance policy that defines ownership, access controls, retention, and acceptable use, including which data may be sent to third-party AI services.",
-      "Where we ground models in company knowledge, we use an appropriate mechanism (e.g., retrieval-augmented generation) rather than ad hoc copy-paste, with controls against retrieval and embedding leakage."
-    ]},
-  { id:3, title:"AI platform, engineering, and software delivery", short:"Platform and engineering",
-    sub:"Can you ship AI to production reliably—and is AI re-engineering how you build software?",
-    intro:"<strong>Map where engineering time actually goes before you measure AI productivity, and build verification before you scale AI code generation.</strong> This section covers two axes that matter to a technology operator: shipping <strong>AI in your product</strong> (MLOps/LLMOps) and using <strong>AI to rebuild your own software delivery</strong> (the SDLC). Many AI initiatives never reach production. Gartner predicts that 60 percent of AI projects unsupported by AI-ready data will be abandoned through 2026, and most growth-stage companies sit at MLOps maturity level 0–1. On the delivery side, writing code takes only <strong>about 30–40 percent of engineering effort</strong>. The other 60–70 percent goes to incident response, reviews, design, requirements, and testing. A tenfold speedup in coding therefore yields only a <strong>two- to threefold overall gain</strong> if those surrounding workflows stay unchanged. The most expensive mistake teams make in 2026 is scaling AI code generation <em>before</em> building the verification infrastructure (tests, validators, guardrails) to catch what it produces.",
-    reference:`<div class="sec__ref">
-      <div class="sec__ref-label">Reference · self-placement</div>
-      <h4>Engineering AI maturity and cost</h4>
-      <p>Monthly AI cost per engineer rises roughly 1,000 times from L1 to L5, so token spend is becoming a real line item in engineering budgets. Place your engineering organization on this curve.</p>
-      <table class="ref-table">
-        <thead><tr><th>Level</th><th>Mode</th><th>Monthly AI cost per engineer</th><th>Implication</th></tr></thead>
-        <tbody>
-          <tr><td>L1–L2</td><td>AI-assisted / augmented (autocomplete, chat)</td><td>~$20</td><td>Tool adoption; little process change</td></tr>
-          <tr><td>L3</td><td>Spec-centric (spec-first; AI implements to spec)</td><td>~$200</td><td>Process redesign begins; verification-first</td></tr>
-          <tr><td>L4</td><td>Agentic (chained agents plan/implement/review)</td><td>~$2,000</td><td>Cost shifts from headcount to compute</td></tr>
-          <tr><td>L5</td><td>Full autonomy (agents own multi-step delivery)</td><td>~$20,000</td><td>Capital-vs-operating mix reshapes workforce planning</td></tr>
-        </tbody>
-      </table>
-      <p class="ref-note"><strong>Three cost levers for the C-suite:</strong> (1) <strong>model specialization:</strong> use expensive reasoning models for planning only and cheap, fast models for bulk implementation; (2) <strong>own the inference stack where it earns its keep:</strong> rent APIs for experiments, but sovereign workloads (regulated data, residency, 24/7 operations) may justify an in-house AI Factory; (3) <strong>capital vs. operating mix:</strong> higher maturity trades engineer headcount for inference spend, so plan the curve instead of lagging it. Agent-ready codebases (monorepos, <code>AGENT.md</code> onboarding docs, clean module boundaries) are a prerequisite. Legacy codebases that frustrate humans frustrate agents at machine speed.</p>
-    </div>`,
-    bands:[5,10,15],
-    impl:{"Foundational":"AI lives in notebooks and demos; build the path to production first.","Developing":"Basics exist; add versioning, evals, and observability before scaling.","Capable":"Production engineering supports multiple AI features; harden monitoring and rollback.","Advanced":"Mature LLMOps; AI ships and is governed like any production system."},
-    questions:[
-      "We have a defined path to deploy AI features to production, with a separation between staging or experimentation environments and production.",
-      "We <strong>version and peer-review</strong> the things that determine AI behavior: prompts, models, retrieval configuration, and (where relevant) training data and features. Where AI generates production code, <strong>specifications and tests are checked into the repo, versioned, and reviewed</strong>. The spec is the new code review.",
-      "We run <strong>evaluation suites and regression tests</strong> on AI outputs before promoting a prompt or model change, using domain-specific test cases, not just vendor benchmarks. We build verification infrastructure <em>before</em> scaling AI code generation. Where agents write code, we use a <strong>chain (planner → implementer → independent reviewer)</strong> rather than trusting one agent end-to-end.",
-      "We have <strong>production observability</strong> for AI: logging and tracing of prompts, responses, latency, and cost, with alerting on anomalies (including multi-step and agent traces).",
-      "We can <strong>roll back</strong> a prompt or model change quickly when quality regresses, and a named owner is responsible for each production AI system's lifecycle.",
-      "Our infrastructure supports AI cost controls at the engineering layer (rate limiting, quotas, caching, and model routing), so usage cannot cause runaway spend."
-    ]},
-  { id:4, title:"People, talent, and human-AI collaboration", short:"People and talent",
-    sub:"Do your people—and your workflows—actually capture the value?",
-    intro:"AI pays off only when workflows are redesigned around it and humans stay accountable for results, and this section assesses both. McKinsey's <em>State of AI</em> research found that <strong>workflow redesign is the single strongest predictor of AI business impact</strong>, yet about 75 percent of adopters have not redesigned any workflow. Workday (2026) found that about 40 percent of AI time savings is lost to reworking AI output when roles are not redesigned. As AI executes more of the work, <strong>human leverage moves upstream</strong>: engineers work more as architects and specifiers, and managers review designs and specs rather than diffs. <strong>Accountability for outcomes stays human.</strong> AI can draft, execute, and review, but it cannot own a result.",
-    bands:[6,12,17],
-    impl:{"Foundational":"Invest in AI literacy and a first workflow redesign before scaling tools.","Developing":"Champion-led adoption with workflow redesign is the right entry point.","Capable":"People are ready; close the two-track gap and protect against skill atrophy.","Advanced":"Talent density and workflow design are a strength; scale at organizational pace."},
-    questions:[
-      "AI fluency is <strong>broad-based</strong> across relevant teams, not concentrated in a small, unsupported minority (the \"two-track\" divide between AI users and non-users).",
-      "We have <strong>redesigned at least one core workflow</strong> around AI by re-engineering roles, handoffs, and accountability (e.g., engineers shifting toward specification and verification; reviewers focusing on designs over diffs), rather than bolting AI onto an unchanged process.",
-      "We have a deliberate <strong>upskilling and change-management</strong> approach (AI champions, enablement, manager sponsorship), not just a tool rollout.",
-      "Where we have an AI leader or function, they have a real mandate (a reporting line to senior leadership, a pilot budget, and data access), not a \"vanity title.\" (Without that mandate, new AI leaders often spend year one merely compiling inventories.)",
-      "We have internal <strong>AI builder talent</strong> (or a deliberate plan to acquire it) in proportion to what we have chosen to build versus buy.",
-      "We have safeguards against <strong>over-reliance and skill atrophy</strong>: AI augments expert judgment rather than quietly replacing it in high-stakes work.",
-      "We preserve institutional knowledge so AI systems and workflows do not depend on a single person, and turnover does not break them."
-    ]},
-  { id:5, title:"Governance, risk, and operating model", short:"Governance and operating model",
-    sub:"Is AI governed proportionately—or is risk concentrating in the gaps?",
-    intro:"Growth-stage firms need governance that is lightweight but real, because unmanaged risk concentrates where governance is <em>absent</em>. This section assesses governance in proportion to your stage and data sensitivity. According to IBM, hub-and-spoke (\"hybrid\") operating models deliver about 36 percent higher AI ROI than decentralized ones. <strong>Engineering cannot change the operating model alone.</strong> Alignment across procurement, security, legal, finance, and HR is the gating factor: an AI Factory built without cost guardrails, data sovereignty, or role realignment stalls.",
-    bands:[6,12,17],
-    impl:{"Foundational":"Establish a lightweight AI policy, acceptable-use policy (AUP), and model inventory immediately.","Developing":"Core artifacts exist; add human-in-the-loop rules and an operating model.","Capable":"Governance is functioning; formalize the council and embed risk as a design input.","Advanced":"Governance is a competitive asset; ready for enterprise buyers and audits."},
-    questions:[
-      "We have an <strong>AI policy</strong> that states principles, roles, and approval gates for higher-risk use cases, in proportion to our stage and the sensitivity of our data.",
-      "We have an <strong>acceptable-use policy</strong> for employee use of public or third-party AI tools, and staff know what data may and may not be entered into them.",
-      "We maintain an <strong>AI risk register</strong> and a <strong>model inventory</strong>: we can list the AI systems we operate (including third-party and product-embedded ones), with their purpose, risk level, and owner.",
-      "We have defined <strong>human-in-the-loop rules</strong>: where a human must review, or be able to override, an AI-influenced consequential decision.",
-      "We have an <strong>incident detection and escalation</strong> path for AI failures or harms. When an AI system produces a wrong or damaging output, people know what to do.",
-      "We have a defined <strong>operating model</strong> for AI (centralized, federated, or hub-and-spoke) and a cross-functional AI council spanning engineering, security, legal, finance, and HR, so the organization moves along the AI maturity curve together rather than engineering moving alone.",
-      "We treat risk, safety, and bias as <strong>design inputs</strong> in new AI work, not as a bolt-on review at the end."
-    ]},
-  { id:6, title:"Security and operational reliability", short:"Security and reliability",
-    sub:"Are your AI systems safe from attack, leakage, and silent failure?",
-    intro:"AI opens a new attack surface and new failure modes, and this section tests whether your security and reliability controls cover them. The <strong>OWASP Top 10 for LLM Applications (2025)</strong> and <strong>Top 10 for Agentic Applications (2026)</strong> define the modern AI attack surface: prompt injection, sensitive-information disclosure, excessive agency, and more. Roughly <strong>half to three-fifths of employees use unapproved AI tools</strong> (BlackFog and Cybernews, 2025), and IBM finds that high shadow-AI use raises the average breach cost by about $670,000. AI also creates risk classes that did not exist three years ago: <strong>bad code at scale, activity bloat (motion mistaken for progress), runaway token spend, single-vendor dependency, and agent tech debt.</strong>",
-    bands:[6,12,17],
-    impl:{"Foundational":"Shadow-AI and injection exposure is likely live today; close it first.","Developing":"Basic controls exist; add drift monitoring, red-teaming, and vendor diligence.","Capable":"Security is structured; tighten agentic controls and reliability monitoring.","Advanced":"AI security is mature and defensible to customers and regulators."},
-    questions:[
-      "We can map our AI controls to a recognized framework (e.g., OWASP Top 10 for LLMs), and we have addressed <strong>prompt injection</strong> (direct and indirect) and <strong>insecure output handling</strong> for any AI that feeds downstream systems.",
-      "We have controls against <strong>shadow AI and data leakage</strong>: an approved-tool catalog, guidance (or DLP) that prevents sensitive data from being pasted into consumer AI tools, and a way to discover unsanctioned use.",
-      "We monitor for <strong>hallucination and quality degradation</strong> in high-stakes outputs, not just uptime and latency, because fluent wrong answers pass normal monitoring.",
-      "We monitor for <strong>model and data drift</strong> over time, including provider-side model updates that can silently change behavior.",
-      "We <strong>red-team and adversarially test</strong> AI systems for jailbreaks, injection, and data exfiltration before and after release, in proportion to risk.",
-      "Where we use <strong>autonomous agents</strong> with tool or system access, they run under least-privilege scopes, with human approval gates for high-impact actions, and we can answer \"what can this agent access?\"",
-      "We conduct <strong>vendor and foundation-model due diligence</strong>: data use and training opt-out, retention, data residency, SOC 2, a signed DPA, and an assessment of lock-in and failover risk. That assessment includes whether sovereign workloads (regulated data, residency, 24/7 operations) justify in-house inference (owned GPUs or weights) rather than rented APIs."
-    ]},
-  { id:7, title:"Regulatory and compliance readiness", short:"Regulatory and compliance",
-    sub:"Can you defend your AI to regulators, enterprise buyers, and courts?",
-    intro:"Regulators and enterprise buyers now expect you to defend your AI, and this section assesses whether you can. The regulatory baseline is rising fast. The <strong>EU AI Act</strong> (staggered obligations through 2026–2027, penalties up to €35 million or 7 percent of global turnover), the <strong>NIST AI RMF</strong>, and certifiable <strong>ISO/IEC 42001</strong> are now reference points, with sector overlays for fintech, healthtech, and legaltech. <em>(Several 2026 items are in flux. See the sources appendix below for current dates, and verify the specifics that apply to you.)</em>",
-    bands:[5,10,15],
-    impl:{"Foundational":"Map your regimes and risk-tier your systems before regulation or a buyer forces it.","Developing":"Awareness exists; adopt a framework and meet the nearest deadlines.","Capable":"Compliance is structured; formalize transparency and sector overlays.","Advanced":"Compliance is a sales advantage (e.g., ISO 42001) and a moat as rules tighten."},
-    questions:[
-      "We know <strong>which AI regimes apply to us</strong> by market and by use case, and we can place each AI system in the correct risk tier (e.g., EU AI Act unacceptable / high / limited / minimal).",
-      "We track the <strong>enforcement timeline</strong> for obligations that affect us (e.g., EU AI Act GPAI and high-risk dates, transparency and labeling for AI-generated content), and we have a plan to meet them.",
-      "We have adopted (or mapped our practices to) a recognized framework such as the <strong>NIST AI RMF</strong> or <strong>ISO/IEC 42001</strong>, calibrated to the strictest obligation we face.",
-      "We meet <strong>transparency obligations</strong> where they apply: disclosing AI chatbots, labeling AI-generated or synthetic content, and providing provenance where required.",
-      "We address the <strong>sector overlay</strong> that applies to us, e.g., model-risk-management expectations (fintech), HIPAA and FDA SaMD obligations (healthtech), or professional-responsibility and confidentiality duties (legaltech).",
-      "Where we use AI in <strong>consequential decisions</strong> (hiring, credit, eligibility), we meet applicable obligations (e.g., bias audits such as NYC Local Law 144, impact assessments, candidate or consumer notice)."
-    ]},
-  { id:8, title:"AI value, ROI, and unit economics", short:"Value and unit economics",
-    sub:"Can you prove AI is working—and that it does not quietly destroy your margin?",
-    intro:"Measure AI like a business investment, or you can neither prove it works nor see it eroding your margin. This section assesses whether you do. According to MIT (2025), <strong>95 percent of enterprise generative-AI pilots show zero measurable P&amp;L return</strong>, and the cause is integration and measurement, not model quality. Only 51 percent of organizations can confidently evaluate the ROI of their AI spend (CloudZero, 2025). The old engineering metrics (lines of code, raw PR velocity, defect count, cost per engineer) no longer capture AI's effect. Without a refreshed measurement stack, <strong>AI investment is unfalsifiable and unprovable.</strong>",
-    reference:`<div class="sec__ref">
-      <div class="sec__ref-label">Reference</div>
-      <h4>The new measurement stack</h4>
-      <p>Replacing the old metrics with the new ones is what makes AI investment falsifiable: as AI reshapes engineering, only the right-hand column can prove, or disprove, its value.</p>
-      <table class="ref-table">
-        <thead><tr><th>Old metric</th><th>New metric</th></tr></thead>
-        <tbody>
-          <tr><td>Lines of code</td><td>AI code share (% AI-generated)</td></tr>
-          <tr><td>PR / raw velocity</td><td>Complexity-adjusted velocity</td></tr>
-          <tr><td>Defect count</td><td>Code turnover ratio (churn of recently shipped code)</td></tr>
-          <tr><td>Cost per engineer</td><td>Cost per ticket / cost per feature</td></tr>
-          <tr><td>Annual engagement survey</td><td>Quarterly developer-experience (DX) pulse</td></tr>
-        </tbody>
-      </table>
-    </div>`,
-    bands:[5,10,15],
-    impl:{"Foundational":"AI value is anecdotal; build a scorecard before spending more.","Developing":"Some metrics exist; tie initiatives to business KPIs and track unit economics.","Capable":"Measurement is working; protect margin and enforce production-vs-pilot discipline.","Advanced":"AI is run like a P&L; value and economics are instrumented and defensible."},
-    questions:[
-      "Each material AI initiative is <strong>mapped to a business KPI</strong> the board already reviews. If an initiative cannot be mapped to a real outcome, we treat that as a red flag.",
-      "We track <strong>adoption and depth of use</strong> for AI tools (active use per seat, tasks per user), and we treat adoption as a leading indicator, not as proof of value on its own.",
-      "We know what <strong>share of our AI work is in production versus pilots</strong>, and we deliberately move proven pilots into production rather than accumulating experiments.",
-      "We track <strong>AI unit economics</strong>: cost per workflow, per ticket, or per feature (not raw token count), AI cost as a percentage of COGS, and contribution margin. We treat token spend as a managed engineering budget line that we can forecast with reasonable confidence.",
-      "We have a <strong>margin-protection plan</strong> for AI in the product (caching, batching, model routing, fine-tuning, or usage-aligned pricing) so heavy users do not erode gross margin.",
-      "We run a <strong>measurement cadence</strong>: named owners review operational metrics weekly or monthly and business-value metrics quarterly, so AI is managed, not assumed."
-    ]},
-];
-
-const OPT_TEXT = [
-  {n:'0', t:'Not in place'},
-  {n:'1', t:'Awareness only'},
-  {n:'2', t:'In progress'},
-  {n:'3', t:'Fully in place'}
-];
-
-const MAX_TOTAL = SECTIONS.reduce((a,s)=>a + s.questions.length*3, 0); // 159
-
-// Overall profile bands [upper bound, profile, path, narrative]
-const PROFILES = [
-  {max:39,  profile:'AI Unaware',   path:'Foundation work only',
-   narr:'Focus on the basics first: AI ownership, an AI policy and acceptable-use policy, shadow-AI control, and data fundamentals. Adopting more tools before these are in place adds risk without return, so this is the responsible place to start.'},
-  {max:79,  profile:'AI Exploring', path:'Structured strategy plus low-risk internal pilots',
-   narr:'Pair a structured AI strategy with low-risk internal pilots that touch no regulated or customer data. Close your governance and security gaps in parallel, and build internal evidence before moving into product-embedded use.'},
-  {max:119, profile:'AI Developing', path:'Move proven pilots to production',
-   narr:'Move proven pilots into production with governance and measurement. Stand up MLOps/LLMOps, a real operating model, and the metrics that prove value, and start tracking unit economics before margin erodes.'},
-  {max:139, profile:'AI Capable',   path:'Develop an organization-wide AI strategy and department blueprint',
-   narr:'You are positioned to develop an organization-wide AI strategy and department blueprint: operating-model design, governance, and a full risk register. Instrument value and margin, and treat governance as a buyer-facing asset.'},
-  {max:159, profile:'AI Leading',   path:'Press the advantage as a category leader',
-   narr:'Press the advantage: differentiated product-embedded AI grounded in a proprietary-data moat, agentic workflows under tight control, and compliance as a sales asset. Your readiness is itself a competitive position worth pressing.'}
-];
-
-const USE_CASES = {
-  low:{ intro:'Start here. These use cases carry low risk, deliver fast value, and expose no regulated or customer data:',
-    items:[
-      ['Internal knowledge assistant','RAG over docs and wikis for support and onboarding (governed tier, no consumer tools).'],
-      ['Engineering acceleration','Code assistance with review gates and IP-safe configuration.'],
-      ['Content and GTM drafting','Marketing, sales collateral, and proposal drafts with human review.'],
-      ['Meeting and ticket summarization','Reduce internal admin burden with AI-assisted summaries.']
-    ]},
-  mid:{ intro:'Move proven pilots into production with governance and measurement:',
-    items:[
-      ['Customer support assistant','Deflection and agent-assist with evals, guardrails, and escalation.'],
-      ['Internal ops automation','Back-office automation, where the largest measured ROI tends to sit.'],
-      ['Sales and pipeline intelligence','Lead scoring and proposal automation tied to win-rate metrics.'],
-      ['Product-embedded AI (v1)','A customer-facing AI feature with latency and cost SLAs and eval coverage.']
-    ]},
-  high:{ intro:'You are ready to build strategic, product-defining AI:',
-    items:[
-      ['Differentiated product-embedded AI','Features grounded in proprietary data that competitors cannot replicate.'],
-      ['Proprietary-data moat','Data products and feedback loops that compound with usage.'],
-      ['Agentic workflows','Multi-step agents under least-privilege scopes and human approval gates.'],
-      ['Compliance as a product asset','ISO 42001 or auditable governance as an enterprise-sales differentiator.'],
-      ['Model-agnostic architecture','Orchestration that reduces vendor lock-in risk and protects margin.']
-    ]}
-};
-
-const NEXT_STEPS = {
-  'AI Unaware':{tier:'IIIBC Engagement · Tier 1',name:'AI Strategy Diagnostic → Foundation Starter',desc:'A 30-minute diagnostic surfaces your highest-impact gap; the Foundation Starter ($18K, 6 weeks) delivers an AI principles policy, a starter risk register, and a 90-day roadmap.'},
-  'AI Exploring':{tier:'IIIBC Engagement · Tier 1',name:'AI Strategy Diagnostic → Foundation Starter',desc:'A 30-minute diagnostic surfaces your highest-impact gap; the Foundation Starter ($18K, 6 weeks) delivers an AI principles policy, a starter risk register, and a 90-day roadmap.'},
-  'AI Developing':{tier:'IIIBC Engagement · Tier 2',name:'AI Readiness Assessment → Pillar Framework',desc:'A full readiness assessment ($15K–$35K) plus the targeted pillar framework that closes your sharpest gap, e.g., the AI-Assisted SDLC & Architecture Decision Framework or the AI Governance & Compliance Framework.'},
-  'AI Capable':{tier:'IIIBC Engagement · Tier 3',name:'AI Department Blueprint',desc:'Operating-model design, governance charter, full risk register, and CAIO onboarding kit ($38K–$90K), plus the Intelligence Subscription to stay current as tooling and regulation move.'},
-  'AI Leading':{tier:'IIIBC Engagement · Tier 4',name:'Embedded Advisory',desc:'A fractional CAIO or AI Strategy Director embedded 2–4 days/month, full pillar-framework library access, and positioning as a sector AI model.'}
-};
-
-const BAR_COLORS = {Foundational:'#EF4444',Developing:'#F59E0B',Capable:'#1D4ED8',Advanced:'#10B981'};
-
-// map a 5-level profile name → a 4-level color key
-function profileColorKey(p){
-  if(p==='AI Unaware') return 'Foundational';
-  if(p==='AI Exploring') return 'Developing';
-  if(p==='AI Developing') return 'Capable';
-  return 'Advanced'; // AI Capable, AI Leading
+function levelFor(score){
+  if(score<=BANDS[0]) return 'Foundational';
+  if(score<=BANDS[1]) return 'Developing';
+  if(score<=BANDS[2]) return 'Capable';
+  return 'Advanced';
 }
+const qKey = id => 'q' + id.replace('.','_');
+const allCore = () => MODEL.sections.flatMap(s=>s.questions);
+
+/* Section 0, Part B answers -> exposure factors, N/A questions, overlay */
+function derive(prof){
+  const E = {}, assumed = []; let autonomy = 'A2';
+  const order = ['A0','A1','A2','A3','A4'];
+  MODEL.profile.forEach(p=>{
+    const sel = prof[p.name] || [];
+    const opts = p.opts.filter(o=>sel.includes(o.v));
+    if(!opts.length){ assumed.push(p.id); E[p.factor] = 2; return; }
+    if(p.factor==='E4'){
+      autonomy = opts.map(o=>o.auto).sort((a,b)=>order.indexOf(b)-order.indexOf(a))[0];
+      E.E4 = AUTONOMY_EXPO[autonomy]; return;
+    }
+    E[p.factor] = Math.max(...opts.map(o=>o.lvl==null?2:o.lvl));
+  });
+  if(E.E3===3) E.E5 = 3;
+  const na = new Set();
+  Object.entries(MODEL.naRules).forEach(([k,[pn,applies]])=>{
+    const sel = prof[pn] || [];
+    if(sel.length && !sel.some(v=>applies.includes(v))) na.add(k);
+  });
+  let overlayOn = false;
+  if(MODEL.overlay && MODEL.overlayTrigger){ const [pn,vals] = MODEL.overlayTrigger; overlayOn = (prof[pn]||[]).some(v=>vals.includes(v)); }
+  return {E, autonomy, assumed, na, overlayOn};
+}
+const isNA = (q,d) => !!(q.na && d.na.has(q.na));
+const scoreOf = (q,ans,d) => isNA(q,d) ? 1 : (ans[q.id]||0);
+
+function computeResults(ans, prof){
+  const d = derive(prof||{});
+  // Areas (N/A questions score 1)
+  let total = 0;
+  const sections = MODEL.sections.map(s=>{
+    const score = s.questions.reduce((a,q)=>a+scoreOf(q,ans,d),0);
+    const max = s.questions.length*5;
+    const level = levelFor(score);
+    total += score;
+    return {id:s.id, title:s.title, short:s.short, score, max, level, impl:s.impl[level]};
+  });
+  const scoreIdx = Math.max(0, MODEL.stages.findIndex(st=>total<=st.max));
+
+  // Exposure per risk area
+  const e = d.E;
+  const expo = {R1:e.E1, R2:Math.max(e.E4,e.E2), R3:Math.max(e.E2,e.E4), R4:Math.min(3,e.E3+(e.E2===3?1:0)),
+                R5:e.E5, R6:e.E2, R7:e.E6, R8:e.E6};
+
+  // Risk areas: N/A questions left out; overlay counts only when it applies
+  const ovQs = (MODEL.overlay && d.overlayOn) ? MODEL.overlay.questions.filter(q=>!isNA(q,d) && ans[q.id]!==undefined) : [];
+  const pool = allCore().filter(q=>!isNA(q,d)).concat(ovQs);
+  const risks = Object.keys(MODEL.risks).map(r=>{
+    const qs = pool.filter(q=>q.risk===r);
+    const avg = qs.length ? qs.reduce((a,q)=>a+(ans[q.id]||0),0)/qs.length : 0;
+    const strength = STRENGTH(avg);
+    const rating = MATRIX[expo[r]][strength];
+    const weakest = qs.slice().sort((a,b)=>(ans[a.id]||0)-(ans[b.id]||0))[0];
+    return {code:r, name:MODEL.risks[r], avg:Math.round(avg*10)/10, strength, exposure:expo[r], rating, weakest, count:qs.length};
+  });
+  const anyCritical = risks.some(r=>r.rating==='Critical');
+  const anyHigh = risks.some(r=>r.rating==='Critical'||r.rating==='High');
+
+  // Gates (an N/A gate passes)
+  const gates = allCore().filter(q=>q.gate).map(q=>{
+    const na = isNA(q,d), score = ans[q.id]||0;
+    return {id:q.id, label:q.label, stage:q.gate, score, na, pass: na || score>=3, strong: na || score>=4};
+  });
+  let gateIdx = 4;
+  if(gates.some(g=>g.stage===3 && !g.pass)) gateIdx = 1;
+  else if(gates.some(g=>g.stage===4 && !g.pass)) gateIdx = 2;
+  else if(gates.some(g=>!g.strong) || anyHigh) gateIdx = 3;
+  const stageIdx = Math.min(scoreIdx, gateIdx);
+
+  // Named gaps: Critical risks, then failing gates, then weak areas
+  const gaps = [];
+  risks.filter(r=>r.rating==='Critical' && r.weakest).sort((a,b)=>a.avg-b.avg).forEach(r=>gaps.push({kind:'Critical risk', cls:'is-critical',
+    title:`${r.code} ${r.name}`, badge:`Critical · controls ${r.avg} of 5`,
+    text:`High exposure with weak controls. Start with question ${r.weakest.id}: ${r.weakest.q}`}));
+  gates.filter(g=>!g.pass).sort((a,b)=>a.stage-b.stage||a.score-b.score).forEach(g=>gaps.push({kind:'Gate control', cls:'is-foundational',
+    title:`${g.id} ${g.label}`, badge:`Answer ${g.score} · needs 3`,
+    text:`This control must reach 3 (Defined: written down and approved, with an owner) before you can claim stage ${g.stage}.`}));
+  sections.filter(s=>s.level==='Foundational'||s.level==='Developing').sort((a,b)=>a.score-b.score).forEach(s=>gaps.push({kind:'Weak area', cls:s.level==='Foundational'?'is-foundational':'',
+    title:`${s.id}. ${s.title}`, badge:`${s.level} · ${s.score}/${s.max}`, text:s.impl}));
+
+  // Overlay score (only when it applies and every applicable question is answered)
+  let overlay = null;
+  if(MODEL.overlay && d.overlayOn){
+    const qs = MODEL.overlay.questions, need = qs.filter(q=>!isNA(q,d)), done = need.filter(q=>ans[q.id]!==undefined).length;
+    if(done===need.length){ const sc = qs.reduce((a,q)=>a+scoreOf(q,ans,d),0); overlay = {score:sc, max:qs.length*5, level:levelFor(sc), impl:MODEL.overlay.impl[levelFor(sc)]}; }
+    else if(done>0) overlay = {partial:done, of:need.length};
+  }
+
+  const nextIdx = anyCritical ? 0 : (stageIdx<=1 ? 1 : stageIdx===2 ? 2 : stageIdx===3 ? 3 : 4);
+  const ucIdx = stageIdx<=1 ? 0 : (stageIdx===2 ? 1 : 2);
+  return {total, sections, scoreIdx, gateIdx, stageIdx, stage:MODEL.stages[stageIdx], scoreStage:MODEL.stages[scoreIdx],
+          risks, gates, gaps:gaps.slice(0,3), allGaps:gaps, overlay, next:MODEL.next[nextIdx], useCases:MODEL.useCases[ucIdx],
+          autonomy:d.autonomy, assumed:d.assumed, anyCritical, derived:d};
+}
+
+if(typeof module!=='undefined'){ module.exports = {computeResults, levelFor, derive}; }
+
+/* ============================================================
+   PAGE
+   ============================================================ */
+if(typeof document!=='undefined'){
+
+const STAGE_COLOR = ['#EF4444','#F59E0B','#1D4ED8','#10B981','#10B981'];
+const LEVEL_COLOR = {Foundational:'#EF4444',Developing:'#F59E0B',Capable:'#1D4ED8',Advanced:'#10B981'};
+const SHADE = {'#EF4444':'#7f1d1d','#F59E0B':'#92500a','#1D4ED8':'#1e3a8a','#10B981':'#065f46'};
+const stageLabel = i => `Stage ${i+1}: ${MODEL.stages[i].name}`;
+const strip = h => { const d=document.createElement('div'); d.innerHTML=h; return d.textContent; };
 
 /* ---------- Build form ---------- */
 const sectionsRoot = document.getElementById('sections');
-SECTIONS.forEach(sec=>{
-  const max = sec.questions.length*3;
+function renderSection(sec, optional){
   const wrap = document.createElement('section');
-  wrap.className='sec';
-  wrap.id='sec'+sec.id;
+  wrap.className = 'sec' + (optional?' sec--optional':'');
+  wrap.id = 'sec'+sec.id;
   let html = `<div class="sec__head">
-      <div class="sec__num">Section ${sec.id} · max ${max} pts</div>
-      <h2 class="sec__title">${sec.title}</h2>
+      <div class="sec__num">${optional?'Optional overlay · not counted in your total':`Section ${sec.id} · 10 questions · max ${sec.questions.length*5} points`}</div>
+      <h2 class="sec__title">${sec.title}${optional?'<span class="optional-tag">Optional</span>':''}</h2>
       <p class="sec__sub">${sec.sub}</p>
-      ${sec.intro?`<p class="sec__intro">${sec.intro}</p>`:''}
+      ${sec.intro.map(p=>`<p class="sec__intro">${p}</p>`).join('')}
     </div>`;
-  sec.questions.forEach((q,i)=>{
-    const qid = `q${sec.id}_${i+1}`;
-    let opts='';
-    OPT_TEXT.forEach(o=>{
-      opts += `<label class="opt"><input type="radio" name="${qid}" value="${o.n}" data-sec="${sec.id}"><span><b>${o.n}</b>${o.t}</span></label>`;
-    });
-    html += `<div class="q" id="wrap_${qid}">
-        <label class="q__label" for="${qid}"><span class="q__id">${sec.id}.${i+1}</span>${q}</label>
-        <div class="opts">${opts}</div>
-      </div>`;
+  sec.questions.forEach(q=>{
+    const name = qKey(q.id);
+    const opts = q.a.map((t,i)=>`<label class="opt"><input type="radio" name="${name}" value="${i}"><span><b>${i}</b> ${t}</span></label>`).join('');
+    const tags = [];
+    if(q.risk) tags.push(`Risk ${q.risk}: ${MODEL.risks[q.risk]}`);
+    if(q.gate) tags.push(`<span class="is-gate">Gate for stage ${q.gate}</span>`);
+    html += `<fieldset class="q" id="wrap_${name}">
+        <legend class="q__label"><span class="q__id">${q.id}</span>${q.q}</legend>
+        <div class="opts opts--anchored">${opts}</div>
+        ${tags.length?`<div class="q__tags">${tags.join(' · ')}</div>`:''}
+        ${q.na?`<div class="q__na">Not applicable because ${MODEL.naText[q.na]}. It scores 1 and is left out of the risk map.</div>`:''}
+      </fieldset>`;
   });
   if(sec.reference) html += sec.reference;
   wrap.innerHTML = html;
+  if(optional && MODEL.overlayTrigger) wrap.hidden = true;
   sectionsRoot.appendChild(wrap);
-});
+}
+MODEL.sections.forEach(s=>renderSection(s,false));
+if(MODEL.overlay) renderSection(MODEL.overlay,true);
 
-/* ---------- Progress ---------- */
-const radios = () => document.querySelectorAll('#assessment input[type=radio]');
-const TOTAL_Q = SECTIONS.reduce((a,s)=>a+s.questions.length,0);
-document.getElementById('progTotal').textContent = TOTAL_Q;
-const progFill = document.getElementById('progFill');
-const progDone = document.getElementById('progDone');
-const progPct = document.getElementById('progPct');
-
-function answeredCount(){
-  const seen = new Set();
-  radios().forEach(r=>{ if(r.checked) seen.add(r.name); });
-  return seen.size;
+/* ---------- Progress (core questions only) ---------- */
+const CORE = allCore();
+const form = document.getElementById('assessment');
+document.getElementById('progTotal').textContent = CORE.length;
+function readAnswers(){
+  const ans = {};
+  form.querySelectorAll('input[type=radio][name^="q"]:checked').forEach(r=>{ ans[r.name.slice(1).replace('_','.')] = parseInt(r.value,10); });
+  return ans;
+}
+function readProfile(){
+  const prof = {};
+  MODEL.profile.forEach(p=>{ prof[p.name] = [...form.querySelectorAll(`input[name="${p.name}"]:checked`)].map(i=>i.value); });
+  return prof;
+}
+function applyNA(){
+  const d = derive(readProfile());
+  const all = allCore().concat(MODEL.overlay ? MODEL.overlay.questions : []);
+  all.filter(q=>q.na).forEach(q=>{
+    const el = document.getElementById('wrap_'+qKey(q.id)); if(!el) return;
+    const na = isNA(q,d);
+    el.classList.toggle('is-na', na);
+    if(na) el.classList.remove('is-missing');
+    el.querySelectorAll('input').forEach(i=>{ i.disabled = na; });
+  });
+  if(MODEL.overlay && MODEL.overlayTrigger){ const ov = document.getElementById('secO'); if(ov) ov.hidden = !d.overlayOn; }
+  updateProgress();
 }
 function updateProgress(){
-  const done = answeredCount();
-  const pct = Math.round(done/TOTAL_Q*100);
-  progFill.style.width = pct+'%';
-  progDone.textContent = done;
-  progPct.textContent = pct+'%';
+  const ans = readAnswers(), d = derive(readProfile());
+  const done = CORE.filter(q=>isNA(q,d) || ans[q.id]!==undefined).length;
+  const pct = Math.round(done/CORE.length*100);
+  document.getElementById('progFill').style.width = pct+'%';
+  document.getElementById('progDone').textContent = done;
+  document.getElementById('progPct').textContent = pct+'%';
 }
-document.getElementById('assessment').addEventListener('change', e=>{
-  if(e.target.type==='radio'){
-    document.getElementById('wrap_'+e.target.name)?.classList.remove('is-missing');
-    updateProgress();
-  }
+form.addEventListener('change', e=>{
+  if(/^p\d$/.test(e.target.name)){ applyNA(); return; }
+  if(e.target.type==='radio'){ document.getElementById('wrap_'+e.target.name)?.classList.remove('is-missing'); updateProgress(); }
 });
-
-/* ---------- Scoring helpers ---------- */
-function levelFor(score, bands){
-  if(score<=bands[0]) return 'Foundational';
-  if(score<=bands[1]) return 'Developing';
-  if(score<=bands[2]) return 'Capable';
-  return 'Advanced';
-}
-function profileFor(total){
-  for(const p of PROFILES){ if(total<=p.max) return p; }
-  return PROFILES[PROFILES.length-1];
-}
-function escapeHtml(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 
 let lastReport = null;
 
 /* ---------- Submit ---------- */
-document.getElementById('assessment').addEventListener('submit', e=>{
+form.addEventListener('submit', e=>{
   e.preventDefault();
   const errBox = document.getElementById('submitError');
   errBox.style.display='none';
-
   const email = document.getElementById('email').value.trim();
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-
-  // find unanswered
-  const answered = new Set();
-  radios().forEach(r=>{ if(r.checked) answered.add(r.name); });
-  const missing = [];
-  SECTIONS.forEach(s=>{ for(let i=1;i<=s.questions.length;i++){ const n=`q${s.id}_${i}`; if(!answered.has(n)) missing.push(n);}});
-
+  const ans = readAnswers(), prof = readProfile(), dd = derive(prof);
+  const missing = CORE.filter(q=>!isNA(q,dd) && ans[q.id]===undefined).map(q=>qKey(q.id));
   if(!emailOk || missing.length){
-    let msgs=[];
+    const msgs=[];
     if(!emailOk) msgs.push('Enter a valid email address to receive the report.');
     if(missing.length) msgs.push(`${missing.length} question${missing.length>1?'s':''} still need an answer; they are highlighted below.`);
     errBox.textContent = msgs.join(' ');
@@ -1016,26 +954,11 @@ document.getElementById('assessment').addEventListener('submit', e=>{
     if(!emailOk && !missing.length) document.getElementById('email').focus();
     return;
   }
-
-  // compute
-  let total=0;
-  const sectionResults = SECTIONS.map(s=>{
-    let sub=0;
-    for(let i=1;i<=s.questions.length;i++){
-      const sel = document.querySelector(`input[name="q${s.id}_${i}"]:checked`);
-      sub += parseInt(sel.value,10);
-    }
-    total += sub;
-    const max = s.questions.length*3;
-    const level = levelFor(sub, s.bands);
-    return {id:s.id, title:s.title, short:s.short, score:sub, max, level, impl:s.impl[level]};
-  });
-
-  const prof = profileFor(total);
-  const org = document.getElementById('orgName').value.trim() || 'Your company';
-  lastReport = {org, email, total, prof, sectionResults};
-
-  renderReport(lastReport);
+  const R = computeResults(ans, prof);
+  R.org = document.getElementById('orgName').value.trim() || MODEL.orgDefault;
+  R.email = email;
+  lastReport = R;
+  renderReport(R);
   document.getElementById('report').style.display='block';
   document.getElementById('report').scrollIntoView({behavior:'smooth',block:'start'});
 });
@@ -1043,217 +966,154 @@ document.getElementById('assessment').addEventListener('submit', e=>{
 /* ---------- Render report ---------- */
 function renderReport(R){
   const dateStr = new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
-
   document.getElementById('rcOrg').textContent = R.org;
   document.getElementById('rcDate').textContent = dateStr;
-  document.getElementById('rcSub').textContent = `Prepared for ${R.org}: a calibrated diagnostic across eight readiness dimensions.`;
+  document.getElementById('rcSub').textContent = `Prepared for ${R.org}: readiness, maturity, and risk across eight areas.`;
 
-  // verdict
-  const vColor = BAR_COLORS[ profileColorKey(R.prof.profile) ];
-  const verdict = document.getElementById('verdict');
-  verdict.style.background = `linear-gradient(110deg, var(--navy), ${shade(vColor)})`;
+  const col = STAGE_COLOR[R.stageIdx];
+  document.getElementById('verdict').style.background = `linear-gradient(110deg, var(--navy), ${SHADE[col]})`;
   document.getElementById('vScore').textContent = R.total;
-  document.getElementById('vProfile').textContent = R.prof.profile;
-  document.getElementById('vPath').textContent = 'Recommended path: '+R.prof.path;
-  document.getElementById('vNarrative').textContent = R.prof.narr;
-
-  // scorecard
-  const body = document.getElementById('scoreBody');
-  body.innerHTML='';
-  R.sectionResults.forEach(s=>{
-    body.insertAdjacentHTML('beforeend',
-      `<tr><td>${s.id}. ${s.title}</td><td class="num">${s.score}</td><td class="num">${s.max}</td>
-       <td><span class="level-pill lvl-${s.level}">${s.level}</span></td></tr>`);
-  });
-  document.getElementById('tfScore').textContent = R.total;
-  document.getElementById('tfLevel').innerHTML = `<span class="level-pill lvl-${profileColorKey(R.prof.profile)}">${R.prof.profile}</span>`;
-
-  // bars
-  const bars = document.getElementById('bars');
-  bars.innerHTML='';
-  R.sectionResults.forEach(s=>{
-    const pct = Math.round(s.score/s.max*100);
-    bars.insertAdjacentHTML('beforeend',
-      `<div class="bar-row">
-        <span class="bar-row__label">${s.short}</span>
-        <div class="bar-row__track"><div class="bar-row__fill" data-w="${pct}" style="background:${BAR_COLORS[s.level]}"></div></div>
-        <span class="bar-row__pct">${s.score}/${s.max}</span>
-      </div>`);
-  });
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{
-    bars.querySelectorAll('.bar-row__fill').forEach(f=>f.style.width=f.dataset.w+'%');
-  }));
+  document.getElementById('vProfile').textContent = stageLabel(R.stageIdx);
+  document.getElementById('vPath').innerHTML = 'Recommended path: ' + R.stage.path;
+  document.getElementById('vNarrative').innerHTML = `${R.stage.looks}. ` + (R.assumed.length ? `Section 0 questions left blank (${R.assumed.join(', ')}) were counted as Medium exposure.` : '');
+  const cap = document.getElementById('capNote');
+  if(R.stageIdx < R.scoreIdx){
+    const blocking = R.gates.filter(g=>!g.pass).map(g=>g.id).concat(R.gateIdx===3 ? ['gate controls below 4, or a High or Critical risk area'] : []);
+    cap.innerHTML = `<div class="cap-note"><strong>Your stage is capped.</strong> Your score alone would place you at ${stageLabel(R.scoreIdx)}. ${blocking.length?`What holds it back: ${blocking.join(', ')}.`:''} Close these first; see the gate table below.</div>`;
+  } else cap.innerHTML = '';
 
   // gaps
   const gaps = document.getElementById('gaps');
-  gaps.innerHTML='';
-  const weak = R.sectionResults.filter(s=>s.level==='Foundational'||s.level==='Developing')
-                    .sort((a,b)=> (a.score/a.max)-(b.score/b.max));
-  if(!weak.length){
-    gaps.innerHTML = `<div class="gap-empty">No dimension scored Foundational or Developing. That is a rare, strong result: your priority shifts from closing gaps to systematizing and scaling what already works.</div>`;
-  } else {
-    weak.forEach(s=>{
-      gaps.insertAdjacentHTML('beforeend',
-        `<div class="gap-card ${s.level==='Foundational'?'is-foundational':''}">
-          <div class="gap-card__head">
-            <span class="gap-card__title">${s.id}. ${s.title}</span>
-            <span class="level-pill lvl-${s.level}">${s.level} · ${s.score}/${s.max}</span>
-          </div>
-          <div class="gap-card__action">${s.impl}</div>
-        </div>`);
-    });
-  }
+  gaps.innerHTML = R.gaps.length ? R.gaps.map((g,i)=>`<div class="gap-card ${g.cls}">
+      <div class="gap-card__head"><span class="gap-card__title">${i+1}. ${g.title}</span><span class="level-pill lvl-${g.cls==='is-critical'||g.cls==='is-foundational'?'Foundational':'Developing'}">${g.badge}</span></div>
+      <div class="gap-card__kind">${g.kind}</div>
+      <div class="gap-card__action">${g.text}</div></div>`).join('')
+    : `<div class="gap-empty">No Critical risks, no failing gate controls, and no area below Capable. Your priority shifts from closing gaps to scaling what already works and keeping your controls current.</div>`;
 
-  // use cases by profile
-  let uc;
-  if(R.prof.profile==='AI Unaware'||R.prof.profile==='AI Exploring') uc=USE_CASES.low;
-  else if(R.prof.profile==='AI Developing') uc=USE_CASES.mid;
-  else uc=USE_CASES.high;
-  document.getElementById('ucIntro').textContent = uc.intro;
-  const ucList = document.getElementById('useCases');
-  ucList.innerHTML='';
-  uc.items.forEach(([t,d])=>{
-    ucList.insertAdjacentHTML('beforeend',
-      `<div class="uc-item"><span class="uc-mark"></span><div><b>${t}</b><span>${d}</span></div></div>`);
-  });
+  // risk heat map
+  document.getElementById('riskBody').innerHTML = R.risks.slice().sort((a,b)=>RATING_ORDER[a.rating]-RATING_ORDER[b.rating]).map(r=>
+    `<tr><td>${r.code} ${r.name}</td><td class="num">${r.avg.toFixed(1)} · ${r.strength}</td><td>${EXPO_NAME[r.exposure]}</td><td><span class="risk-pill risk-${r.rating}">${r.rating}</span></td></tr>`).join('');
+
+  // gates
+  document.getElementById('gateBody').innerHTML = R.gates.map(g=>
+    `<tr><td>${g.id} ${g.label}</td><td>Stage ${g.stage} (needs 3; stage 5 needs 4)</td><td class="num">${g.na?'N/A':g.score}</td>
+     <td>${g.na?'<span class="gate-ok">Not applicable, based on Section 0</span>':g.pass?(g.strong?'<span class="gate-ok">Met for stage 5</span>':'<span class="gate-ok">Met</span>'):'<span class="gate-fail">Not met</span>'}</td></tr>`).join('');
+
+  // scorecard + bars
+  let rows = R.sections.map(s=>`<tr><td>${s.id}. ${s.title}</td><td class="num">${s.score}</td><td class="num">${s.max}</td><td><span class="level-pill lvl-${s.level}">${s.level}</span></td></tr>`).join('');
+  if(R.overlay && R.overlay.score!==undefined) rows += `<tr><td>Overlay: ${MODEL.overlay.title} (not in total)</td><td class="num">${R.overlay.score}</td><td class="num">${R.overlay.max}</td><td><span class="level-pill lvl-${R.overlay.level}">${R.overlay.level}</span></td></tr>`;
+  else if(R.overlay && R.overlay.partial) rows += `<tr><td>Overlay: ${MODEL.overlay.title}</td><td class="num" colspan="2">${R.overlay.partial} of ${R.overlay.of} answered</td><td>Answers count in the risk heat map</td></tr>`;
+  document.getElementById('scoreBody').innerHTML = rows;
+  document.getElementById('tfScore').textContent = R.total;
+  document.getElementById('tfLevel').innerHTML = `<span class="level-pill lvl-${LEVELS[Math.min(R.stageIdx,3)]}">${stageLabel(R.stageIdx)}</span>`;
+  const bars = document.getElementById('bars');
+  bars.innerHTML = R.sections.map(s=>`<div class="bar-row"><span class="bar-row__label">${s.short}</span>
+      <div class="bar-row__track"><div class="bar-row__fill" data-w="${Math.round(s.score/s.max*100)}" style="background:${LEVEL_COLOR[s.level]}"></div></div>
+      <span class="bar-row__pct">${s.score}/${s.max}</span></div>`).join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>bars.querySelectorAll('.bar-row__fill').forEach(f=>f.style.width=f.dataset.w+'%')));
+
+  // use cases
+  document.getElementById('ucIntro').innerHTML = `<strong>Start with the uses written for ${R.useCases.title.replace(/^If you are at /,'')}.</strong> ${R.useCases.intro}`;
+  document.getElementById('useCases').innerHTML = R.useCases.items.map(([t,d])=>`<div class="uc-item"><span class="uc-mark"></span><div><b>${t}</b><span>${d}</span></div></div>`).join('');
 
   // next step
-  const ns = NEXT_STEPS[R.prof.profile];
-  document.getElementById('nextStep').innerHTML =
-    `<div class="tier">${ns.tier}</div>
-     <h4>${ns.name}</h4>
-     <p>${ns.desc}</p>
-     <a href="index.html#diagnostic" class="btn btn--primary">Discuss this engagement →</a>`;
+  document.getElementById('nextStep').innerHTML = `<div class="tier">Because: ${R.next.when}</div>
+     <h4>${R.next.step}</h4><p>${R.next.offer}</p><p>${MODEL.facilitated}</p>
+     <a href="index.html#diagnostic" class="btn btn--primary">Book the diagnostic</a>`;
 
-  // email panel
+  // email preview
   document.getElementById('emailTarget').textContent = R.email;
   document.getElementById('emOrg').textContent = `${R.org}: AI readiness report`;
-  document.getElementById('emIntro').textContent =
-    `Thank you for completing the IIIBC AI readiness assessment (Technology-Driven Business Edition). Here is the headline result for ${R.org}.`;
+  document.getElementById('emIntro').textContent = `Thank you for completing the IIIBC AI readiness assessment (${MODEL.edition}). Here is the headline result for ${R.org}.`;
   document.getElementById('emScore').textContent = R.total;
-  document.getElementById('emProfile').textContent = R.prof.profile;
-  document.getElementById('emPath').textContent = `Recommended path: ${R.prof.path}. ${R.prof.narr}`;
-}
-
-// blend a hex toward navy for verdict gradient
-function shade(hex){
-  const n={'#EF4444':'#7f1d1d','#F59E0B':'#92500a','#1D4ED8':'#1e3a8a','#10B981':'#065f46'};
-  return n[hex]||'#1e3a8a';
+  document.getElementById('emProfile').textContent = stageLabel(R.stageIdx);
+  document.getElementById('emPath').textContent = `Recommended path: ${strip(R.stage.path)}. First gap: ${R.gaps[0] ? strip(R.gaps[0].title) : 'none; scale what works'}.`;
 }
 
 /* ---------- Email actions ---------- */
 function plainTextReport(R){
-  const dateStr = new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
-  let lines=[];
-  lines.push('IIIBC — AI READINESS REPORT (TECHNOLOGY-DRIVEN BUSINESS EDITION)');
-  lines.push('Prepared for: '+R.org);
-  lines.push('Date: '+dateStr);
-  lines.push('');
-  lines.push('─── OVERALL READINESS ─────────────────────────────');
-  lines.push('');
-  lines.push(`Score: ${R.total} / ${MAX_TOTAL}`);
-  lines.push(`Profile: ${R.prof.profile}`);
-  lines.push(`Recommended path: ${R.prof.path}`);
-  lines.push('');
-  lines.push(R.prof.narr);
-  lines.push('');
-  lines.push('─── DIMENSION SCORECARD ───────────────────────────');
-  lines.push('');
-  R.sectionResults.forEach(s=>{
-    lines.push(`${s.id}. ${s.title}`);
-    lines.push(`   ${s.score}/${s.max} — ${s.level}`);
-  });
-  lines.push('');
-  lines.push('─── PRIORITY GAPS ─────────────────────────────────');
-  lines.push('');
-  const weak = R.sectionResults.filter(s=>s.level==='Foundational'||s.level==='Developing');
-  if(!weak.length){ lines.push('No Foundational or Developing dimensions; focus on scaling.'); }
-  else weak.forEach(s=>lines.push(`• ${s.title} (${s.level}): ${s.impl}`));
-  lines.push('');
-  lines.push('─── NEXT STEP WITH IIIBC ──────────────────────────');
-  lines.push('');
-  const ns=NEXT_STEPS[R.prof.profile];
-  lines.push(`${ns.name}`);
-  lines.push(ns.desc);
-  lines.push('');
-  lines.push('Book a 30-minute diagnostic: hello@iiibc.com');
-  lines.push('');
-  lines.push('© IIIBC — Beyond Cognition | iiibc.com');
-  return lines.join('\n');
+  const L=[], rule=t=>{L.push('');L.push(`─── ${t} `.padEnd(52,'─'));L.push('');};
+  L.push(`IIIBC — AI READINESS REPORT (${MODEL.edition.toUpperCase()})`);
+  L.push('Prepared for: '+R.org);
+  L.push('Date: '+new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}));
+  rule('MATURITY STAGE');
+  L.push(`Score: ${R.total} / 400`);
+  L.push(`Stage: ${stageLabel(R.stageIdx)}`);
+  if(R.stageIdx<R.scoreIdx) L.push(`(Score alone: ${stageLabel(R.scoreIdx)}; capped by gate controls.)`);
+  L.push(`Recommended path: ${strip(R.stage.path)}`);
+  rule('THREE NAMED GAPS');
+  if(!R.gaps.length) L.push('None. Focus on scaling what works.');
+  R.gaps.forEach((g,i)=>{ L.push(`${i+1}. [${g.kind}] ${strip(g.title)} (${g.badge})`); L.push(`   ${strip(g.text)}`); });
+  rule('RISK HEAT MAP');
+  R.risks.forEach(r=>L.push(`${r.code} ${r.name}: ${r.rating} (controls ${r.avg.toFixed(1)}, exposure ${EXPO_NAME[r.exposure]})`));
+  rule('AREA SCORECARD');
+  R.sections.forEach(s=>L.push(`${s.id}. ${s.title}: ${s.score}/${s.max} (${s.level})`));
+  rule('NEXT STEP WITH IIIBC');
+  L.push(strip(R.next.step)); L.push(strip(R.next.offer));
+  L.push('');
+  L.push('Book the diagnostic: https://cal.com/iii-bc-zwbptm');
+  L.push('');
+  L.push('© 2026 IIIBC — Beyond Cognition | iiibc.com');
+  return L.join('\n');
 }
-
-// Simulated send (no backend in this static sample) + confirmation
 document.getElementById('sendEmailBtn').addEventListener('click', ()=>{
   if(!lastReport) return;
-  const status = document.getElementById('emailStatus');
-  document.getElementById('emailStatusText').textContent =
-    `Report sent to ${lastReport.email}. Check your inbox; a copy of the HTML email is previewed below.`;
-  status.classList.add('show');
-  // reveal preview
+  document.getElementById('emailStatusText').textContent = `Report sent to ${lastReport.email}. Check your inbox; a copy of the HTML email is previewed below.`;
+  const status = document.getElementById('emailStatus'); status.classList.add('show');
   document.getElementById('emailPreview').style.display='block';
   document.getElementById('previewToggle').textContent='Hide email preview ▴';
   status.scrollIntoView({behavior:'smooth',block:'center'});
 });
-
-// mailto fallback — opens the user's real email client with the report prefilled
 document.getElementById('mailtoBtn').addEventListener('click', ()=>{
   if(!lastReport) return;
-  const subj = `IIIBC AI readiness report: ${lastReport.org} (${lastReport.prof.profile})`;
-  const bodyTxt = plainTextReport(lastReport);
-  const href = `mailto:${encodeURIComponent(lastReport.email)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(bodyTxt)}`;
-  window.location.href = href;
+  const subj = `IIIBC AI readiness report: ${lastReport.org} (${stageLabel(lastReport.stageIdx)})`;
+  window.location.href = `mailto:${encodeURIComponent(lastReport.email)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(plainTextReport(lastReport))}`;
 });
-
 document.getElementById('printBtn').addEventListener('click', ()=>window.print());
-
 document.getElementById('previewToggle').addEventListener('click', ()=>{
-  const p=document.getElementById('emailPreview');
-  const show = p.style.display==='none';
+  const p=document.getElementById('emailPreview'); const show = p.style.display==='none';
   p.style.display = show?'block':'none';
   document.getElementById('previewToggle').textContent = show?'Hide email preview ▴':'Preview the email that was sent ▾';
 });
-
 document.getElementById('restartBtn').addEventListener('click', ()=>{
-  document.getElementById('assessment').reset();
+  form.reset();
   document.getElementById('report').style.display='none';
   document.getElementById('emailStatus').classList.remove('show');
   document.getElementById('emailPreview').style.display='none';
-  clearState();
-  updateProgress();
+  clearState(); applyNA();
   window.scrollTo({top:0,behavior:'smooth'});
 });
 
-/* ---------- Browser persistence — remember answers on this device ---------- */
-const STORAGE_KEY = 'iiibc-td-assessment-v1';
-const persistForm = document.getElementById('assessment');
+/* ---------- Browser persistence: remember answers on this device ---------- */
 function saveState(){
   try{
     const data={};
-    persistForm.querySelectorAll('input,select').forEach(el=>{
+    form.querySelectorAll('input,select').forEach(el=>{
       if(!el.name) return;
       if(el.type==='radio'||el.type==='checkbox'){ if(el.checked){(data[el.name]=data[el.name]||[]).push(el.value);} }
       else { data[el.name]=el.value; }
     });
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-  }catch(e){/* storage unavailable (private mode / disabled) */}
+    localStorage.setItem(MODEL.storage, JSON.stringify(data));
+  }catch(e){/* storage unavailable */}
 }
 function restoreState(){
   let data=null;
-  try{ data=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null'); }catch(e){}
+  try{ data=JSON.parse(localStorage.getItem(MODEL.storage)||'null'); }catch(e){}
   if(!data) return;
-  persistForm.querySelectorAll('input,select').forEach(el=>{
+  form.querySelectorAll('input,select').forEach(el=>{
     if(!el.name || !(el.name in data)) return;
     const v=data[el.name];
     if(el.type==='radio'||el.type==='checkbox'){ el.checked = Array.isArray(v)?v.includes(el.value):v===el.value; }
     else { el.value=v; }
   });
 }
-function clearState(){ try{ localStorage.removeItem(STORAGE_KEY); }catch(e){} }
-persistForm.addEventListener('input', saveState);
-persistForm.addEventListener('change', saveState);
+function clearState(){ try{ localStorage.removeItem(MODEL.storage); }catch(e){} }
+form.addEventListener('input', saveState);
+form.addEventListener('change', saveState);
 restoreState();
+applyNA();
+}
 
-updateProgress();
 </script>
 </body>
 </html>

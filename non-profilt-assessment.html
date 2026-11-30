@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI readiness assessment — Non-Profit Edition | IIIBC</title>
-  <meta name="description" content="IIIBC AI Readiness Assessment for donor-funded, project-based non-profit organizations. Complete the diagnostic, receive a scored readiness report, and have it emailed to your leadership team.">
+  <meta name="description" content="IIIBC AI readiness assessment for donor-funded, project-based, and advocacy non-profits. Answer 80 questions and receive a readiness score, a maturity stage, and an AI risk heat map.">
   <meta name="author" content="IIIBC">
 
   <!-- Open Graph -->
   <meta property="og:type"        content="website">
   <meta property="og:url"         content="https://iiibc.com/non-profit-assessment">
   <meta property="og:title"       content="AI Readiness Assessment — Non-Profit Edition | IIIBC">
-  <meta property="og:description" content="Diagnose your organization's AI readiness across 8 dimensions. Receive a scored report calibrated for donor-funded, project-based non-profits.">
+  <meta property="og:description" content="Find your organization's AI readiness score, maturity stage, and risk heat map across eight areas, with an optional advocacy and lobbying overlay.">
   <meta property="og:image"       content="assets/og-card.svg">
 
   <!-- Favicon -->
@@ -180,7 +180,7 @@
 
   /* Bar chart */
   .bars{display:flex;flex-direction:column;gap:var(--s3);}
-  .bar-row{display:grid;grid-template-columns:200px 1fr 96px;align-items:center;gap:var(--s3);}
+  .bar-row{display:grid;grid-template-columns:220px 1fr 96px;align-items:center;gap:var(--s3);}
   .bar-row__label{font-size:14px;font-weight:500;color:var(--ink);}
   .bar-row__track{height:14px;background:var(--feather);border-radius:99px;overflow:hidden;}
   .bar-row__fill{height:100%;border-radius:99px;width:0;transition:width .8s cubic-bezier(.2,.7,.2,1);}
@@ -235,6 +235,47 @@
 
   .actions-row{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s5);}
 
+  /* ── INLINE CODE ── */
+  code{font-family:var(--f-mono);font-size:.9em;background:var(--feather);padding:1px 5px;border-radius:3px;color:var(--ink);}
+
+  /* ── QUICK PRE-CHECK ── */
+  .precheck{border:1px solid var(--feather);border-radius:var(--r-md);padding:var(--s4) var(--s5);margin-bottom:var(--s6);background:#fff;}
+  .precheck .label{font-family:var(--f-body);font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--blue);margin-bottom:4px;}
+  .precheck__hint{font-size:14px;color:var(--slate);font-style:italic;margin-bottom:var(--s3);}
+  .precheck__list{list-style:decimal;padding-left:var(--s4);display:grid;gap:8px;}
+  .precheck__list li{font-size:14.5px;color:var(--ink);padding-left:4px;}
+
+  /* ── REFERENCE TABLES (in-section + standalone) ── */
+  .sec__ref{margin-top:var(--s5);background:var(--cloud);border:1px solid var(--feather);border-radius:var(--r-md);padding:var(--s5);}
+  .sec__ref-label{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);font-weight:500;margin-bottom:var(--s2);}
+  .sec__ref h4{font-size:17px;font-weight:600;margin-bottom:var(--s2);}
+  .sec__ref p{font-size:14px;color:var(--slate);margin-bottom:var(--s3);}
+  .ref-table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border:1px solid var(--feather);border-radius:var(--r-sm);overflow:hidden;}
+  .ref-table thead th{background:var(--navy);color:#fff;font-family:var(--f-body);font-weight:600;font-size:12.5px;text-align:left;padding:10px 14px;}
+  .ref-table tbody td{padding:10px 14px;border-bottom:1px solid var(--feather);vertical-align:top;}
+  .ref-table tbody tr:last-child td{border-bottom:none;}
+  .ref-table tbody tr:nth-child(even){background:rgba(15,23,42,.025);}
+  .ref-table tbody td:first-child{font-weight:600;color:var(--ink);}
+  .ref-note{font-size:13px;color:var(--slate);margin-top:var(--s3);}
+
+  /* ── STANDALONE REFERENCE ZONE (board guide + appendix) ── */
+  .ref-zone{padding:var(--s7) 0;border-top:1px solid var(--feather);}
+  .ref-zone__head{border-bottom:2px solid var(--navy);padding-bottom:var(--s3);margin-bottom:var(--s5);}
+  .ref-zone__title{font-size:clamp(22px,2.6vw,28px);font-weight:700;}
+  .ref-zone__sub{font-size:15px;color:var(--slate);font-style:italic;margin-top:6px;}
+  .ref-table--guide td:first-child{color:var(--navy);width:34%;}
+  .appendix{border:1px solid var(--feather);border-radius:var(--r-md);background:var(--cloud);overflow:hidden;margin-top:var(--s7);}
+  .appendix>summary{cursor:pointer;padding:var(--s4) var(--s5);font-family:var(--f-display);font-weight:700;font-size:18px;list-style:none;}
+  .appendix>summary::-webkit-details-marker{display:none;}
+  .appendix>summary::after{content:"▾";float:right;color:var(--slate);font-weight:400;}
+  .appendix[open]>summary::after{content:"▴";}
+  .appendix__body{padding:0 var(--s5) var(--s5);font-size:14px;color:var(--ink);}
+  .appendix__body h4{font-size:14px;font-weight:600;color:var(--blue);margin:var(--s4) 0 6px;}
+  .appendix__body ul{list-style:disc;padding-left:var(--s4);display:grid;gap:6px;}
+  .appendix__body ul li{font-size:13.5px;color:var(--slate);}
+  .appendix__body p{margin-bottom:var(--s3);}
+  .appendix__caveat{background:#fff;border-left:4px solid var(--caution);padding:var(--s3) var(--s4);border-radius:0 var(--r-sm) var(--r-sm) 0;margin-top:var(--s4);font-size:13.5px;color:var(--ink);}
+
   @media (max-width:760px){
     .opts{gap:var(--s2) var(--s4);}
     .field--grid{grid-template-columns:1fr;}
@@ -243,11 +284,55 @@
     .verdict__score{font-size:44px;}
   }
   @media print{
-    .nav,.progress,.form-wrap,.footer,.email-panel .btn,.preview-toggle,.actions-row{display:none!important;}
+    .nav,.progress,.form-wrap,.ref-zone,.footer,.email-panel .btn,.preview-toggle,.actions-row{display:none!important;}
     #report{display:block!important;}
     body{font-size:12px;}
   }
-  </style>
+  
+  /* ── v3: anchored answers, gates, risk heat map ── */
+  fieldset.q{border:0;border-bottom:1px solid var(--feather);padding:var(--s4) 0;margin:0;min-width:0;}
+  fieldset.q:last-of-type{border-bottom:none;}
+  fieldset.q legend.q__label{display:block;width:100%;padding:0;float:left;font-weight:600;}
+  fieldset.q legend + *{clear:both;}
+  .opts--anchored{display:grid;gap:6px;margin-top:var(--s3);}
+  .opts--anchored .opt{align-items:flex-start;gap:10px;padding:9px 12px;border:1px solid var(--feather);border-radius:var(--r-sm);background:#fff;transition:border-color .15s,background .15s;}
+  .opts--anchored .opt:hover{border-color:var(--mist);}
+  .opts--anchored .opt:has(input:checked){border-color:var(--blue);background:rgba(29,78,216,.05);}
+  .opts--anchored .opt input{margin-top:4px;}
+  .opts--anchored .opt span{font-size:14px;color:var(--ink);line-height:1.5;}
+  .opts--anchored .opt span b{display:inline-block;min-width:16px;}
+  .q__tags{font-family:var(--f-mono);font-size:11.5px;color:var(--slate);margin-top:var(--s2);}
+  .q__tags .is-gate{color:var(--blue);font-weight:500;}
+  .scale{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:var(--s3);background:#fff;}
+  .scale th,.scale td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--feather);vertical-align:top;}
+  .scale th{font-weight:600;color:var(--ink);background:var(--cloud);}
+  .intro-note ul{list-style:disc;padding-left:var(--s4);margin-top:var(--s2);display:grid;gap:4px;font-size:14.5px;}
+  .sec--optional .sec__head{border-bottom-style:dashed;}
+  .optional-tag{display:inline-block;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);border-radius:99px;padding:1px 8px;margin-left:8px;vertical-align:middle;}
+  .expo{margin-top:var(--s5);padding:var(--s4);border:1px solid var(--feather);border-radius:var(--r-md);background:var(--cloud);}
+  .expo h3{font-size:17px;margin-bottom:4px;}
+  .expo > p{font-size:14px;color:var(--slate);margin-bottom:var(--s4);}
+  .expo .field select{font-size:14px;}
+  .risk-pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap;}
+  .risk-Critical{color:#fff;background:#b91c1c;}
+  .risk-High{color:#b91c1c;background:rgba(239,68,68,.12);}
+  .risk-Medium{color:#b45309;background:rgba(245,158,11,.14);}
+  .risk-Low{color:#047857;background:rgba(16,185,129,.12);}
+  .gate-ok{color:#047857;font-weight:600;}
+  .gate-fail{color:#b91c1c;font-weight:600;}
+  .cap-note{background:rgba(245,158,11,.1);border-left:4px solid var(--caution);padding:var(--s3) var(--s4);border-radius:0 var(--r-sm) var(--r-sm) 0;font-size:14.5px;margin-top:var(--s4);}
+  .gap-card.is-critical{border-left-color:#b91c1c;}
+  .gap-card__kind{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);}
+  .report-note{font-size:15px;color:var(--slate);margin-bottom:var(--s4);}
+  .table-scroll{overflow-x:auto;}
+  .q__how{font-weight:400;color:var(--slate);font-size:13.5px;}
+  .q__hint{font-size:13px;color:var(--slate);margin-top:var(--s2);font-style:italic;}
+  fieldset.q.is-na{opacity:.6;}
+  fieldset.q.is-na .opts{display:none;}
+  .q__na{display:none;font-size:13.5px;color:var(--slate);margin-top:var(--s2);font-style:italic;}
+  fieldset.q.is-na .q__na{display:block;}
+  @media (max-width:760px){ table.scorecard thead th, table.scorecard tbody td{padding:10px 8px;} }
+</style>
 </head>
 <body>
 
@@ -270,12 +355,11 @@
   <div class="container">
     <span class="hero__eyebrow">IIIBC · Beyond Cognition · Non-Profit Edition</span>
     <h1>AI readiness assessment for non-profit organizations</h1>
-    <p class="hero__sub">This diagnostic shows donor-funded, project-based organizations how ready they are for AI, across eight dimensions. Answer honestly, and you will receive a scored readiness report emailed to your leadership team. AI should amplify your mission, not complicate it.</p>
+    <p class="hero__sub">AI should amplify your mission, not complicate it. This assessment shows where your organization stands across eight areas, with 10 questions each, plus an optional overlay for advocacy, lobbying, and policy research. For every question, pick the answer that describes your organization today. You get a readiness score, a maturity stage, and an AI risk heat map, which you can email to your leadership team and board.</p>
     <div class="hero__meta">
-      <div class="hero__meta-item"><span class="hero__meta-k">Time</span><span class="hero__meta-v">15–25 minutes</span></div>
-      <div class="hero__meta-item"><span class="hero__meta-k">Dimensions</span><span class="hero__meta-v">8 readiness areas</span></div>
-      <div class="hero__meta-item"><span class="hero__meta-k">Output</span><span class="hero__meta-v">Scored report + email</span></div>
-      <div class="hero__meta-item"><span class="hero__meta-k">Cost</span><span class="hero__meta-v">No charge</span></div>
+      <div class="hero__meta-item"><span class="hero__meta-k">Time</span><span class="hero__meta-v">90–120 minutes</span></div>
+      <div class="hero__meta-item"><span class="hero__meta-k">Questions</span><span class="hero__meta-v">80, in 8 areas</span></div>
+      <div class="hero__meta-item"><span class="hero__meta-k">Output</span><span class="hero__meta-v">Stage, scores, and risk map</span></div>
     </div>
   </div>
 </section>
@@ -295,8 +379,29 @@
 
     <div class="intro-note">
       <p class="label">How to use this assessment</p>
-      <p>This assessment is built for executive directors, program directors, chief operating officers, and board technology committees. Score each question 0–3: <b>0</b> = not in place / no awareness · <b>1</b> = awareness only · <b>2</b> = in progress / partial · <b>3</b> = fully in place and practiced. There are no trick questions—this is a diagnostic, not a grade. This browser saves your answers automatically, so you can close the page and come back later to finish.</p>
+      <p>Each question has six answers, scored 0 to 5. Every answer describes what that level looks like for that practice, and the levels follow one pattern:</p>
+      <div class="table-scroll">
+      <table class="scale">
+        <thead><tr><th>Score</th><th>Level</th><th>What you could show a reviewer</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>None</td><td>Nothing, or nobody is sure</td></tr>
+          <tr><td>1</td><td>Aware</td><td>Someone can describe the need</td></tr>
+          <tr><td>2</td><td>Started</td><td>A draft, a pilot, or one team's habit</td></tr>
+          <tr><td>3</td><td>Defined</td><td>An approved document with a named owner</td></tr>
+          <tr><td>4</td><td>Managed</td><td>Records showing it is used across the organization</td></tr>
+          <tr><td>5</td><td>Improving</td><td>A yearly review, the changes it led to, and results</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <ul>
+        <li>Pick the highest answer that is fully true for the whole organization. If you are between two answers, choose the lower one.</li>
+        <li>If nobody is sure, choose 0. A few questions do not apply to every organization: your answers in Section 0 switch those off, and they score 1.</li>
+        <li>To save time, ask each section's owner to answer their section first. Your answers save automatically in this browser, so you can close the page and return later.</li>
+      </ul>
+      <p style="margin-top:var(--s3);">The result is a structured starting point for a leadership conversation, not an industry benchmark.</p>
     </div>
+
+    
 
     <form id="assessment" novalidate>
 
@@ -305,50 +410,42 @@
         <div class="sec__head">
           <div class="sec__num">Section 0</div>
           <h2 class="sec__title">Organization profile</h2>
-          <p class="sec__sub">This context shapes how we interpret your results. We also use it to address your report.</p>
+          <p class="sec__sub">Part A addresses your report. Part B asks six facts about how you use AI today. None of Section 0 is scored.</p>
         </div>
 
         <div class="field--grid">
           <div class="field">
             <label for="orgName">Organization name</label>
-            <input type="text" id="orgName" name="orgName" autocomplete="organization" placeholder="e.g., Meridian Community Trust">
+            <input type="text" id="orgName" name="orgName" autocomplete="organization" placeholder="e.g., Harbor Community Alliance">
           </div>
           <div class="field">
             <label for="contactName">Your name and role</label>
-            <input type="text" id="contactName" name="contactName" placeholder="e.g., Dana Okoro, Executive Director">
+            <input type="text" id="contactName" name="contactName" placeholder="e.g., Sam Rivera, Executive Director">
           </div>
         </div>
-
         <div class="field--grid">
           <div class="field">
             <label for="email">Email to send the report to <span style="color:var(--risk)">*</span></label>
             <input type="email" id="email" name="email" autocomplete="email" placeholder="you@organization.org" required>
-            <p class="hint">Your scored report will be emailed here when you submit.</p>
+            <p class="hint">Your report goes to this address when you submit.</p>
           </div>
           <div class="field">
             <label for="budget">Annual operating budget (USD)</label>
             <select id="budget" name="budget">
-              <option value="">Select…</option>
-              <option>Under $250k</option>
-              <option>$250k – $1M</option>
-              <option>$1M – $5M</option>
-              <option>$5M – $20M</option>
-              <option>Over $20M</option>
+              <option value="">Select…</option><option>Under $250K</option><option>$250K–$1M</option><option>$1M–$5M</option><option>$5M–$20M</option><option>Over $20M</option>
             </select>
           </div>
         </div>
-
         <div class="field--grid">
           <div class="field">
             <label for="staff">Number of full-time staff</label>
-            <input type="number" id="staff" name="staff" min="0" placeholder="e.g., 24">
+            <input type="number" id="staff" name="staff" min="0" placeholder="e.g., 35">
           </div>
           <div class="field">
             <label for="projects">Active projects or programs</label>
             <input type="number" id="projects" name="projects" min="0" placeholder="e.g., 6">
           </div>
         </div>
-
         <div class="field">
           <label>Primary funding sources <span class="hint" style="display:inline">(check all that apply)</span></label>
           <div class="checks">
@@ -356,25 +453,31 @@
             <label><input type="checkbox" name="funding" value="Foundation grants"> Foundation grants</label>
             <label><input type="checkbox" name="funding" value="Corporate donors"> Corporate donors</label>
             <label><input type="checkbox" name="funding" value="Individual donors"> Individual donors</label>
+            <label><input type="checkbox" name="funding" value="Member dues"> Member dues</label>
             <label><input type="checkbox" name="funding" value="Earned revenue"> Earned revenue</label>
           </div>
         </div>
-
         <div class="field--grid">
           <div class="field">
             <label for="scope">Geographic scope</label>
-            <select id="scope" name="scope">
-              <option value="">Select…</option>
-              <option>Local</option>
-              <option>National</option>
-              <option>International</option>
-            </select>
+            <select id="scope" name="scope"><option value="">Select…</option><option>Local</option><option>National</option><option>International</option></select>
           </div>
           <div class="field">
-            <label for="beneficiary">Primary beneficiary population</label>
+            <label for="beneficiary">Primary beneficiary or member population</label>
             <input type="text" id="beneficiary" name="beneficiary" placeholder="e.g., displaced families, at-risk youth">
           </div>
         </div>
+
+        <div class="expo">
+          <h3>Part B: How you use AI today</h3>
+          <p>These six questions are not scored, and there are no good or bad answers. They tell us how much is at stake, so the risk map rates each gap by its consequences. They also switch off later questions that do not apply to you, so no fact is asked twice.</p>
+          <fieldset class="q q--profile" id="wrap_p1"><legend class="q__label"><span class="q__id">0.1</span>Which kinds of data could AI tools touch, including data that staff paste into them? <span class="q__how">(Tick all that apply.)</span></legend><div class="opts opts--anchored"><label class="opt"><input type="checkbox" name="p1" value="public"><span>Only public or general internal information</span></label><label class="opt"><input type="checkbox" name="p1" value="staff"><span>Staff or volunteer personal data</span></label><label class="opt"><input type="checkbox" name="p1" value="donor"><span>Donor or member personal data</span></label><label class="opt"><input type="checkbox" name="p1" value="special"><span>Health or mental health, immigration status, financial distress, children's, or survivors' data</span></label><label class="opt"><input type="checkbox" name="p1" value="donorid"><span>Donor identities that donors expect to be kept private</span></label><label class="opt"><input type="checkbox" name="p1" value="unsure"><span>Not sure</span></label></div></fieldset>
+          <fieldset class="q q--profile" id="wrap_p2"><legend class="q__label"><span class="q__id">0.2</span>Who sees work that AI helped produce? <span class="q__how">(Tick all that apply.)</span></legend><div class="opts opts--anchored"><label class="opt"><input type="checkbox" name="p2" value="staff"><span>Staff only</span></label><label class="opt"><input type="checkbox" name="p2" value="public"><span>Donors, members, funders, or the public</span></label><label class="opt"><input type="checkbox" name="p2" value="beneficiaries"><span>Beneficiaries, including vulnerable people</span></label><label class="opt"><input type="checkbox" name="p2" value="published"><span>Readers of our published research, testimony, comment letters, or filings</span></label><label class="opt"><input type="checkbox" name="p2" value="direct"><span>Beneficiaries who talk directly with AI, for example through a chatbot or text line</span></label><label class="opt"><input type="checkbox" name="p2" value="unsure"><span>Not sure</span></label></div></fieldset>
+          <fieldset class="q q--profile" id="wrap_p3"><legend class="q__label"><span class="q__id">0.3</span>Does AI play any part in decisions about people, such as eligibility, service allocation, case priority, or membership? <span class="q__how">(Tick one.)</span></legend><div class="opts opts--anchored"><label class="opt"><input type="radio" name="p3" value="no"><span>No</span></label><label class="opt"><input type="radio" name="p3" value="informs"><span>It informs decisions that a staff member makes</span></label><label class="opt"><input type="radio" name="p3" value="shapes"><span>It materially shapes the decision</span></label><label class="opt"><input type="radio" name="p3" value="unsure"><span>Not sure</span></label></div></fieldset>
+          <fieldset class="q q--profile" id="wrap_p4"><legend class="q__label"><span class="q__id">0.4</span>What is the most independent AI in use today? <span class="q__how">(Tick one.)</span></legend><div class="opts opts--anchored"><label class="opt"><input type="radio" name="p4" value="a0"><span>None</span></label><label class="opt"><input type="radio" name="p4" value="a1"><span>Staff chat with AI tools and copy the output themselves</span></label><label class="opt"><input type="radio" name="p4" value="a2"><span>AI features inside software we use (office suite, CRM, case management), or assistants that search our documents</span></label><label class="opt"><input type="radio" name="p4" value="a3"><span>AI completes tasks or acts in our systems, and a person approves each consequential action</span></label><label class="opt"><input type="radio" name="p4" value="a4"><span>AI acts in our systems on its own, through tools or connectors</span></label><label class="opt"><input type="radio" name="p4" value="unsure"><span>Not sure (unapproved use is common, so this counts as the third answer)</span></label></div></fieldset>
+          <fieldset class="q q--profile" id="wrap_p5"><legend class="q__label"><span class="q__id">0.5</span>Which of these apply to you? <span class="q__how">(Tick all that apply.)</span></legend><div class="opts opts--anchored"><label class="opt"><input type="checkbox" name="p5" value="funder"><span>Funders set terms on AI use or disclosure</span></label><label class="opt"><input type="checkbox" name="p5" value="eu"><span>We operate in the EU or handle EU residents' data</span></label><label class="opt"><input type="checkbox" name="p5" value="federal"><span>We hold federal grants or contracts</span></label><label class="opt"><input type="checkbox" name="p5" value="privacy"><span>Health, child-protection, or student-privacy rules apply to our data</span></label><label class="opt"><input type="checkbox" name="p5" value="lobby"><span>We lobby, testify, or publish policy research</span></label><label class="opt"><input type="checkbox" name="p5" value="foreign"><span>We have foreign funding or foreign principals</span></label><label class="opt"><input type="checkbox" name="p5" value="election"><span>We run a political action committee or election-related communications</span></label><label class="opt"><input type="checkbox" name="p5" value="none"><span>None of these</span></label><label class="opt"><input type="checkbox" name="p5" value="unsure"><span>Not sure</span></label></div><p class="q__hint">Ticking lobbying, foreign funding, or election-related communications adds the optional advocacy overlay after Section 8.</p></fieldset>
+          <fieldset class="q q--profile" id="wrap_p6"><legend class="q__label"><span class="q__id">0.6</span>How much does your work depend on AI? <span class="q__how">(Tick one.)</span></legend><div class="opts opts--anchored"><label class="opt"><input type="radio" name="p6" value="helper"><span>AI is an optional helper</span></label><label class="opt"><input type="radio" name="p6" value="daily"><span>Core workflows use AI daily</span></label><label class="opt"><input type="radio" name="p6" value="depends"><span>A program or service cannot run without AI</span></label><label class="opt"><input type="radio" name="p6" value="unsure"><span>Not sure</span></label></div></fieldset>
+          </div>
       </section>
 
       <!-- Scored sections injected here -->
@@ -383,7 +486,7 @@
       <!-- SUBMIT -->
       <div class="submit-bar">
         <h3>Generate your AI readiness report</h3>
-        <p>We will score all eight dimensions, build your readiness profile, and email the report to the address above. We share nothing with third parties.</p>
+        <p>We will score all eight areas, find your maturity stage, rate your risk areas, and prepare the report for the address above. We share nothing with third parties.</p>
         <button type="submit" class="btn btn--primary btn--lg" id="submitBtn">Submit and generate report</button>
         <div class="submit-error" id="submitError"></div>
       </div>
@@ -396,76 +499,89 @@
 <section id="report" aria-live="polite">
   <div class="container">
 
-    <!-- Cover -->
     <div class="report-cover">
       <div class="report-cover__brand">IIIBC · Beyond Cognition</div>
       <h2>AI readiness report</h2>
-      <p class="report-cover__sub" id="rcSub">Prepared for your organization</p>
+      <p class="report-cover__sub" id="rcSub">Prepared for you</p>
       <div class="report-cover__meta">
-        <div><span>Edition</span>Non-Profit · Donor-Funded</div>
+        <div><span>Edition</span>Non-Profit · Donor-Funded and Advocacy</div>
         <div><span>Prepared for</span><span id="rcOrg" style="color:#fff;text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;"></span></div>
         <div><span>Date</span><span id="rcDate" style="color:#fff;text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;"></span></div>
-        <div><span>Version</span>1.0</div>
+        <div><span>Version</span>3.0</div>
       </div>
     </div>
 
-    <!-- Verdict -->
     <div class="report-section">
-      <h3>Overall readiness profile</h3>
+      <h3>Your maturity stage</h3>
       <div class="verdict" id="verdict">
-        <div class="verdict__score"><span id="vScore">0</span><small>/159</small></div>
+        <div class="verdict__score"><span id="vScore">0</span><small>/400</small></div>
         <div class="verdict__body">
           <div class="verdict__profile" id="vProfile">—</div>
           <div class="verdict__path" id="vPath"></div>
         </div>
       </div>
       <div class="intro-note"><p class="label">What this means</p><p id="vNarrative"></p></div>
+      <div id="capNote"></div>
     </div>
 
-    <!-- Scorecard -->
     <div class="report-section">
-      <h3>Dimension scorecard</h3>
-      <table class="scorecard">
-        <thead><tr><th>Dimension</th><th class="num">Your score</th><th class="num">Max</th><th>Readiness level</th></tr></thead>
-        <tbody id="scoreBody"></tbody>
-        <tfoot><tr><td>Total</td><td class="num" id="tfScore">0</td><td class="num">159</td><td id="tfLevel"></td></tr></tfoot>
-      </table>
-    </div>
-
-    <!-- Bars -->
-    <div class="report-section">
-      <h3>Readiness by dimension</h3>
-      <div class="bars" id="bars"></div>
-    </div>
-
-    <!-- Gap analysis -->
-    <div class="report-section">
-      <h3>Priority gap analysis</h3>
-      <p style="font-size:15px;color:var(--slate);margin-bottom:var(--s4);">Close your weakest dimensions first. Those that score <b>Foundational</b> or <b>Developing</b> are where your next move pays off most.</p>
+      <h3>Your three named gaps</h3>
+      <p class="report-note">Close these in the next 90 days, in this order: Critical risks first, then the gate controls that cap your stage, then your weakest areas.</p>
       <div id="gaps"></div>
     </div>
 
-    <!-- Recommended use cases -->
     <div class="report-section">
-      <h3>Recommended AI use cases</h3>
-      <p style="font-size:15px;color:var(--slate);margin-bottom:var(--s4);" id="ucIntro"></p>
+      <h3>Risk heat map</h3>
+      <p class="report-note">Each rating compares the strength of your controls (the average of the questions tagged to that risk area) with your exposure from Section 0.</p>
+      <div class="table-scroll">
+      <table class="scorecard">
+        <thead><tr><th>Risk area</th><th class="num">Control strength (of 5)</th><th>Exposure</th><th>Rating</th></tr></thead>
+        <tbody id="riskBody"></tbody>
+      </table>
+      </div>
+    </div>
+
+    <div class="report-section">
+      <h3>Gate controls</h3>
+      <p class="report-note">A gate is a basic control that must reach a set level before you can claim a stage. Your stage is the lower of your score stage and your gate stage.</p>
+      <div class="table-scroll">
+      <table class="scorecard">
+        <thead><tr><th>Gate control</th><th>Needed for</th><th class="num">Your answer</th><th>Status</th></tr></thead>
+        <tbody id="gateBody"></tbody>
+      </table>
+      </div>
+    </div>
+
+    <div class="report-section">
+      <h3>Area scorecard</h3>
+      <div class="table-scroll">
+      <table class="scorecard">
+        <thead><tr><th>Area</th><th class="num">Your score</th><th class="num">Max</th><th>Readiness level</th></tr></thead>
+        <tbody id="scoreBody"></tbody>
+        <tfoot><tr><td>Total</td><td class="num" id="tfScore">0</td><td class="num">400</td><td id="tfLevel"></td></tr></tfoot>
+      </table>
+      </div>
+      <div class="bars" id="bars" style="margin-top:var(--s5);"></div>
+    </div>
+
+    <div class="report-section">
+      <h3>Recommended first AI uses</h3>
+      <p class="report-note" id="ucIntro"></p>
       <div class="uc-list" id="useCases"></div>
     </div>
 
-    <!-- Next steps -->
     <div class="report-section">
-      <h3>Recommended next step with IIIBC</h3>
+      <h3>Your next step on the AI roadmap</h3>
       <div class="next-step" id="nextStep"></div>
     </div>
 
-    <!-- EMAIL -->
     <div class="report-section">
       <h3>Email this report</h3>
       <div class="email-panel">
         <div class="email-panel__row">
           <button type="button" class="btn btn--primary" id="sendEmailBtn">Send report to <span id="emailTarget">your inbox</span></button>
           <button type="button" class="btn btn--secondary" id="mailtoBtn">Open in my email app</button>
-          <button type="button" class="btn btn--ghost" id="printBtn">Print / Save as PDF</button>
+          <button type="button" class="btn btn--ghost" id="printBtn">Print or save as PDF</button>
         </div>
         <div class="email-status" id="emailStatus">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -473,7 +589,6 @@
         </div>
         <button type="button" class="preview-toggle" id="previewToggle">Preview the email that was sent ▾</button>
 
-        <!-- HTML email preview (per design guide §9.2) -->
         <div class="email-preview" id="emailPreview" style="display:none;">
           <div class="email-preview__bar">
             <img src="assets/logo.svg" alt="IIIBC — Beyond Cognition" width="150" height="26" style="margin:0 auto;">
@@ -483,11 +598,11 @@
             <h5 id="emOrg">Your AI readiness report</h5>
             <p id="emIntro"></p>
             <div class="email-preview__score">
-              <span>Overall readiness</span>
-              <b><span id="emScore">0</span>/159 · <span id="emProfile"></span></b>
+              <span>Maturity stage</span>
+              <b><span id="emScore">0</span>/400 · <span id="emProfile"></span></b>
             </div>
             <p id="emPath"></p>
-            <p style="margin-bottom:0;"><a href="#report">View your full report and dimension breakdown →</a></p>
+            <p style="margin-bottom:0;"><a href="#report">View your full report, risk heat map, and gaps →</a></p>
           </div>
           <div class="email-preview__footer">
             IIIBC · Beyond Cognition &nbsp;|&nbsp; hello@iiibc.com &nbsp;|&nbsp; iiibc.com<br>
@@ -497,11 +612,42 @@
       </div>
 
       <div class="actions-row">
-        <a href="index.html#diagnostic" class="btn btn--ghost">Book a 30-minute diagnostic call</a>
+        <a href="index.html#diagnostic" class="btn btn--ghost">Book the diagnostic</a>
         <button type="button" class="btn btn--ghost" id="restartBtn">Retake the assessment</button>
       </div>
     </div>
 
+  </div>
+</section>
+
+<!-- REFERENCE ZONE -->
+<section class="ref-zone">
+  <div class="container">
+    <div class="ref-zone__head">
+      <h2 class="ref-zone__title">Donor conversation guide</h2>
+      <p class="ref-zone__sub">Funders will ask direct questions about AI. Use these answers as a starting point, and replace X with your own figure. Each answer holds only if the evidence behind it exists.</p>
+    </div>
+    <div class="table-scroll">
+    <table class="ref-table ref-table--guide">
+      <thead><tr><th>Funder concern</th><th>Your response</th></tr></thead>
+      <tbody>
+        <tr><td>"Is this a good use of program dollars?"</td><td>"We tested AI on grant reporting against our baseline. It saves X hours a month, and we redirect that staff capacity to beneficiary services."</td></tr>
+        <tr><td>"Will beneficiary data be safe?"</td><td>"Our acceptable-use rule and data governance policy define exactly what data AI can and cannot access. Every decision that affects a beneficiary gets human review."</td></tr>
+        <tr><td>"Do the people you serve know you use AI?"</td><td>"Yes. We disclose AI use in content and services that reach people, and we consult the community before AI changes a service."</td></tr>
+        <tr><td>"Will AI replace your staff?"</td><td>"We use AI to remove administrative work, so our program staff spend more time with the people we serve, not less."</td></tr>
+        <tr><td>"How do we know it is working?"</td><td>"Every AI use starts as a scoped test with a baseline metric. We scale only what beats the baseline, and we report on it the same way we report on program outcomes."</td></tr>
+        <tr><td>"Other organizations are not doing this yet."</td><td>"That is the opportunity. Organizations that build AI capability with safeguards now will serve more beneficiaries per dollar, and that is the most important measure of your philanthropic investment."</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <details class="appendix">
+      <summary>Appendix: Sources and calibration</summary>
+      <div class="appendix__body">
+        <ul><li>NTEN and The Bridgespan Group, 2026 report on non-profit AI adoption and governance. 917 respondents, including 404 executives; fieldwork late April to mid-June 2026.</li><li>Center for Effective Philanthropy, <em>AI With Purpose</em>. 451 non-profits and 215 foundations; fieldwork April–May 2025.</li><li>Independent Sector, trust in non-profits report, July 2026. 3,000 US adults, surveyed April 3–20, 2026.</li><li>IIIBC non-profit case library: 10 measured successes and 13 non-profit failures, coded for human review, testing, and disclosure (draft v1.0, November 27, 2026).</li><li>NIST AI Risk Management Framework 1.0; ISO/IEC 42005:2025 (AI system impact assessment).</li></ul>
+        <div class="appendix__caveat"><strong>How the result is calculated.</strong> Each area has 10 questions and 50 points, with levels at 0–15 (Foundational), 16–30 (Developing), 31–42 (Capable), and 43–50 (Advanced). Totals out of 400 set a provisional stage (0–99, 100–199, 200–299, 300–349, 350–400). Gate controls cap it: stage 3 and 4 gates need an answer of 3 or higher, and stage 5 needs every gate at 4 or higher with no risk area rated High or Critical. Risk ratings compare the average of tagged questions (Weak below 2.5, Partial 2.5 to 3.9, Strong 4.0 or higher) with your exposure. IIIBC has not yet calibrated these thresholds against a large sample.</div>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -523,278 +669,236 @@
     </div>
     <div class="footer__bottom">
       <span>© 2026 IIIBC — Beyond Cognition. All rights reserved.</span>
-      <span class="mono">Assessment v1.0 · Non-Profit Edition</span>
+      <span class="mono">Assessment v3.0 · Non-Profit Edition · November 2026</span>
     </div>
   </div>
 </footer>
 
+<script id="model">
+const MODEL = {"edition": "Non-Profit Edition", "orgDefault": "Your organization", "storage": "iiibc-np-assessment-v3.1", "risks": {"R1": "Privacy and confidentiality", "R2": "Security and misuse", "R3": "Output integrity", "R4": "Harm to people and fairness", "R5": "Legal and regulatory", "R6": "Trust and disclosure", "R7": "Dependency and continuity", "R8": "Cost and value"}, "profile": [{"id": "0.1", "name": "p1", "factor": "E1", "opts": [{"v": "public", "lvl": 1, "auto": null}, {"v": "staff", "lvl": 2, "auto": null}, {"v": "donor", "lvl": 2, "auto": null}, {"v": "special", "lvl": 3, "auto": null}, {"v": "donorid", "lvl": 3, "auto": null}, {"v": "unsure", "lvl": null, "auto": null}]}, {"id": "0.2", "name": "p2", "factor": "E2", "opts": [{"v": "staff", "lvl": 1, "auto": null}, {"v": "public", "lvl": 2, "auto": null}, {"v": "beneficiaries", "lvl": 3, "auto": null}, {"v": "published", "lvl": 3, "auto": null}, {"v": "direct", "lvl": 3, "auto": null}, {"v": "unsure", "lvl": null, "auto": null}]}, {"id": "0.3", "name": "p3", "factor": "E3", "opts": [{"v": "no", "lvl": 1, "auto": null}, {"v": "informs", "lvl": 2, "auto": null}, {"v": "shapes", "lvl": 3, "auto": null}, {"v": "unsure", "lvl": null, "auto": null}]}, {"id": "0.4", "name": "p4", "factor": "E4", "opts": [{"v": "a0", "lvl": null, "auto": "A0"}, {"v": "a1", "lvl": null, "auto": "A1"}, {"v": "a2", "lvl": null, "auto": "A2"}, {"v": "a3", "lvl": null, "auto": "A3"}, {"v": "a4", "lvl": null, "auto": "A4"}, {"v": "unsure", "lvl": null, "auto": "A2"}]}, {"id": "0.5", "name": "p5", "factor": "E5", "opts": [{"v": "funder", "lvl": 2, "auto": null}, {"v": "eu", "lvl": 2, "auto": null}, {"v": "federal", "lvl": 3, "auto": null}, {"v": "privacy", "lvl": 3, "auto": null}, {"v": "lobby", "lvl": 3, "auto": null}, {"v": "foreign", "lvl": 3, "auto": null}, {"v": "election", "lvl": 3, "auto": null}, {"v": "none", "lvl": 1, "auto": null}, {"v": "unsure", "lvl": null, "auto": null}]}, {"id": "0.6", "name": "p6", "factor": "E6", "opts": [{"v": "helper", "lvl": 1, "auto": null}, {"v": "daily", "lvl": 2, "auto": null}, {"v": "depends", "lvl": 3, "auto": null}, {"v": "unsure", "lvl": null, "auto": null}]}], "naRules": {"nodonor": ["p1", ["donor", "donorid", "unsure"]], "nodirect": ["p2", ["direct", "unsure"]], "nodecisions": ["p3", ["informs", "shapes", "unsure"]], "noforeign": ["p5", ["foreign", "unsure"]], "noelection": ["p5", ["election", "unsure"]], "nolobby": ["p5", ["lobby", "unsure"]]}, "naText": {"nodonor": "you ticked neither kind of donor data in 0.1", "nodirect": "you did not tick that beneficiaries talk directly with AI in 0.2", "nodecisions": "you answered No to 0.3", "noforeign": "you did not tick foreign funding or principals in 0.5", "noelection": "you did not tick election-related communications in 0.5", "nolobby": "you did not tick lobbying in 0.5"}, "overlayTrigger": ["p5", ["lobby", "foreign", "election"]], "sections": [{"id": "1", "title": "Organization, policy, and strategy alignment", "short": "Organization and strategy", "sub": "Do your board, leaders, policies, and plans point AI at your mission?", "intro": ["Non-profits that succeed with AI adopt it to amplify their mission, not as a technology project. This section tests whether the organization is set up for that: who is accountable, what the board oversees, what the strategic plan commits to, which uses are off limits, how AI uses are chosen, and how the direction reaches staff."], "impl": {"Foundational": "Name an accountable owner and educate leadership on AI before adopting any tools", "Developing": "Work on leadership alignment in parallel with exploring pilots", "Capable": "Ready to develop a structured AI strategy", "Advanced": "Leadership is a strength; build on it to speed up adoption"}, "questions": [{"id": "1.1", "risk": null, "gate": null, "label": "", "na": null, "a": ["No one in leadership has considered how AI relates to the mission.", "Leaders see AI as relevant but cannot yet name specific uses.", "Leaders have discussed specific uses informally, but nothing is written down.", "A written statement links at least two AI uses to mission outcomes, such as people served or faster case handling.", "Staff and board know the statement, and it guides which AI uses go ahead.", "Leadership reviews the statement at least yearly against results and updates it."], "q": "How clearly can leadership explain what AI could do for your mission?"}, {"id": "1.2", "risk": null, "gate": null, "label": "", "na": null, "a": ["The board has not discussed AI.", "AI has come up only in passing.", "The board has discussed AI at least once as an agenda item.", "The board has agreed in writing how it oversees AI (a committee or a standing agenda item).", "The board receives AI updates at least twice a year, covering both opportunity and risk.", "The board reviews AI strategy and results yearly, and at least one member has AI expertise or training."], "q": "How does your board engage with AI?"}, {"id": "1.3", "risk": null, "gate": 3, "label": "accountable owner", "na": null, "a": ["No one is accountable, or we are not sure who is.", "Leaders agree someone should own AI, but no one has been named.", "Someone leads AI informally, without written authority or time set aside.", "A named person has written authority to approve or stop AI uses (they need not be a technology expert).", "That person uses the authority across all programs, with time and budget set aside.", "The board reviews the role yearly against results and adjusts it."], "q": "Who is accountable for AI decisions, and what authority do they have?"}, {"id": "1.4", "risk": null, "gate": null, "label": "", "na": null, "a": ["The plan does not mention them.", "The plan calls them important but sets no goals.", "Goals are drafted or under discussion for the next plan.", "The approved plan contains data, digital, or AI goals, each with an owner.", "The goals are funded and tracked in regular performance reporting.", "The goals are reviewed at least yearly against results and adjusted."], "q": "How does your strategic plan treat data, digital tools, and AI?"}, {"id": "1.5", "risk": null, "gate": null, "label": "", "na": null, "a": ["Leadership is not aware of sector-specific AI uses.", "Leaders have a general picture from news and conferences.", "Leaders have gathered examples from peers, networks, or vendors.", "A written list of candidate uses for our programs exists, with expected benefit and risk for each.", "The list is ranked and used to choose pilots.", "The list is refreshed at least yearly from our results and sector evidence."], "q": "How well does leadership know the AI uses that fit your sector?"}, {"id": "1.6", "risk": "R4", "gate": null, "label": "", "na": null, "a": ["Limits have not been considered.", "Leaders have concerns, but nothing has been stated.", "Limits have been discussed and shared informally.", "A written list of prohibited and restricted uses is approved by leadership (for example, final decisions about vulnerable beneficiaries).", "The limits appear in staff guidance and are checked whenever a new AI use is approved.", "The limits are reviewed yearly and updated from incidents, research, and community input."], "q": "Has leadership defined what AI must not be used for?"}, {"id": "1.7", "risk": "R8", "gate": null, "label": "", "na": null, "a": ["There is no decision; staff adopt tools on their own.", "Leaders know choices are needed but have no process.", "Leaders choose case by case, without criteria.", "Written criteria (mission value, risk, cost, data readiness) and an approval step are in place.", "Every new AI use goes through the criteria, and a list of approved uses is kept.", "The list is reviewed at least twice a year, and uses that do not deliver are stopped."], "q": "How do you decide which AI uses to pursue?"}, {"id": "1.8", "risk": null, "gate": null, "label": "", "na": null, "a": ["Leaders have not used AI tools.", "Some leaders have tried AI tools on their own.", "Most leaders use approved AI tools occasionally.", "All senior leaders have completed basic AI training on benefits, limits, and risks.", "Leaders use AI in their own work and can explain its limits to staff.", "Leadership training is refreshed at least yearly as tools and rules change."], "q": "How AI-literate is your leadership team?"}, {"id": "1.9", "risk": null, "gate": null, "label": "", "na": null, "a": ["Nothing has been communicated.", "AI has been mentioned informally.", "Some managers have explained the direction to their teams.", "A written message to all staff explains why, how, the limits, and where to ask questions.", "Staff get regular updates, questions are answered openly, and staff know where approved uses are listed.", "Staff feedback is gathered at least yearly and changes the direction."], "q": "How has leadership communicated its AI direction to staff?"}, {"id": "1.10", "risk": "R4", "gate": null, "label": "", "na": null, "a": ["The question has not been considered.", "Leaders recognize the question but have not acted on it.", "Equity has been discussed for some AI uses.", "A written equity check is part of approving each AI use that affects beneficiaries.", "Equity checks are completed for every such use, with community representatives involved.", "Equity results are reviewed yearly and decide which uses continue."], "q": "How does leadership judge whether AI will widen or narrow gaps for the communities you serve?"}]}, {"id": "2", "title": "Data maturity and governance", "short": "Data and governance", "sub": "Is your data ready to power AI—and safe enough to trust?", "intro": ["AI is only as good as the data it learns from or works with. Non-profits often hold sensitive data about vulnerable populations in several disconnected systems, and only 24 percent of executives in the 2026 NTEN and Bridgespan survey said their data is organized enough to support AI. This section tests whether your data foundation can support AI."], "impl": {"Foundational": "Fix your data infrastructure and rules first; AI that touches program data is not viable until you do", "Developing": "Targeted investments in data quality and governance will make AI pilots viable", "Capable": "AI pilots are feasible; prioritize use cases that match your strongest data", "Advanced": "Data is a strategic asset; you can apply AI across multiple programs"}, "questions": [{"id": "2.1", "risk": "R1", "gate": 3, "label": "sensitive data identified", "na": null, "a": ["We have no inventory of our data.", "We know roughly what we hold, but nothing is written down.", "Some programs have listed their data; others have not.", "A complete inventory classifies every data set by sensitivity (for example, health, immigration status, minors, donor identities), approved by its owner.", "The most sensitive data sets have stronger protection (restricted access, encryption) in every program.", "The inventory is reviewed at least yearly and whenever a new program starts."], "q": "How well do you know what data you hold and how sensitive it is?"}, {"id": "2.2", "risk": null, "gate": null, "label": "", "na": null, "a": ["Mostly on paper or in personal files.", "Mostly in scattered spreadsheets and email inboxes.", "Some programs use structured systems; others do not.", "All core programs use approved systems with defined fields.", "Staff use the systems consistently, and manual workarounds are rare and tracked.", "System fit is reviewed yearly and improved."], "q": "How is your core program and donor data stored?"}, {"id": "2.3", "risk": "R1", "gate": null, "label": "", "na": null, "a": ["There are no written rules.", "We recognize the need but have nothing in place.", "Informal rules or a draft policy exist.", "An approved policy defines data owners, access, sharing, and which data may and may not enter AI tools.", "The policy is followed across programs, staff are trained on it, and compliance is checked.", "The policy is reviewed yearly and updated for new AI tools and incidents."], "q": "What rules govern how data is used, shared, and entered into AI tools?"}, {"id": "2.4", "risk": "R5", "gate": null, "label": "", "na": null, "a": ["We have no written terms on data use.", "We know some agreements are missing or silent on data and AI.", "Some agreements cover data use, but AI vendors have not been reviewed.", "Standard terms are approved, including whether a vendor may train its models on our data.", "Every active partner and AI vendor agreement uses the terms, and a register is kept.", "The terms are reviewed yearly against new uses and new laws."], "q": "What do your agreements with partners, funders, and AI vendors say about data use?"}, {"id": "2.5", "risk": "R1", "gate": null, "label": "", "na": null, "a": ["There is no consent process.", "We know our consent process has gaps.", "Some programs collect consent, with inconsistent wording.", "An approved consent framework explains in plain language what is collected, why, and how it is used.", "The framework is used in every program, and consent records are kept and checked.", "The framework is reviewed yearly and tested with beneficiaries for understanding."], "q": "How do beneficiaries consent to the collection and use of their data?"}, {"id": "2.6", "risk": "R8", "gate": null, "label": "", "na": null, "a": ["Outcomes are not tracked.", "Outcomes are tracked through stories and anecdotes only.", "Some programs track outcomes, each with its own definitions.", "Standard outcome definitions and indicators are documented for all programs.", "Outcomes are collected consistently and reported to leadership regularly.", "Indicators are reviewed yearly and refined based on how they are used."], "q": "How consistently do you track program outcomes?"}, {"id": "2.7", "risk": "R3", "gate": null, "label": "", "na": null, "a": ["We do not know.", "We know there are problems, but we have not measured them.", "Data is cleaned occasionally, project by project.", "Written quality standards (no duplicates, complete fields, consistent definitions) have an owner.", "Quality is checked routinely, and primary programs have at least two years of clean history.", "Quality measures are reviewed and improved yearly."], "q": "How clean and complete is your historical program data?"}, {"id": "2.8", "risk": "R1", "gate": null, "label": "", "na": null, "a": ["Everyone can see everything, or staff share logins.", "We know access is too broad but have not fixed it.", "Some systems give access by role.", "Access rules are documented by role for every core system, and everyone has an individual account.", "Access is granted and removed through a set process, including the day a staff member or volunteer leaves.", "Access is reviewed at least twice a year using system logs, and rules are tightened where needed."], "q": "How do you control who can see which data?"}, {"id": "2.9", "risk": "R1", "gate": null, "label": "", "na": null, "a": ["Data is kept indefinitely, with no rules.", "We recognize the need for retention rules.", "Some programs delete old data.", "An approved retention schedule covers all data, including AI chat histories and uploaded files.", "The schedule is applied across systems and AI tools, and deletions are recorded.", "The schedule is reviewed yearly."], "q": "How long do you keep data, including what staff enter into AI tools?"}, {"id": "2.10", "risk": "R1", "gate": null, "label": "", "na": null, "a": ["This has not been considered.", "We are interested but have not assessed our data.", "We have tried AI on non-sensitive documents in a pilot.", "A written list names the data sets approved for AI use, and AI access matches what each person may already see.", "Approved data sets are used in AI tools within those limits, and use is monitored.", "The approved list is reviewed yearly as data and tools change."], "q": "Which of your data is approved for use with AI tools, such as assistants that search your documents?"}]}, {"id": "3", "title": "Technology infrastructure", "short": "Technology", "sub": "Does your technology environment support AI adoption—or create barriers?", "intro": ["Basic IT infrastructure and security come before any AI tool. In 2026 most non-profits meet AI first inside software they already pay for (office suites, CRMs, and meeting tools), so this section also checks whether you know what AI is already switched on."], "impl": {"Foundational": "Put basic IT security and an acceptable-use rule in place before adopting AI", "Developing": "Close the key gaps; low-risk AI tools (content, admin) are available now", "Capable": "Your infrastructure supports AI pilots; plan integrations carefully", "Advanced": "Strong foundation; organization-wide AI tools are viable"}, "questions": [{"id": "3.1", "risk": null, "gate": null, "label": "", "na": null, "a": ["Connections are unreliable, and staff mostly use personal devices.", "We know there are gaps.", "Most staff have adequate devices, but some still use personal ones.", "A standard requires organization-managed devices and a reliable connection for all staff.", "Devices are managed centrally (updates, encryption) and kept current.", "Needs are reviewed yearly, and a replacement plan is funded."], "q": "Do staff have the connectivity and devices to use AI tools safely?"}, {"id": "3.2", "risk": null, "gate": null, "label": "", "na": null, "a": ["We use no cloud platforms.", "We are considering them.", "Individual teams have adopted cloud tools on their own.", "Core platforms (email, documents, donor or case management) are chosen and approved for the whole organization.", "All teams use the approved platforms, and legacy tools have been retired.", "Platform fit is reviewed yearly."], "q": "How do you use cloud platforms for core operations (for example, Microsoft 365, Google Workspace, Salesforce Nonprofit Cloud, Bonterra Apricot, or Blackbaud Raiser's Edge NXT)?"}, {"id": "3.3", "risk": "R2", "gate": null, "label": "", "na": null, "a": ["No one.", "A volunteer or staff member helps when something breaks.", "Someone handles IT part-time, without defined duties.", "A named person or contracted provider has written security responsibilities.", "The owner reports security status to leadership at least quarterly.", "An outside review at least yearly leads to documented improvements."], "q": "Who is responsible for IT security?"}, {"id": "3.4", "risk": "R2", "gate": null, "label": "", "na": null, "a": ["No multi-factor authentication, and we are not sure backups work.", "We know protections are missing.", "Some protections exist in some systems.", "A written baseline covers multi-factor authentication, backups, and training on AI-enabled fraud, such as voice-cloned calls asking staff to move money.", "The baseline applies to all staff and systems, backups are tested, and payment changes need a second confirmation by phone.", "Phishing tests and incidents are reviewed yearly, and the baseline is updated."], "q": "How well are you protected against cyberattacks, including AI-enabled fraud?"}, {"id": "3.5", "risk": "R7", "gate": null, "label": "", "na": null, "a": ["We cannot export our data.", "We do not know whether we can.", "Some systems allow manual exports.", "Each core system has a documented export or application programming interface (API), a standard way for software to exchange data.", "Exports and connections have been tested and are in use.", "Every new contract includes an exit plan, reviewed at renewal."], "q": "Can you move your data into or out of AI tools, or switch tools, without starting over?"}, {"id": "3.6", "risk": "R2", "gate": 3, "label": "acceptable-use rule and approved tools", "na": null, "a": ["There are no rules, and staff use personal AI accounts for work.", "Leaders are concerned but have issued nothing.", "Informal guidance or a draft rule exists.", "An approved acceptable-use rule and a list of approved tools are in place, on organization accounts with data protections (no training on our data).", "All staff are trained on the rule, and work use of personal accounts is checked and falling.", "The rule and tool list are reviewed at least twice a year."], "q": "What rules govern staff use of AI tools?"}, {"id": "3.7", "risk": "R2", "gate": 4, "label": "AI features and agents listed", "na": null, "a": ["We do not know which AI features are switched on.", "We know our software has AI features but have not checked.", "Some AI features are listed.", "A complete list covers AI features in our software and any AI connected to our systems or acting for us, each with a named owner.", "New AI features are reviewed before they are switched on, and access is limited to what each needs.", "The list is reviewed at least yearly, and vendor updates are tracked."], "q": "Do you know which AI is switched on in your software or acting on your behalf?"}, {"id": "3.8", "risk": "R7", "gate": null, "label": "", "na": null, "a": ["There is no evaluation.", "We look at price only.", "Larger purchases get some checks.", "A written checklist covers data use, security, accessibility, total cost, exit terms, and non-profit pricing.", "Every AI tool, including free ones, goes through the checklist.", "The checklist is updated yearly from experience."], "q": "How do you evaluate an AI tool before adopting it?"}, {"id": "3.9", "risk": null, "gate": null, "label": "", "na": null, "a": ["Systems are separate, and staff retype data.", "We know double entry is a problem.", "Some data moves through manual exports.", "A documented plan sets out the key connections.", "Core systems are connected, and double entry is rare.", "Connections are reviewed yearly."], "q": "How well do your systems connect to each other?"}, {"id": "3.10", "risk": "R2", "gate": null, "label": "", "na": null, "a": ["We have no visibility.", "We know we lack visibility.", "We rely on informal staff surveys.", "Usage reports are switched on for approved tools, with an owner who reads them.", "Usage is reviewed regularly for misuse and adoption.", "Usage insights update rules and training at least yearly."], "q": "Can you see how AI tools are used in your organization?"}]}, {"id": "4", "title": "People and organizational capacity", "short": "People and capacity", "sub": "Do your people have the skills and time to adopt and sustain AI?", "intro": ["People capacity, not technology, is the most common reason AI initiatives stall in non-profits. In the Center for Effective Philanthropy's 2025 survey of 451 non-profits, 62 percent said none or only a few staff understand AI well. This section tests your human readiness."], "impl": {"Foundational": "Invest in AI literacy and change management before deploying tools", "Developing": "Start with champion-led pilots and structured learning loops", "Capable": "Your people are ready; focus on governance and on sustaining AI practice", "Advanced": "Culture is a strength; AI adoption can move at the organization's own pace"}, "questions": [{"id": "4.1", "risk": null, "gate": null, "label": "", "na": null, "a": ["Many staff struggle with basic software.", "We know there are skill gaps.", "Some informal training is offered.", "Baseline digital skills are defined for each role.", "Most staff meet the baseline, and help is available.", "Skills are reviewed yearly."], "q": "How comfortable are staff with digital tools?"}, {"id": "4.2", "risk": null, "gate": null, "label": "", "na": null, "a": ["No one uses AI at work, as far as we know.", "A few people experiment on their own.", "Some teams use approved tools for some tasks.", "A written list sets out approved AI tasks by role.", "Most staff whose roles could benefit use approved tools regularly.", "Use is measured and expanded yearly."], "q": "How widely do staff use approved AI tools (such as Microsoft Copilot, Google Gemini, ChatGPT, Claude, or AI features in sector software) for real work?"}, {"id": "4.3", "risk": null, "gate": null, "label": "", "na": null, "a": ["There is strong resistance, or we do not know.", "Views are mixed, and concerns have not been discussed.", "Concerns have been heard informally.", "A staff survey has been run, and concerns are documented with responses.", "Concerns are addressed in training and policy, and most staff are open to AI help.", "Staff views are tracked yearly and lead to changes."], "q": "How open are staff to AI help with their work?"}, {"id": "4.4", "risk": "R8", "gate": null, "label": "", "na": null, "a": ["No capacity.", "We recognize the need for capacity.", "Staff work on AI on top of full jobs.", "Time or budget for a pilot is set aside in writing.", "The protected time is used, and program delivery is unaffected.", "Capacity for AI work is planned yearly."], "q": "Do you have capacity to run an AI pilot without hurting program delivery?"}, {"id": "4.5", "risk": null, "gate": null, "label": "", "na": null, "a": ["There is no AI training.", "Staff find videos or articles on their own.", "A one-off session has been held.", "An approved training plan covers each role (leaders, program staff, fundraisers, operations).", "Most staff have completed it, and new hires are trained when they join.", "Training is updated yearly, and its effect is measured."], "q": "How do you train staff to use AI?"}, {"id": "4.6", "risk": "R7", "gate": null, "label": "", "na": null, "a": ["AI workflows live in individuals' heads.", "We know this is a risk.", "Some workflows have notes.", "Each AI-supported workflow is documented with an owner and a backup.", "Documentation is kept current, and handovers work when staff leave.", "Documentation is reviewed yearly."], "q": "How do you keep AI-supported work running when people leave?"}, {"id": "4.7", "risk": null, "gate": null, "label": "", "na": null, "a": ["No.", "Some enthusiasts help informally.", "Volunteers act as champions, without a defined role.", "Named champions have a defined role and time set aside.", "Every major team has a champion, and champions meet regularly to share practice.", "The network is reviewed yearly and recognized in performance goals."], "q": "Do you have AI champions who help colleagues?"}, {"id": "4.8", "risk": null, "gate": null, "label": "", "na": null, "a": ["Staff avoid trying new approaches.", "Leaders say they want experimentation, but nothing supports it.", "Some teams experiment informally.", "A written approach defines how to propose, run, and report a small experiment.", "Teams run experiments regularly and share what failed as well as what worked.", "Lessons are reviewed yearly and change how the organization works."], "q": "How does your culture treat experiments and failure?"}, {"id": "4.9", "risk": "R3", "gate": null, "label": "", "na": null, "a": ["This has not been considered.", "We recognize the risk of over-reliance.", "Managers remind staff informally to check AI output.", "Written expectations require staff to verify, explain, and own all AI-assisted work.", "Supervisors check this in case reviews and quality checks.", "The expectations are reviewed yearly against errors found."], "q": "How do you keep staff judgment sharp as AI takes on more work?"}, {"id": "4.10", "risk": null, "gate": null, "label": "", "na": null, "a": ["This has not been considered.", "Staff are worried, and the worry has not been addressed.", "It has been discussed informally.", "A written commitment explains how AI will affect roles (for example, time saved goes to mission work) and is shared with staff and volunteers.", "Role changes are planned with the people affected, and job descriptions are updated.", "The commitment is reviewed yearly."], "q": "How do you handle AI's effect on staff and volunteer roles?"}]}, {"id": "5", "title": "Financial and funding readiness", "short": "Funding and value", "sub": "Can your funding model support AI investment—and can you show it works?", "intro": ["Non-profits face a funding test that corporations do not. Technology spending often has to be justified to external funders, fit inside restricted grant budgets, or compete with direct service spending. In the 2026 NTEN and Bridgespan survey, 57 percent of executives had no AI budget. Funders are rarely asking: in CEP's 2025 survey, 83 percent of non-profits said no funder had discussed AI with them. An organization that brings a costed, tested plan stands out."], "impl": {"Foundational": "Build the financial case and a test plan before piloting AI", "Developing": "Explore capacity-building grants; start with low-cost AI tools and measure them", "Capable": "The financial case is buildable; take a costed, tested plan to funders", "Advanced": "Strong funding case; you can position AI investment as value for donors"}, "questions": [{"id": "5.1", "risk": "R8", "gate": null, "label": "", "na": null, "a": ["There is no money for AI.", "We would like to fund AI but have not found the money.", "Small amounts come from different budgets as needed.", "An approved AI budget line covers tools, training, and staff time.", "The budget is spent to plan and tracked.", "The budget is set yearly based on results."], "q": "How do you fund AI work?"}, {"id": "5.2", "risk": null, "gate": null, "label": "", "na": null, "a": ["None of our funders has discussed AI with us.", "We can guess which funders might be interested.", "We have discussed AI informally with one or more funders.", "A written funder map records each major funder's stance on AI and technology funding.", "AI is part of our conversations and proposals with the funders who support it.", "The map is reviewed yearly, and at least one funder actively supports our AI work."], "q": "How well do you know your funders' views on AI and technology funding?"}, {"id": "5.3", "risk": "R8", "gate": null, "label": "", "na": null, "a": ["We have no case.", "We believe AI helps, but have no case.", "We have rough estimates.", "A written case for each AI use states expected time saved, cost per outcome, or quality gains.", "The case is tested against results and shared with funders.", "Cases are updated yearly with actual results."], "q": "Can you show the mission return on an AI use?"}, {"id": "5.4", "risk": "R8", "gate": null, "label": "", "na": null, "a": ["No.", "We know we need them.", "Some programs estimate their costs.", "Cost per outcome or cost per beneficiary is defined for the main programs.", "These costs are tracked regularly and used as the baseline for AI uses.", "The baselines are reviewed yearly."], "q": "Do you have cost baselines to measure AI against?"}, {"id": "5.5", "risk": null, "gate": null, "label": "", "na": null, "a": ["We have not explored it.", "We know such funding exists.", "We have researched some opportunities.", "A pipeline of opportunities has an owner and deadlines.", "We have applied for at least one.", "The pipeline is reviewed yearly, and we have secured funding."], "q": "How do you pursue funding for AI and digital capacity?"}, {"id": "5.6", "risk": "R8", "gate": 4, "label": "tested against a baseline", "na": null, "a": ["We adopt AI tools without testing them.", "We know we should test, but do not.", "We try tools informally, without a baseline.", "A written method sets a baseline, a metric (time saved, error rate, or agreement with expert review), a test period, and a decision rule.", "Every new AI use is tested this way before scaling, and decisions are recorded.", "Test results are reviewed yearly, and the method is improved."], "q": "How do you decide whether an AI use should be scaled?"}, {"id": "5.7", "risk": "R8", "gate": null, "label": "", "na": null, "a": ["No.", "We know license costs only.", "We have estimates for some tools.", "Costs for each tool (licenses, usage fees, staff time, training) are documented.", "Costs are tracked against budget, and renewals are reviewed before they renew automatically.", "Costs are reviewed yearly, and unused licenses are cut."], "q": "Do you know the full cost of your AI tools?"}, {"id": "5.8", "risk": "R8", "gate": null, "label": "", "na": null, "a": ["We have not explored it.", "We know discounts exist.", "We use some discounts.", "A list records the non-profit discounts and donations available to us.", "We use them for every eligible tool.", "The list is reviewed yearly."], "q": "How do you use non-profit pricing and donated technology?"}, {"id": "5.9", "risk": "R5", "gate": null, "label": "", "na": null, "a": ["This has not been considered.", "We know it is an issue.", "Finance checks case by case.", "A written rule sets out how AI costs are charged to grants (for example, under federal cost principles in 2 CFR 200).", "The rule is applied to all AI costs, with an audit trail.", "The rule is reviewed yearly with our auditors."], "q": "How do you make sure AI costs follow grant restrictions and cost rules?"}, {"id": "5.10", "risk": "R8", "gate": null, "label": "", "na": null, "a": ["We do not report them.", "We share anecdotes.", "AI is mentioned occasionally.", "A defined set of AI measures appears in board and funder reports.", "The measures are reported on a regular schedule.", "The measures are reviewed yearly with the board and key funders."], "q": "How do you report AI results to your board and funders?"}]}, {"id": "6", "title": "Donor and stakeholder communication", "short": "Donor communication", "sub": "Do the people affected know when AI is involved—and do they trust how you use it?", "intro": ["Donor and community trust is a non-profit's most valuable asset. In IIIBC's review of 13 non-profit AI failures, 11 involved people who were not told about the AI use, did not consent to it, or were not consulted. Public opinion explains why: in Independent Sector's July 2026 trust report (3,000 US adults), 37 percent said they would trust a non-profit they support less if it used generative AI widely, against 22 percent who would trust it more."], "impl": {"Foundational": "Set your disclosure rule and citation check before any AI use becomes visible outside the organization", "Developing": "Draft an AI use disclosure and talking points for the board", "Capable": "Communication readiness is solid; refine it for specific donor and member segments", "Advanced": "You can use AI transparency to set your organization apart with donors"}, "questions": [{"id": "6.1", "risk": "R6", "gate": null, "label": "", "na": null, "a": ["We could not explain it.", "We could describe it loosely.", "Some leaders could explain it, inconsistently.", "A written explanation covers how we use AI and how we protect beneficiary and donor data.", "All staff who talk to donors use the explanation, and it matches our practice.", "The explanation is updated yearly from donor questions."], "q": "If a major donor asked today, how well could you explain your use of AI?"}, {"id": "6.2", "risk": "R6", "gate": 4, "label": "disclosure", "na": null, "a": ["We do not tell people.", "We know we should, but have no rule.", "Some teams disclose, inconsistently.", "An approved disclosure rule says when and how to tell people that AI was involved.", "The rule is applied to all external content and services, and checked before release.", "The rule is reviewed yearly using feedback from donors, members, and beneficiaries."], "q": "How do you tell people when AI is involved in content, campaigns, or services that reach them?"}, {"id": "6.3", "risk": "R6", "gate": null, "label": "", "na": null, "a": ["Not prepared.", "Board members know questions may come.", "Some board members could answer.", "The board has approved talking points on AI use and safeguards.", "Board members have used the talking points with donors or the public.", "The talking points are refreshed yearly."], "q": "How prepared is your board to answer questions about AI use?"}, {"id": "6.4", "risk": "R6", "gate": null, "label": "", "na": null, "a": ["No.", "We have thought about it.", "We have told some funders informally.", "A written communication plan sets out what to share with which funders.", "The plan has been carried out with major funders.", "The plan is reviewed yearly."], "q": "Do you tell funders about your AI principles before they ask?"}, {"id": "6.5", "risk": null, "gate": null, "label": "", "na": null, "a": ["We do not know their views.", "We have impressions only.", "We have asked a few people informally.", "We have surveyed or interviewed a representative group, and the results are documented.", "The results shape our messages for each donor or member segment.", "Views are re-checked yearly."], "q": "How well do you understand donors' and members' views on AI?"}, {"id": "6.6", "risk": "R6", "gate": null, "label": "", "na": null, "a": ["No.", "We know we should.", "We consult informally in some cases.", "A written rule requires consultation before any AI changes a service, benefit, or community practice.", "Consultation happens every time, and what people said is recorded with our response.", "The consultation process is reviewed yearly."], "q": "Before AI changes a service or member benefit, do you consult the people affected?"}, {"id": "6.7", "risk": "R3", "gate": null, "label": "", "na": null, "a": ["There is no check.", "Authors are expected to be careful, but nothing is set.", "Some editors check sources.", "A written rule requires a person to check every statistic, citation, and quote against its source before release.", "The check is recorded for every publication, testimony, comment letter, and grant report.", "Errors caught or missed are reviewed yearly, and the check is improved."], "q": "How do you check facts and citations in AI-assisted publications, testimony, and grant reports?"}, {"id": "6.8", "risk": "R6", "gate": null, "label": "", "na": null, "a": ["None.", "We are aware of the risk.", "We decide case by case.", "A written standard bars synthetic images of the people we serve unless labeled and approved, and prefers real, consented photos.", "Every campaign is checked against the standard before release.", "The standard is reviewed yearly with donor and public feedback."], "q": "What standards govern AI-generated images, voices, or stories in fundraising and campaigns?"}, {"id": "6.9", "risk": "R1", "gate": null, "label": "", "na": "nodonor", "a": ["Donor data goes into AI tools without rules, or we do not know.", "We know rules are needed.", "Informal rules exist.", "A written rule sets out which donor data may be used, in approved tools only, honoring donors' privacy preferences and anonymity requests.", "The rule is applied in every fundraising use of AI and checked.", "The rule is reviewed yearly, and the donor privacy statement is updated to match."], "q": "What rules govern using donor data in AI tools for segmentation, prospect research, or personalization?"}, {"id": "6.10", "risk": "R6", "gate": null, "label": "", "na": null, "a": ["We have no plan.", "We know we would need one.", "Our general crisis plan does not cover AI.", "A written response plan covers AI incidents: spokesperson, holding statement, and how corrections are made.", "The plan has been tested in an exercise, and staff know their roles.", "The plan is reviewed yearly."], "q": "If an AI mistake became public, how ready are you to respond?"}]}, {"id": "7", "title": "Ethical and beneficiary safeguards", "short": "Ethics and safeguards", "sub": "Are the people you serve protected from AI-related harm?", "intro": ["AI applied to vulnerable populations demands extra ethical care. Non-profits often serve people experiencing poverty, trauma, displacement, illness, or discrimination. In IIIBC's case review, nine of 10 measured successes kept a person between the AI and the final output, and both high-severity failures lacked human review where vulnerable people were involved."], "impl": {"Foundational": "Put human review and an ethics framework in place before any AI touches beneficiary data or decisions", "Developing": "Develop an ethics policy and incident plan in parallel with operational AI pilots", "Capable": "Strong ethical foundation; apply it systematically to each new AI use case", "Advanced": "Ethical readiness sets you apart, both with funders and with the communities you serve"}, "questions": [{"id": "7.1", "risk": "R4", "gate": null, "label": "", "na": null, "a": ["No.", "We know where AI might influence decisions, but have not assessed it.", "Some uses have been assessed informally.", "A written impact assessment is required before launch (ISO/IEC 42005 is a usable template).", "Every AI use that affects beneficiaries has a completed assessment.", "Assessments are repeated when the use changes, and at least yearly."], "q": "Before AI influences decisions about beneficiaries, do you assess its effect on them?"}, {"id": "7.2", "risk": "R4", "gate": null, "label": "", "na": null, "a": ["We do not test.", "We know bias is possible.", "Some tools have been spot-checked.", "A written test method checks outputs across race, language, disability, and income before use.", "Every tool that affects beneficiaries is tested before use and at set intervals.", "Results are reviewed yearly with community input."], "q": "How do you test AI tools for bias against the people you serve?"}, {"id": "7.3", "risk": "R4", "gate": null, "label": "", "na": null, "a": ["None.", "We know we need one.", "A draft or informal principles exist.", "An approved policy protects beneficiary rights, prohibits certain uses, and names who is accountable.", "The policy is applied in every AI approval.", "The policy is reviewed yearly."], "q": "What AI ethics policy protects beneficiary rights?"}, {"id": "7.4", "risk": "R6", "gate": null, "label": "", "na": null, "a": ["We have not checked.", "We suspect our consent language does not cover AI.", "We have reviewed consent language for some programs.", "Approved consent language covers AI use where needed.", "The new language is used in every program where AI touches beneficiary data.", "Consent language is reviewed yearly."], "q": "Does beneficiary consent cover AI use of their data?"}, {"id": "7.5", "risk": "R4", "gate": 4, "label": "incident path", "na": null, "a": ["Nothing is defined.", "We know we need a plan.", "Staff would escalate informally.", "A written incident path says how to stop the tool, whom to tell, and how to inform the people affected, and beneficiaries can raise concerns.", "Staff know the path, and every incident and concern is logged and closed.", "Incidents are reviewed yearly, and safeguards are updated."], "q": "If an AI tool harms someone or exposes data, what happens?"}, {"id": "7.6", "risk": "R4", "gate": null, "label": "", "na": null, "a": ["We do not check.", "We know accessibility matters.", "Some tools have been checked.", "A written accessibility standard covers AI tools (disability, literacy, language, and access to technology).", "Every tool that beneficiaries use is checked against the standard before launch.", "Checks are repeated yearly with beneficiary input."], "q": "How do you check that AI tools are accessible to the people you serve?"}, {"id": "7.7", "risk": "R3", "gate": 3, "label": "human review", "na": null, "a": ["No.", "We expect review but have not defined it.", "Some teams review AI output.", "A written rule requires a person to review AI output before anyone acts on it in work that affects beneficiaries or leaves the organization.", "Review happens consistently, and staff who override or question AI are supported.", "Review findings are tracked and used to improve tools and training."], "q": "When AI output affects beneficiaries or leaves the organization, does a person review it first?"}, {"id": "7.8", "risk": "R4", "gate": null, "label": "", "na": "nodirect", "a": ["AI talks with beneficiaries without set safeguards, or we do not know.", "We know safeguards are needed.", "Some safeguards exist informally.", "Written safeguards require clear disclosure, list topics AI must not handle, and give an immediate route to a person and to crisis help.", "Safeguards are tested before launch, and conversations are sampled and reviewed.", "Safeguards are reviewed yearly with sector experts and users."], "q": "If AI talks directly with beneficiaries (chatbots, text lines, helplines), what safeguards apply?"}, {"id": "7.9", "risk": "R4", "gate": null, "label": "", "na": "nodecisions", "a": ["No.", "We know this is needed.", "We handle requests case by case.", "A written process provides an explanation and reconsideration by a person.", "Beneficiaries are told about the process, and requests are tracked and answered on time.", "The process is reviewed yearly."], "q": "Can beneficiaries get an explanation of an AI-influenced decision and ask a person to reconsider it?"}, {"id": "7.10", "risk": "R4", "gate": null, "label": "", "na": null, "a": ["It does not mention AI.", "We know it needs updating.", "Updates have been discussed.", "The policy covers AI risks, such as children's or survivors' data in AI tools and the misuse of synthetic images.", "Staff are trained on the AI provisions, and they are applied.", "The AI provisions are reviewed yearly."], "q": "How does your safeguarding policy cover AI?"}]}, {"id": "8", "title": "Project-based AI integration", "short": "Project integration", "sub": "Can your project delivery model absorb and sustain AI across grant cycles?", "intro": ["For project-based organizations, the hard part is sustaining AI practice after funding cycles end, teams change, and projects close. Adopting AI is only the start."], "impl": {"Foundational": "Build AI considerations into your project design method first", "Developing": "Pilot AI in one active project with a structured evaluation plan", "Capable": "You can integrate AI systematically into the project lifecycle", "Advanced": "Your project model is AI-compatible; scale AI across programs"}, "questions": [{"id": "8.1", "risk": "R8", "gate": null, "label": "", "na": null, "a": ["No.", "We know they should.", "Some projects include one.", "The standard budget template includes a technology and AI line.", "Every new proposal uses the line where relevant.", "The line is reviewed yearly against actual costs."], "q": "Do your project budgets include a line for digital tools and AI?"}, {"id": "8.2", "risk": "R7", "gate": null, "label": "", "na": null, "a": ["Nothing.", "We know knowledge is lost.", "Some projects write up lessons.", "A written close-out process records what worked, what data was created, and which tools were used.", "Every project completes the close-out.", "Close-out records are reviewed yearly and used in new designs."], "q": "When a project closes, what do you record about its data and tools?"}, {"id": "8.3", "risk": null, "gate": null, "label": "", "na": null, "a": ["No.", "Occasionally, informally.", "Some proposals mention AI.", "The proposal template asks how AI could help and what safeguards apply.", "Every proposal completes the section, with funder terms checked.", "The section is reviewed yearly."], "q": "Do new proposals consider how AI could improve delivery?"}, {"id": "8.4", "risk": "R1", "gate": null, "label": "", "na": null, "a": ["No; each project's data stays separate.", "We know this limits learning.", "Some data is reused informally.", "A documented data structure and consent terms allow approved reuse across projects.", "Approved reuse happens routinely, within consent.", "The arrangements are reviewed yearly."], "q": "Can data from one project inform future programs, ethically and legally?"}, {"id": "8.5", "risk": "R5", "gate": null, "label": "", "na": null, "a": ["We have not looked at it.", "We are interested but have not checked funder terms.", "Some staff use AI for reports informally.", "We have evaluated where AI can help, and we check each funder's terms on AI use and disclosure before using AI in a deliverable.", "The check is done for every grant, and AI use is disclosed where required.", "The approach is reviewed yearly as funder terms change."], "q": "How do you use AI in grant reporting while meeting funder terms?"}, {"id": "8.6", "risk": "R8", "gate": null, "label": "", "na": null, "a": ["We have no M&amp;E framework.", "We have an informal approach.", "Some projects have structured M&amp;E.", "A documented M&amp;E framework produces structured outcome data.", "The framework is used in every project.", "The framework is reviewed yearly."], "q": "Is your monitoring, evaluation, and learning (M&amp;E) framework ready for AI-assisted analysis?"}, {"id": "8.7", "risk": "R7", "gate": null, "label": "", "na": null, "a": ["Nothing is planned.", "We know tools can be orphaned.", "Some projects plan handovers.", "Every project plan states how AI tools will be handed over, maintained, or retired.", "Handover and retirement plans are carried out.", "Plans are reviewed yearly."], "q": "What happens to AI tools when a project ends?"}, {"id": "8.8", "risk": "R4", "gate": null, "label": "", "na": null, "a": ["No.", "We know they should.", "Some projects consider AI risks.", "The project risk template includes AI risks to beneficiaries and data.", "Every project with AI completes it before launch.", "The template is reviewed yearly."], "q": "Do project risk assessments cover AI?"}, {"id": "8.9", "risk": "R1", "gate": null, "label": "", "na": null, "a": ["We have not considered it.", "We know partners use AI.", "We have discussed it with some partners.", "Partner agreements set AI rules for data, disclosure, and review.", "The rules apply to all partners and are checked during monitoring visits.", "The rules are reviewed yearly."], "q": "How do you manage AI use by implementing partners, subgrantees, and contractors?"}, {"id": "8.10", "risk": "R8", "gate": null, "label": "", "na": null, "a": ["We do not evaluate it.", "We assume it helps.", "We collect anecdotal feedback.", "An evaluation plan with outcome indicators covers each AI use in a project.", "Evaluations are completed and reported to funders.", "Findings are shared with the sector and used to redesign programs."], "q": "How do you evaluate whether AI improved program outcomes, not just saved time?"}]}], "overlay": {"id": "O", "title": "Advocacy, lobbying, and policy research", "short": "Advocacy overlay", "sub": "Complete this overlay if you ticked lobbying, foreign funding, or election-related communications in question 0.5. It does not change your total score. It feeds the legal (R5), trust (R6), and confidentiality (R1) ratings in your risk heat map.", "intro": ["In Washington, DC, one story about AI-invented statistics in testimony can damage an organization's credibility for years. Lobbying and foreign-agent rules also apply to AI-drafted material exactly as they apply to anything else you send. Confirm the specifics for your organization with counsel."], "impl": {"Foundational": "Set rules for lobbying, disclosure, and confidential coalition data before staff use AI in advocacy work", "Developing": "Basic rules exist; add citation, disclosure, and outreach-tracking checks", "Capable": "Advocacy controls are working; test the deepfake and misinformation plan", "Advanced": "Your AI controls can stand up to scrutiny from officials, the press, and opponents"}, "questions": [{"id": "O.1", "risk": "R5", "gate": null, "label": "", "na": null, "a": ["There is no check.", "We know it is needed.", "Some lobbyists check their own work.", "A written rule requires the accountable person to check that positions and facts match the record.", "The check is recorded for every communication and filing.", "The rule is reviewed yearly with counsel."], "q": "How do you check lobbying communications and disclosure filings drafted with AI (Lobbying Disclosure Act)?"}, {"id": "O.2", "risk": "R5", "gate": null, "label": "", "na": "noforeign", "a": ["No.", "We know a review is needed.", "Counsel has been asked informally.", "Counsel's written guidance covers AI-assisted materials.", "The guidance is applied to all materials distributed.", "The guidance is reviewed yearly."], "q": "If you have any foreign principal or foreign funding, has counsel reviewed whether AI-assisted materials need Foreign Agents Registration Act (FARA) labels or filings?"}, {"id": "O.3", "risk": "R1", "gate": null, "label": "", "na": null, "a": ["Anywhere, including personal accounts.", "We know this is a risk.", "Staff are told informally to be careful.", "A written rule allows them only in approved tools with organization-level data protections.", "The rule is checked, and staff are trained on it.", "The rule is reviewed yearly."], "q": "Where can coalition strategy, vote counts, member lists, and negotiating positions be entered into AI tools?"}, {"id": "O.4", "risk": "R6", "gate": null, "label": "", "na": null, "a": ["None.", "We know rules are needed.", "We decide case by case.", "A written rule bars such content without clear disclosure and approval.", "Every communication is checked against the rule.", "The rule is reviewed yearly."], "q": "What rules govern AI-generated or altered images, audio, or video of real people in your issue communications?"}, {"id": "O.5", "risk": "R5", "gate": null, "label": "", "na": "noelection", "a": ["We have not checked the rules.", "We know a check is needed.", "Staff are aware informally.", "Counsel has documented the Federal Election Commission rules and state laws on deceptive AI content that apply to us.", "Every relevant communication is checked against them.", "The guidance is reviewed before each election cycle."], "q": "If you run a political action committee or election-related communications, how do you handle rules on AI-generated content?"}, {"id": "O.6", "risk": "R6", "gate": null, "label": "", "na": null, "a": ["No.", "We know they should.", "Some publications disclose AI use.", "A written rule requires a methods note on AI use (coding, summarizing, drafting).", "Every publication includes the note.", "The rule is reviewed yearly."], "q": "Do your published research methods disclose how AI was used?"}, {"id": "O.7", "risk": "R6", "gate": null, "label": "", "na": null, "a": ["There are no rules.", "We know the risk.", "We decide case by case.", "A written rule requires each submission to reflect a real person's view and consent, with no AI-invented identities.", "Every campaign is checked against the rule.", "The rule is reviewed yearly."], "q": "How do you control AI-generated public comments and grassroots messages to agencies or legislators?"}, {"id": "O.8", "risk": "R6", "gate": null, "label": "", "na": null, "a": ["We have no approach.", "We know the risk.", "Staff watch informally.", "A written response plan covers monitoring, verification, and public correction.", "The plan has been tested, and monitoring is routine.", "The plan is reviewed yearly."], "q": "How do you detect and respond to deepfakes or AI-generated misinformation about your leaders, coalition partners, or issues?"}, {"id": "O.9", "risk": "R5", "gate": null, "label": "", "na": "nolobby", "a": ["We do not track them.", "We know tracking is needed.", "We track some contacts.", "A written process captures every AI-assisted contact for lobbying reports.", "The process is applied and reconciled before each filing.", "The process is reviewed yearly."], "q": "If AI helps target or contact officials, how do you make sure contacts are captured for federal and state lobbying reports?"}, {"id": "O.10", "risk": "R5", "gate": null, "label": "", "na": null, "a": ["No.", "We know training is needed.", "Some staff have had informal briefings.", "A training module covers fabricated citations, confidentiality, and disclosure law.", "All relevant staff have completed it.", "The training is refreshed yearly."], "q": "Have staff who lobby, testify, or publish been trained on the AI risks specific to their work?"}]}, "stages": [{"max": 99, "name": "AI Unaware", "looks": "AI use is individual and invisible to leadership", "path": "Foundation work only: an owner, an acceptable-use rule, data basics, IT security, and staff literacy"}, {"max": 199, "name": "AI Exploring", "looks": "Leadership is interested; rules are drafts; a few experiments", "path": "Structured education plus low-risk pilots (administrative help, content drafting) under a written rule"}, {"max": 299, "name": "AI Developing", "looks": "A named owner, written rules, and human review in place", "path": "Run a measured pilot in your highest-readiness program area; build toward a full AI strategy"}, {"max": 349, "name": "AI Capable", "looks": "AI uses are listed, tested, disclosed, and managed", "path": "Develop an organization-wide AI strategy and governance; scale proven uses"}, {"max": 400, "name": "AI Leading", "looks": "AI is part of how you deliver your mission, with controls you can show funders", "path": "Act as a model for the sector; use your AI transparency with funders and peers"}], "useCases": [{"title": "If you are at AI Exploring (stage 2)", "intro": "Start here. These uses carry low risk, involve no beneficiary data, and give staff immediate value. <em>Required first: an acceptable-use rule (3.6) and approved tools on organization accounts.<\/em>", "items": [["Grant writing assistance", "AI drafts and edits proposals; staff review all output and check every figure"], ["Donor communication drafting", "appeal letters, thank-you notes, and newsletters written with AI help"], ["Meeting summaries", "AI-assisted transcription and extraction of action items, with participants told the meeting is recorded"], ["Job descriptions and human resources (HR) templates", "less administrative work for staff"]]}, {"title": "If you are at AI Developing (stage 3)", "intro": "Move into AI that sits closer to your programs. <em>Required first: human review (7.7), disclosure where outputs reach people (6.2), and a baseline test for each use (5.6).<\/em>", "items": [["Donor segmentation and retention modeling", "predict which donors will lapse and tailor ask amounts"], ["Grant reporting help", "AI combines outcome data into funder report formats, within each funder's AI terms"], ["Knowledge assistant", "answers staff questions from your own policies and program guides, limited to documents each person may already see"], ["Translation and multilingual communication", "serve diverse populations more equitably, with spot checks by fluent speakers"], ["Program outcome analysis", "pattern detection across multi-year M&amp;E data"]]}, {"title": "If you are at AI Capable or AI Leading (stages 4–5)", "intro": "Use AI for strategic, mission-level work. <em>Required first: an impact assessment before any AI shapes decisions about people (7.1), an incident path (7.5), and a listed owner for each AI system (3.7).<\/em>", "items": [["Beneficiary needs screening", "AI-assisted (not AI-decided) triage for intake, with a person making every decision"], ["Predictive impact modeling", "forecast program outcomes to guide resource allocation"], ["Funder intelligence", "AI monitors funder priorities, requests for proposals (RFPs), and alignment signals"], ["Supervised agents for back-office work", "AI prepares records, reconciliations, or reports for staff approval"], ["Cross-sector data collaboration", "ethically pooled sector data for collective impact analysis"]]}], "next": [{"when": "Any risk area rated Critical", "step": "<strong>Comply<\/strong>", "offer": "A board-ready AI policy, a starter risk register, a human-review path, and a 90-day roadmap (Foundation Starter, $18K, 6 weeks). Associations, advocacy groups, think tanks, and lobbying firms: the DC AI Integrity Package adds a member and donor-data addendum, a citation check for testimony and research, and a deepfake response plan"}, {"when": "AI Unaware or AI Exploring", "step": "<strong>Train<\/strong>, then <strong>Comply<\/strong>", "offer": "The non-profit training track (8 modules), mapped section by section to this assessment, followed by Foundation Starter"}, {"when": "AI Developing", "step": "<strong>Adopt<\/strong>", "offer": "Foundation Standard ($38K, 10 weeks): operating model, governance charter, full risk register, and AI principles, plus the Pillar Adoption Framework for your sharpest gap"}, {"when": "AI Capable", "step": "<strong>Adopt<\/strong> across the organization", "offer": "Foundation Enterprise ($72K+, 12 weeks), with the Intelligence Subscription to stay current on rules and tools"}, {"when": "AI Leading", "step": "<strong>Embed<\/strong>", "offer": "An embedded advisor inside your team, 2–4 days a month"}], "facilitated": "A facilitated AI Readiness Assessment ($15,000–$35,000) checks the evidence behind each score and delivers the stage, the heat map, a starter risk register, and a 90-day plan.", "guideTitle": "Donor conversation guide", "guideSub": "Funders will ask direct questions about AI. Use these answers as a starting point, and replace X with your own figure. Each answer holds only if the evidence behind it exists.", "guide": [["\"Is this a good use of program dollars?\"", "\"We tested AI on grant reporting against our baseline. It saves X hours a month, and we redirect that staff capacity to beneficiary services.\""], ["\"Will beneficiary data be safe?\"", "\"Our acceptable-use rule and data governance policy define exactly what data AI can and cannot access. Every decision that affects a beneficiary gets human review.\""], ["\"Do the people you serve know you use AI?\"", "\"Yes. We disclose AI use in content and services that reach people, and we consult the community before AI changes a service.\""], ["\"Will AI replace your staff?\"", "\"We use AI to remove administrative work, so our program staff spend more time with the people we serve, not less.\""], ["\"How do we know it is working?\"", "\"Every AI use starts as a scoped test with a baseline metric. We scale only what beats the baseline, and we report on it the same way we report on program outcomes.\""], ["\"Other organizations are not doing this yet.\"", "\"That is the opportunity. Organizations that build AI capability with safeguards now will serve more beneficiaries per dollar, and that is the most important measure of your philanthropic investment.\""]]};
+</script>
 <script>
 /* ============================================================
-   ASSESSMENT MODEL
+   IIIBC AI readiness assessment v3 — scoring model and page logic.
+   Method: assessment/assess-method.md (v1.2). Content: MODEL (generated
+   from assessment/*.md). Scoring functions are pure so they can be tested.
    ============================================================ */
 const LEVELS = ['Foundational','Developing','Capable','Advanced'];
+const BANDS = [15,30,42];                       // per 50-point area
+const STRENGTH = s => s < 2.5 ? 'Weak' : (s < 4 ? 'Partial' : 'Strong');
+const EXPO_NAME = {1:'Low',2:'Medium',3:'High'};
+const MATRIX = {3:{Weak:'Critical',Partial:'High',Strong:'Medium'},
+                2:{Weak:'High',Partial:'Medium',Strong:'Low'},
+                1:{Weak:'Medium',Partial:'Low',Strong:'Low'}};
+const RATING_ORDER = {Critical:0,High:1,Medium:2,Low:3};
+const AUTONOMY_EXPO = {A0:1,A1:1,A2:2,A3:2,A4:3};
 
-// bands: [maxForFoundational, maxForDeveloping, maxForCapable] (Advanced = above)
-const SECTIONS = [
-  { id:1, title:'Mission and leadership alignment', short:'Leadership alignment',
-    sub:'Can your leadership connect AI to your mission, not just your operations?',
-    intro:'Non-profits that succeed with AI adopt it to amplify their mission, not as a technology project.',
-    bands:[5,10,15],
-    impl:{Foundational:'Educate leadership on AI before adopting any tools.',Developing:'Work on leadership alignment in parallel with exploring pilots.',Capable:'Ready to develop a structured AI strategy.',Advanced:'Leadership is a strength; build on it to speed up adoption.'},
-    questions:[
-      'Senior leadership can explain at least two specific ways AI could improve mission delivery.',
-      'Our board has discussed AI as a strategic topic (not only compliance or risk) in the past 18 months.',
-      'We have a named internal champion or working group exploring AI adoption.',
-      'Our strategic plan makes digital modernization, data strategy, or technology investment a priority.',
-      'Leadership is aware of AI use cases specific to our sector (donor segmentation, grant reporting, and outcome tracking).',
-      'Leadership shares an understanding of what AI is not suitable for in our context (high-stakes beneficiary decisions).'
-    ]},
-  { id:2, title:'Data maturity and governance', short:'Data governance',
-    sub:'Is your data ready to power AI—and safe enough to trust?',
-    intro:'AI is only as good as the data it works with. Non-profits often hold sensitive data in several disconnected systems.',
-    bands:[7,14,20],
-    impl:{Foundational:'Fix your data infrastructure first; AI is not viable until you do.',Developing:'Targeted investments in data quality and governance will make AI pilots viable.',Capable:'AI pilots are feasible; prioritize use cases that match your strongest data.',Advanced:'Data is a strategic asset; you can apply AI across multiple programs.'},
-    questions:[
-      'We have a current inventory of the data we collect, store, and use across all programs.',
-      'Our data is stored in structured digital formats (not primarily paper, spreadsheets, or email inboxes).',
-      'We have a documented data governance policy defining ownership, access, and use.',
-      'We have data-sharing agreements with partners, funders, and contractors.',
-      'Beneficiary data is governed by a clear consent framework.',
-      'We track program outcomes consistently enough to compare across projects, cohorts, or time.',
-      'For our primary programs, we have 2–3 years of historical data clean enough to analyze.',
-      'We know which data sets carry the highest sensitivity and give them stronger protection.'
-    ]},
-  { id:3, title:'Technology Infrastructure', short:'Technology Infrastructure',
-    sub:'Does your technology environment support AI adoption—or create barriers?',
-    intro:'Basic IT infrastructure and security come before any AI tool.',
-    bands:[5,10,15],
-    impl:{Foundational:'Put basic IT infrastructure and security in place before adopting AI.',Developing:'Close the key gaps; low-risk AI tools (content, admin) are available now.',Capable:'Your infrastructure supports AI pilots; plan integrations carefully.',Advanced:'Strong foundation; enterprise AI tools are viable.'},
-    questions:[
-      'We have reliable, secure internet and modern devices for all staff who would use AI tools.',
-      'We use cloud-based platforms for core operations (for example, Microsoft 365, Google Workspace, or Salesforce Nonprofit).',
-      'We have a designated person or contracted support responsible for IT security.',
-      'We have cybersecurity protections: multi-factor authentication, regular backups, and staff phishing awareness.',
-      'Our systems can export data or connect through an application programming interface (API), so data could flow to and from AI tools.',
-      'We have a process to evaluate and approve new tools before staff use them (including free AI tools).'
-    ]},
-  { id:4, title:'People and organizational capacity', short:'People and capacity',
-    sub:'Do your people have the skills and bandwidth to adopt and sustain AI?',
-    intro:'People capacity, not technology, is the most common reason AI stalls in non-profits.',
-    bands:[6,12,17],
-    impl:{Foundational:'Invest in AI literacy and change management before deploying tools.',Developing:'Start with champion-led pilots and structured learning loops.',Capable:'Your people are ready; focus on governance and on sustaining AI practice.',Advanced:'Culture is a strength; AI adoption can move at the organization’s own pace.'},
-    questions:[
-      'Staff have basic digital literacy and are comfortable learning new software.',
-      'At least one staff member has used AI tools (ChatGPT, Copilot, Claude) for work.',
-      'Staff are generally open to AI assistance for administrative tasks.',
-      'We have bandwidth (or budget to hire) to run an AI pilot without diverting program delivery.',
-      'Our onboarding and training is documented well enough to train new staff on AI tools consistently.',
-      'We preserve institutional knowledge when key staff leave (no single-person dependencies).',
-      'We build a culture of learning and experimentation without fear of failure.'
-    ]},
-  { id:5, title:'Financial and funding readiness', short:'Financial and funding',
-    sub:'Can your funding model support AI investment—and can AI improve it?',
-    intro:'Non-profits face a funding test that corporations do not: technology spending often has to be justified to external funders.',
-    bands:[6,12,17],
-    impl:{Foundational:'Build the financial case and funder narrative before piloting AI.',Developing:'Explore capacity-building grants; start with free or low-cost AI tools.',Capable:'The financial case is buildable; pursue funder conversations alongside a pilot.',Advanced:'Strong funding case; you can position AI investment as value for donors.'},
-    questions:[
-      'We have unrestricted reserves or discretionary budget that could fund a $5k–$25k AI pilot.',
-      'At least one funder is known to support technology and innovation (including capacity-building grants).',
-      'We can make a credible case for the mission ROI of AI (serve more beneficiaries, reduce cost-per-outcome).',
-      'We track cost-per-outcome or cost-per-beneficiary metrics usable as an efficiency baseline.',
-      'We know about AI-specific grant opportunities, or grants to modernize digital systems.',
-      'Our grant reporting is a significant staff time burden (high AI automation potential).',
-      'Our donor strategy relies on personalization (strong AI potential in fundraising).'
-    ]},
-  { id:6, title:'Donor and stakeholder communication', short:'Donor communication',
-    sub:'Are you ready to be open with donors, funders, your board, and the public about how you use AI?',
-    intro:'Donor trust is a non-profit’s most valuable asset, and AI raises new questions about transparency.',
-    bands:[4,9,12],
-    impl:{Foundational:'Set your AI communication position before any AI use becomes visible outside the organization.',Developing:'Draft an AI use disclosure and talking points for the board.',Capable:'Communication readiness is solid; refine it for specific major donor segments.',Advanced:'You can use AI transparency to set your organization apart with donors.'},
-    questions:[
-      'If asked by a major donor today, we could explain how we use AI and how it protects beneficiary data.',
-      'We have considered whether donor communications should disclose AI-assisted content.',
-      'Our board is prepared to respond to donor or public questions about AI use.',
-      'We have a plan to share our AI principles and safeguards with major funders before they ask.',
-      'We understand our major donors’ attitudes toward AI (opportunity, risk, or neutral).'
-    ]},
-  { id:7, title:'Ethical and beneficiary safeguards', short:'Ethics and safeguards',
-    sub:'Are the people you serve protected from AI-related harm?',
-    intro:'AI applied to vulnerable populations demands extra ethical care, and non-profits often serve them.',
-    bands:[6,12,17],
-    impl:{Foundational:'Put an ethics framework in place before any AI touches beneficiary data or decisions.',Developing:'Develop an ethics policy in parallel with operational AI pilots.',Capable:'Strong ethical foundation; apply it systematically to each new AI use case.',Advanced:'Ethical readiness sets you apart, both competitively and with funders.'},
-    questions:[
-      'We have identified programs where AI influences beneficiary decisions and built in human review.',
-      'We are aware of AI bias risks against the populations we serve.',
-      'We have or are developing an AI ethics policy protecting beneficiary rights.',
-      'We have reviewed whether beneficiary consent covers AI use of their data.',
-      'We have a way for beneficiaries to raise concerns about technology or data use.',
-      'We review AI tools for accessibility (disability, literacy, technology access).',
-      'Staff understand AI outputs require human judgment and feel supported to override them.'
-    ]},
-  { id:8, title:'Project-based AI integration', short:'Project integration',
-    sub:'Can your project delivery model absorb and sustain AI across grant cycles?',
-    intro:'The hard part is sustaining AI after funding cycles end and teams change. Adopting it is only the start.',
-    bands:[6,12,17],
-    impl:{Foundational:'Build AI considerations into your project design method first.',Developing:'Pilot AI in one active project with a structured evaluation plan.',Capable:'You can integrate AI systematically into the project lifecycle.',Advanced:'Your project model is AI-compatible; scale AI across programs.'},
-    questions:[
-      'Our project and grant budget templates include a technology or digital tools line for AI.',
-      'Our project close-out process captures what worked, what data was created, and what tools were used.',
-      'We consider AI in program delivery when writing new grant proposals.',
-      'We have a cross-project data architecture (data from one project can ethically inform future ones).',
-      'We have evaluated whether AI can reduce the grant reporting burden.',
-      'Our monitoring, evaluation, and learning (M&E) framework is structured enough to produce data for AI-assisted impact analysis.',
-      'We have considered how AI tools are handed over, maintained, or retired when a project ends.'
-    ]}
-];
+function levelFor(score){
+  if(score<=BANDS[0]) return 'Foundational';
+  if(score<=BANDS[1]) return 'Developing';
+  if(score<=BANDS[2]) return 'Capable';
+  return 'Advanced';
+}
+const qKey = id => 'q' + id.replace('.','_');
+const allCore = () => MODEL.sections.flatMap(s=>s.questions);
 
-const OPT_TEXT = [
-  {n:'0', t:'Not in place'},
-  {n:'1', t:'Awareness only'},
-  {n:'2', t:'In progress'},
-  {n:'3', t:'Fully in place'}
-];
+/* Section 0, Part B answers -> exposure factors, N/A questions, overlay */
+function derive(prof){
+  const E = {}, assumed = []; let autonomy = 'A2';
+  const order = ['A0','A1','A2','A3','A4'];
+  MODEL.profile.forEach(p=>{
+    const sel = prof[p.name] || [];
+    const opts = p.opts.filter(o=>sel.includes(o.v));
+    if(!opts.length){ assumed.push(p.id); E[p.factor] = 2; return; }
+    if(p.factor==='E4'){
+      autonomy = opts.map(o=>o.auto).sort((a,b)=>order.indexOf(b)-order.indexOf(a))[0];
+      E.E4 = AUTONOMY_EXPO[autonomy]; return;
+    }
+    E[p.factor] = Math.max(...opts.map(o=>o.lvl==null?2:o.lvl));
+  });
+  if(E.E3===3) E.E5 = 3;
+  const na = new Set();
+  Object.entries(MODEL.naRules).forEach(([k,[pn,applies]])=>{
+    const sel = prof[pn] || [];
+    if(sel.length && !sel.some(v=>applies.includes(v))) na.add(k);
+  });
+  let overlayOn = false;
+  if(MODEL.overlay && MODEL.overlayTrigger){ const [pn,vals] = MODEL.overlayTrigger; overlayOn = (prof[pn]||[]).some(v=>vals.includes(v)); }
+  return {E, autonomy, assumed, na, overlayOn};
+}
+const isNA = (q,d) => !!(q.na && d.na.has(q.na));
+const scoreOf = (q,ans,d) => isNA(q,d) ? 1 : (ans[q.id]||0);
 
-const MAX_TOTAL = SECTIONS.reduce((a,s)=>a + s.questions.length*3, 0); // 159
+function computeResults(ans, prof){
+  const d = derive(prof||{});
+  // Areas (N/A questions score 1)
+  let total = 0;
+  const sections = MODEL.sections.map(s=>{
+    const score = s.questions.reduce((a,q)=>a+scoreOf(q,ans,d),0);
+    const max = s.questions.length*5;
+    const level = levelFor(score);
+    total += score;
+    return {id:s.id, title:s.title, short:s.short, score, max, level, impl:s.impl[level]};
+  });
+  const scoreIdx = Math.max(0, MODEL.stages.findIndex(st=>total<=st.max));
 
-// Overall profile bands [upper bound, profile, path, narrative]
-const PROFILES = [
-  {max:39,  profile:'AI Unready',  path:'Foundation work only',
-   narr:'Focus on the basics first: data governance, IT security, staff AI literacy, and an ethics policy. Adopting tools before these are in place creates risk without return. This is the responsible place to start.'},
-  {max:79,  profile:'AI Curious',  path:'Structured education plus low-risk pilots',
-   narr:'You are ready for structured AI education paired with low-risk pilots: administrative automation and content assistance that touch no beneficiary data. Build confidence and internal evidence before moving into program-adjacent uses.'},
-  {max:119, profile:'AI Ready',    path:'Run a defined pilot in your strongest program area',
-   narr:'You can pursue a defined AI pilot in your highest-readiness program area while building toward a full AI strategy. Match your first pilot to your strongest data and your most willing team.'},
-  {max:139, profile:'AI Capable',  path:'Develop an organization-wide AI strategy',
-   narr:'You are ready to develop an organization-wide AI strategy: function design, pillar frameworks, an ethics policy, and a donor communication toolkit. Engage a structured strategy foundation to sequence it well.'},
-  {max:159, profile:'AI Leading',  path:'Become a sector model',
-   narr:'Your organization can position itself as an AI-forward sector model. Pursue an innovation strategy, funder storytelling, and peer leadership. Your readiness is itself an asset worth communicating.'}
-];
+  // Exposure per risk area
+  const e = d.E;
+  const expo = {R1:e.E1, R2:Math.max(e.E4,e.E2), R3:Math.max(e.E2,e.E4), R4:Math.min(3,e.E3+(e.E2===3?1:0)),
+                R5:e.E5, R6:e.E2, R7:e.E6, R8:e.E6};
 
-const USE_CASES = {
-  low:{ intro:'Start here. These uses carry low risk, involve no beneficiary data, and give staff immediate value:',
-    items:[
-      ['Grant writing assistance','AI drafting and editing of proposals (staff reviews all output).'],
-      ['Donor communication drafting','Appeal letters, thank-you notes, and newsletters with AI assistance.'],
-      ['Meeting summaries','AI-assisted transcription and action-item extraction.'],
-      ['HR and admin templates','Job descriptions and internal documents to reduce administrative work.']
-    ]},
-  mid:{ intro:'Move into AI that sits closer to your programs, with appropriate governance:',
-    items:[
-      ['Donor segmentation and retention','Predict which donors will lapse and optimize ask amounts.'],
-      ['Grant reporting automation','AI synthesis of outcome data into structured funder reports.'],
-      ['Beneficiary needs screening','AI-assisted (not AI-decided) triage for intake processes.'],
-      ['Program outcome analysis','Pattern detection across multi-year M&E data.'],
-      ['Translation and multilingual communication','Serve diverse populations more equitably.']
-    ]},
-  high:{ intro:'You are ready for strategic, mission-level AI:',
-    items:[
-      ['Predictive impact modeling','Forecast program outcomes to guide resource allocation.'],
-      ['Funder intelligence','AI monitoring of funder priorities, requests for proposals (RFPs), and alignment signals.'],
-      ['Beneficiary pathway analytics','Track and optimize individual service pathways.'],
-      ['Theory-of-change validation','Test logic models against all of your outcome data.'],
-      ['Cross-sector data collaboration','Ethically pooled sector data for collective impact analysis.']
-    ]}
-};
+  // Risk areas: N/A questions left out; overlay counts only when it applies
+  const ovQs = (MODEL.overlay && d.overlayOn) ? MODEL.overlay.questions.filter(q=>!isNA(q,d) && ans[q.id]!==undefined) : [];
+  const pool = allCore().filter(q=>!isNA(q,d)).concat(ovQs);
+  const risks = Object.keys(MODEL.risks).map(r=>{
+    const qs = pool.filter(q=>q.risk===r);
+    const avg = qs.length ? qs.reduce((a,q)=>a+(ans[q.id]||0),0)/qs.length : 0;
+    const strength = STRENGTH(avg);
+    const rating = MATRIX[expo[r]][strength];
+    const weakest = qs.slice().sort((a,b)=>(ans[a.id]||0)-(ans[b.id]||0))[0];
+    return {code:r, name:MODEL.risks[r], avg:Math.round(avg*10)/10, strength, exposure:expo[r], rating, weakest, count:qs.length};
+  });
+  const anyCritical = risks.some(r=>r.rating==='Critical');
+  const anyHigh = risks.some(r=>r.rating==='Critical'||r.rating==='High');
 
-const NEXT_STEPS = {
-  'AI Unready':{tier:'IIIBC Engagement · Tier 1',name:'AI Foundations Workshop',desc:'A half-day leadership workshop to build shared AI literacy, identify safe pilots, and produce a 90-day action plan.'},
-  'AI Curious':{tier:'IIIBC Engagement · Tier 1',name:'AI Foundations Workshop',desc:'A half-day leadership workshop to build shared AI literacy, identify safe pilots, and produce a 90-day action plan.'},
-  'AI Ready':{tier:'IIIBC Engagement · Tier 2',name:'Non-Profit AI Pilot Design',desc:'A 6-week sprint to design, resource, and launch one AI pilot with governance guardrails and a measurement framework.'},
-  'AI Capable':{tier:'IIIBC Engagement · Tier 3',name:'AI Strategy Foundation — Non-Profit Edition',desc:'A full AI strategy engagement: function design, pillar frameworks, ethics policy, and a donor communication toolkit.'},
-  'AI Leading':{tier:'IIIBC Engagement · Tier 4',name:'Sector Leadership Program',desc:'Position your organization as an AI-forward sector model through content partnerships, speaking, and peer learning facilitation.'}
-};
+  // Gates (an N/A gate passes)
+  const gates = allCore().filter(q=>q.gate).map(q=>{
+    const na = isNA(q,d), score = ans[q.id]||0;
+    return {id:q.id, label:q.label, stage:q.gate, score, na, pass: na || score>=3, strong: na || score>=4};
+  });
+  let gateIdx = 4;
+  if(gates.some(g=>g.stage===3 && !g.pass)) gateIdx = 1;
+  else if(gates.some(g=>g.stage===4 && !g.pass)) gateIdx = 2;
+  else if(gates.some(g=>!g.strong) || anyHigh) gateIdx = 3;
+  const stageIdx = Math.min(scoreIdx, gateIdx);
 
-const BAR_COLORS = {Foundational:'#EF4444',Developing:'#F59E0B',Capable:'#1D4ED8',Advanced:'#10B981'};
+  // Named gaps: Critical risks, then failing gates, then weak areas
+  const gaps = [];
+  risks.filter(r=>r.rating==='Critical' && r.weakest).sort((a,b)=>a.avg-b.avg).forEach(r=>gaps.push({kind:'Critical risk', cls:'is-critical',
+    title:`${r.code} ${r.name}`, badge:`Critical · controls ${r.avg} of 5`,
+    text:`High exposure with weak controls. Start with question ${r.weakest.id}: ${r.weakest.q}`}));
+  gates.filter(g=>!g.pass).sort((a,b)=>a.stage-b.stage||a.score-b.score).forEach(g=>gaps.push({kind:'Gate control', cls:'is-foundational',
+    title:`${g.id} ${g.label}`, badge:`Answer ${g.score} · needs 3`,
+    text:`This control must reach 3 (Defined: written down and approved, with an owner) before you can claim stage ${g.stage}.`}));
+  sections.filter(s=>s.level==='Foundational'||s.level==='Developing').sort((a,b)=>a.score-b.score).forEach(s=>gaps.push({kind:'Weak area', cls:s.level==='Foundational'?'is-foundational':'',
+    title:`${s.id}. ${s.title}`, badge:`${s.level} · ${s.score}/${s.max}`, text:s.impl}));
+
+  // Overlay score (only when it applies and every applicable question is answered)
+  let overlay = null;
+  if(MODEL.overlay && d.overlayOn){
+    const qs = MODEL.overlay.questions, need = qs.filter(q=>!isNA(q,d)), done = need.filter(q=>ans[q.id]!==undefined).length;
+    if(done===need.length){ const sc = qs.reduce((a,q)=>a+scoreOf(q,ans,d),0); overlay = {score:sc, max:qs.length*5, level:levelFor(sc), impl:MODEL.overlay.impl[levelFor(sc)]}; }
+    else if(done>0) overlay = {partial:done, of:need.length};
+  }
+
+  const nextIdx = anyCritical ? 0 : (stageIdx<=1 ? 1 : stageIdx===2 ? 2 : stageIdx===3 ? 3 : 4);
+  const ucIdx = stageIdx<=1 ? 0 : (stageIdx===2 ? 1 : 2);
+  return {total, sections, scoreIdx, gateIdx, stageIdx, stage:MODEL.stages[stageIdx], scoreStage:MODEL.stages[scoreIdx],
+          risks, gates, gaps:gaps.slice(0,3), allGaps:gaps, overlay, next:MODEL.next[nextIdx], useCases:MODEL.useCases[ucIdx],
+          autonomy:d.autonomy, assumed:d.assumed, anyCritical, derived:d};
+}
+
+if(typeof module!=='undefined'){ module.exports = {computeResults, levelFor, derive}; }
+
+/* ============================================================
+   PAGE
+   ============================================================ */
+if(typeof document!=='undefined'){
+
+const STAGE_COLOR = ['#EF4444','#F59E0B','#1D4ED8','#10B981','#10B981'];
+const LEVEL_COLOR = {Foundational:'#EF4444',Developing:'#F59E0B',Capable:'#1D4ED8',Advanced:'#10B981'};
+const SHADE = {'#EF4444':'#7f1d1d','#F59E0B':'#92500a','#1D4ED8':'#1e3a8a','#10B981':'#065f46'};
+const stageLabel = i => `Stage ${i+1}: ${MODEL.stages[i].name}`;
+const strip = h => { const d=document.createElement('div'); d.innerHTML=h; return d.textContent; };
 
 /* ---------- Build form ---------- */
 const sectionsRoot = document.getElementById('sections');
-SECTIONS.forEach(sec=>{
-  const max = sec.questions.length*3;
+function renderSection(sec, optional){
   const wrap = document.createElement('section');
-  wrap.className='sec';
-  wrap.id='sec'+sec.id;
+  wrap.className = 'sec' + (optional?' sec--optional':'');
+  wrap.id = 'sec'+sec.id;
   let html = `<div class="sec__head">
-      <div class="sec__num">Section ${sec.id} · max ${max} pts</div>
-      <h2 class="sec__title">${sec.title}</h2>
+      <div class="sec__num">${optional?'Optional overlay · not counted in your total':`Section ${sec.id} · 10 questions · max ${sec.questions.length*5} points`}</div>
+      <h2 class="sec__title">${sec.title}${optional?'<span class="optional-tag">Optional</span>':''}</h2>
       <p class="sec__sub">${sec.sub}</p>
-      ${sec.intro?`<p class="sec__intro">${sec.intro}</p>`:''}
+      ${sec.intro.map(p=>`<p class="sec__intro">${p}</p>`).join('')}
     </div>`;
-  sec.questions.forEach((q,i)=>{
-    const qid = `q${sec.id}_${i+1}`;
-    let opts='';
-    OPT_TEXT.forEach(o=>{
-      opts += `<label class="opt"><input type="radio" name="${qid}" value="${o.n}" data-sec="${sec.id}"><span><b>${o.n}</b>${o.t}</span></label>`;
-    });
-    html += `<div class="q" id="wrap_${qid}">
-        <label class="q__label" for="${qid}"><span class="q__id">${sec.id}.${i+1}</span>${q}</label>
-        <div class="opts">${opts}</div>
-      </div>`;
+  sec.questions.forEach(q=>{
+    const name = qKey(q.id);
+    const opts = q.a.map((t,i)=>`<label class="opt"><input type="radio" name="${name}" value="${i}"><span><b>${i}</b> ${t}</span></label>`).join('');
+    const tags = [];
+    if(q.risk) tags.push(`Risk ${q.risk}: ${MODEL.risks[q.risk]}`);
+    if(q.gate) tags.push(`<span class="is-gate">Gate for stage ${q.gate}</span>`);
+    html += `<fieldset class="q" id="wrap_${name}">
+        <legend class="q__label"><span class="q__id">${q.id}</span>${q.q}</legend>
+        <div class="opts opts--anchored">${opts}</div>
+        ${tags.length?`<div class="q__tags">${tags.join(' · ')}</div>`:''}
+        ${q.na?`<div class="q__na">Not applicable because ${MODEL.naText[q.na]}. It scores 1 and is left out of the risk map.</div>`:''}
+      </fieldset>`;
   });
+  if(sec.reference) html += sec.reference;
   wrap.innerHTML = html;
+  if(optional && MODEL.overlayTrigger) wrap.hidden = true;
   sectionsRoot.appendChild(wrap);
-});
+}
+MODEL.sections.forEach(s=>renderSection(s,false));
+if(MODEL.overlay) renderSection(MODEL.overlay,true);
 
-/* ---------- Progress ---------- */
-const radios = () => document.querySelectorAll('#assessment input[type=radio]');
-const TOTAL_Q = SECTIONS.reduce((a,s)=>a+s.questions.length,0);
-document.getElementById('progTotal').textContent = TOTAL_Q;
-const progFill = document.getElementById('progFill');
-const progDone = document.getElementById('progDone');
-const progPct = document.getElementById('progPct');
-
-function answeredCount(){
-  const seen = new Set();
-  radios().forEach(r=>{ if(r.checked) seen.add(r.name); });
-  return seen.size;
+/* ---------- Progress (core questions only) ---------- */
+const CORE = allCore();
+const form = document.getElementById('assessment');
+document.getElementById('progTotal').textContent = CORE.length;
+function readAnswers(){
+  const ans = {};
+  form.querySelectorAll('input[type=radio][name^="q"]:checked').forEach(r=>{ ans[r.name.slice(1).replace('_','.')] = parseInt(r.value,10); });
+  return ans;
+}
+function readProfile(){
+  const prof = {};
+  MODEL.profile.forEach(p=>{ prof[p.name] = [...form.querySelectorAll(`input[name="${p.name}"]:checked`)].map(i=>i.value); });
+  return prof;
+}
+function applyNA(){
+  const d = derive(readProfile());
+  const all = allCore().concat(MODEL.overlay ? MODEL.overlay.questions : []);
+  all.filter(q=>q.na).forEach(q=>{
+    const el = document.getElementById('wrap_'+qKey(q.id)); if(!el) return;
+    const na = isNA(q,d);
+    el.classList.toggle('is-na', na);
+    if(na) el.classList.remove('is-missing');
+    el.querySelectorAll('input').forEach(i=>{ i.disabled = na; });
+  });
+  if(MODEL.overlay && MODEL.overlayTrigger){ const ov = document.getElementById('secO'); if(ov) ov.hidden = !d.overlayOn; }
+  updateProgress();
 }
 function updateProgress(){
-  const done = answeredCount();
-  const pct = Math.round(done/TOTAL_Q*100);
-  progFill.style.width = pct+'%';
-  progDone.textContent = done;
-  progPct.textContent = pct+'%';
+  const ans = readAnswers(), d = derive(readProfile());
+  const done = CORE.filter(q=>isNA(q,d) || ans[q.id]!==undefined).length;
+  const pct = Math.round(done/CORE.length*100);
+  document.getElementById('progFill').style.width = pct+'%';
+  document.getElementById('progDone').textContent = done;
+  document.getElementById('progPct').textContent = pct+'%';
 }
-document.getElementById('assessment').addEventListener('change', e=>{
-  if(e.target.type==='radio'){
-    document.getElementById('wrap_'+e.target.name)?.classList.remove('is-missing');
-    updateProgress();
-  }
+form.addEventListener('change', e=>{
+  if(/^p\d$/.test(e.target.name)){ applyNA(); return; }
+  if(e.target.type==='radio'){ document.getElementById('wrap_'+e.target.name)?.classList.remove('is-missing'); updateProgress(); }
 });
-
-/* ---------- Scoring helpers ---------- */
-function levelFor(score, bands){
-  if(score<=bands[0]) return 'Foundational';
-  if(score<=bands[1]) return 'Developing';
-  if(score<=bands[2]) return 'Capable';
-  return 'Advanced';
-}
-function profileFor(total){
-  for(const p of PROFILES){ if(total<=p.max) return p; }
-  return PROFILES[PROFILES.length-1];
-}
-function escapeHtml(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 
 let lastReport = null;
 
 /* ---------- Submit ---------- */
-document.getElementById('assessment').addEventListener('submit', e=>{
+form.addEventListener('submit', e=>{
   e.preventDefault();
   const errBox = document.getElementById('submitError');
   errBox.style.display='none';
-
   const email = document.getElementById('email').value.trim();
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-
-  // find unanswered
-  const answered = new Set();
-  radios().forEach(r=>{ if(r.checked) answered.add(r.name); });
-  const missing = [];
-  SECTIONS.forEach(s=>{ for(let i=1;i<=s.questions.length;i++){ const n=`q${s.id}_${i}`; if(!answered.has(n)) missing.push(n);}});
-
+  const ans = readAnswers(), prof = readProfile(), dd = derive(prof);
+  const missing = CORE.filter(q=>!isNA(q,dd) && ans[q.id]===undefined).map(q=>qKey(q.id));
   if(!emailOk || missing.length){
-    let msgs=[];
+    const msgs=[];
     if(!emailOk) msgs.push('Enter a valid email address to receive the report.');
-    if(missing.length) msgs.push(`${missing.length} question${missing.length>1?'s':''} still need an answer. They are highlighted below.`);
+    if(missing.length) msgs.push(`${missing.length} question${missing.length>1?'s':''} still need an answer; they are highlighted below.`);
     errBox.textContent = msgs.join(' ');
     errBox.style.display='block';
     missing.forEach(n=>document.getElementById('wrap_'+n)?.classList.add('is-missing'));
@@ -803,26 +907,11 @@ document.getElementById('assessment').addEventListener('submit', e=>{
     if(!emailOk && !missing.length) document.getElementById('email').focus();
     return;
   }
-
-  // compute
-  let total=0;
-  const sectionResults = SECTIONS.map(s=>{
-    let sub=0;
-    for(let i=1;i<=s.questions.length;i++){
-      const sel = document.querySelector(`input[name="q${s.id}_${i}"]:checked`);
-      sub += parseInt(sel.value,10);
-    }
-    total += sub;
-    const max = s.questions.length*3;
-    const level = levelFor(sub, s.bands);
-    return {id:s.id, title:s.title, short:s.short, score:sub, max, level, impl:s.impl[level]};
-  });
-
-  const prof = profileFor(total);
-  const org = document.getElementById('orgName').value.trim() || 'Your organization';
-  lastReport = {org, email, total, prof, sectionResults};
-
-  renderReport(lastReport);
+  const R = computeResults(ans, prof);
+  R.org = document.getElementById('orgName').value.trim() || MODEL.orgDefault;
+  R.email = email;
+  lastReport = R;
+  renderReport(R);
   document.getElementById('report').style.display='block';
   document.getElementById('report').scrollIntoView({behavior:'smooth',block:'start'});
 });
@@ -830,218 +919,154 @@ document.getElementById('assessment').addEventListener('submit', e=>{
 /* ---------- Render report ---------- */
 function renderReport(R){
   const dateStr = new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
-
   document.getElementById('rcOrg').textContent = R.org;
   document.getElementById('rcDate').textContent = dateStr;
-  document.getElementById('rcSub').textContent = `Prepared for ${R.org} — a calibrated diagnostic across eight readiness dimensions.`;
+  document.getElementById('rcSub').textContent = `Prepared for ${R.org}: readiness, maturity, and risk across eight areas.`;
 
-  // verdict
-  const vColor = BAR_COLORS[ R.prof.profile==='AI Unready'?'Foundational' : R.prof.profile==='AI Curious'?'Developing' : R.prof.profile==='AI Ready'?'Capable':'Advanced'];
-  const verdict = document.getElementById('verdict');
-  verdict.style.background = `linear-gradient(110deg, var(--navy), ${shade(vColor)})`;
+  const col = STAGE_COLOR[R.stageIdx];
+  document.getElementById('verdict').style.background = `linear-gradient(110deg, var(--navy), ${SHADE[col]})`;
   document.getElementById('vScore').textContent = R.total;
-  document.getElementById('vProfile').textContent = R.prof.profile;
-  document.getElementById('vPath').textContent = 'Recommended path: '+R.prof.path;
-  document.getElementById('vNarrative').textContent = R.prof.narr;
-
-  // scorecard
-  const body = document.getElementById('scoreBody');
-  body.innerHTML='';
-  R.sectionResults.forEach(s=>{
-    body.insertAdjacentHTML('beforeend',
-      `<tr><td>${s.id}. ${s.title}</td><td class="num">${s.score}</td><td class="num">${s.max}</td>
-       <td><span class="level-pill lvl-${s.level}">${s.level}</span></td></tr>`);
-  });
-  document.getElementById('tfScore').textContent = R.total;
-  const overallLvl = R.prof.profile;
-  document.getElementById('tfLevel').innerHTML = `<span class="level-pill lvl-${R.prof.profile==='AI Unready'?'Foundational':R.prof.profile==='AI Curious'?'Developing':R.prof.profile==='AI Ready'?'Capable':'Advanced'}">${overallLvl}</span>`;
-
-  // bars
-  const bars = document.getElementById('bars');
-  bars.innerHTML='';
-  R.sectionResults.forEach(s=>{
-    const pct = Math.round(s.score/s.max*100);
-    bars.insertAdjacentHTML('beforeend',
-      `<div class="bar-row">
-        <span class="bar-row__label">${s.short}</span>
-        <div class="bar-row__track"><div class="bar-row__fill" data-w="${pct}" style="background:${BAR_COLORS[s.level]}"></div></div>
-        <span class="bar-row__pct">${s.score}/${s.max}</span>
-      </div>`);
-  });
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{
-    bars.querySelectorAll('.bar-row__fill').forEach(f=>f.style.width=f.dataset.w+'%');
-  }));
+  document.getElementById('vProfile').textContent = stageLabel(R.stageIdx);
+  document.getElementById('vPath').innerHTML = 'Recommended path: ' + R.stage.path;
+  document.getElementById('vNarrative').innerHTML = `${R.stage.looks}. ` + (R.assumed.length ? `Section 0 questions left blank (${R.assumed.join(', ')}) were counted as Medium exposure.` : '');
+  const cap = document.getElementById('capNote');
+  if(R.stageIdx < R.scoreIdx){
+    const blocking = R.gates.filter(g=>!g.pass).map(g=>g.id).concat(R.gateIdx===3 ? ['gate controls below 4, or a High or Critical risk area'] : []);
+    cap.innerHTML = `<div class="cap-note"><strong>Your stage is capped.</strong> Your score alone would place you at ${stageLabel(R.scoreIdx)}. ${blocking.length?`What holds it back: ${blocking.join(', ')}.`:''} Close these first; see the gate table below.</div>`;
+  } else cap.innerHTML = '';
 
   // gaps
   const gaps = document.getElementById('gaps');
-  gaps.innerHTML='';
-  const weak = R.sectionResults.filter(s=>s.level==='Foundational'||s.level==='Developing')
-                    .sort((a,b)=> (a.score/a.max)-(b.score/b.max));
-  if(!weak.length){
-    gaps.innerHTML = `<div class="gap-empty">No dimension scored Foundational or Developing, which is a rare and strong result. Your priority shifts from closing gaps to systematizing and scaling what already works.</div>`;
-  } else {
-    weak.forEach(s=>{
-      gaps.insertAdjacentHTML('beforeend',
-        `<div class="gap-card ${s.level==='Foundational'?'is-foundational':''}">
-          <div class="gap-card__head">
-            <span class="gap-card__title">${s.id}. ${s.title}</span>
-            <span class="level-pill lvl-${s.level}">${s.level} · ${s.score}/${s.max}</span>
-          </div>
-          <div class="gap-card__action">${s.impl}</div>
-        </div>`);
-    });
-  }
+  gaps.innerHTML = R.gaps.length ? R.gaps.map((g,i)=>`<div class="gap-card ${g.cls}">
+      <div class="gap-card__head"><span class="gap-card__title">${i+1}. ${g.title}</span><span class="level-pill lvl-${g.cls==='is-critical'||g.cls==='is-foundational'?'Foundational':'Developing'}">${g.badge}</span></div>
+      <div class="gap-card__kind">${g.kind}</div>
+      <div class="gap-card__action">${g.text}</div></div>`).join('')
+    : `<div class="gap-empty">No Critical risks, no failing gate controls, and no area below Capable. Your priority shifts from closing gaps to scaling what already works and keeping your controls current.</div>`;
 
-  // use cases by profile
-  let uc;
-  if(R.prof.profile==='AI Unready'||R.prof.profile==='AI Curious') uc=USE_CASES.low;
-  else if(R.prof.profile==='AI Ready') uc=USE_CASES.mid;
-  else uc=USE_CASES.high;
-  document.getElementById('ucIntro').textContent = uc.intro;
-  const ucList = document.getElementById('useCases');
-  ucList.innerHTML='';
-  uc.items.forEach(([t,d])=>{
-    ucList.insertAdjacentHTML('beforeend',
-      `<div class="uc-item"><span class="uc-mark"></span><div><b>${t}</b><span>${d}</span></div></div>`);
-  });
+  // risk heat map
+  document.getElementById('riskBody').innerHTML = R.risks.slice().sort((a,b)=>RATING_ORDER[a.rating]-RATING_ORDER[b.rating]).map(r=>
+    `<tr><td>${r.code} ${r.name}</td><td class="num">${r.avg.toFixed(1)} · ${r.strength}</td><td>${EXPO_NAME[r.exposure]}</td><td><span class="risk-pill risk-${r.rating}">${r.rating}</span></td></tr>`).join('');
+
+  // gates
+  document.getElementById('gateBody').innerHTML = R.gates.map(g=>
+    `<tr><td>${g.id} ${g.label}</td><td>Stage ${g.stage} (needs 3; stage 5 needs 4)</td><td class="num">${g.na?'N/A':g.score}</td>
+     <td>${g.na?'<span class="gate-ok">Not applicable, based on Section 0</span>':g.pass?(g.strong?'<span class="gate-ok">Met for stage 5</span>':'<span class="gate-ok">Met</span>'):'<span class="gate-fail">Not met</span>'}</td></tr>`).join('');
+
+  // scorecard + bars
+  let rows = R.sections.map(s=>`<tr><td>${s.id}. ${s.title}</td><td class="num">${s.score}</td><td class="num">${s.max}</td><td><span class="level-pill lvl-${s.level}">${s.level}</span></td></tr>`).join('');
+  if(R.overlay && R.overlay.score!==undefined) rows += `<tr><td>Overlay: ${MODEL.overlay.title} (not in total)</td><td class="num">${R.overlay.score}</td><td class="num">${R.overlay.max}</td><td><span class="level-pill lvl-${R.overlay.level}">${R.overlay.level}</span></td></tr>`;
+  else if(R.overlay && R.overlay.partial) rows += `<tr><td>Overlay: ${MODEL.overlay.title}</td><td class="num" colspan="2">${R.overlay.partial} of ${R.overlay.of} answered</td><td>Answers count in the risk heat map</td></tr>`;
+  document.getElementById('scoreBody').innerHTML = rows;
+  document.getElementById('tfScore').textContent = R.total;
+  document.getElementById('tfLevel').innerHTML = `<span class="level-pill lvl-${LEVELS[Math.min(R.stageIdx,3)]}">${stageLabel(R.stageIdx)}</span>`;
+  const bars = document.getElementById('bars');
+  bars.innerHTML = R.sections.map(s=>`<div class="bar-row"><span class="bar-row__label">${s.short}</span>
+      <div class="bar-row__track"><div class="bar-row__fill" data-w="${Math.round(s.score/s.max*100)}" style="background:${LEVEL_COLOR[s.level]}"></div></div>
+      <span class="bar-row__pct">${s.score}/${s.max}</span></div>`).join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>bars.querySelectorAll('.bar-row__fill').forEach(f=>f.style.width=f.dataset.w+'%')));
+
+  // use cases
+  document.getElementById('ucIntro').innerHTML = `<strong>Start with the uses written for ${R.useCases.title.replace(/^If you are at /,'')}.</strong> ${R.useCases.intro}`;
+  document.getElementById('useCases').innerHTML = R.useCases.items.map(([t,d])=>`<div class="uc-item"><span class="uc-mark"></span><div><b>${t}</b><span>${d}</span></div></div>`).join('');
 
   // next step
-  const ns = NEXT_STEPS[R.prof.profile];
-  document.getElementById('nextStep').innerHTML =
-    `<div class="tier">${ns.tier}</div>
-     <h4>${ns.name}</h4>
-     <p>${ns.desc}</p>
-     <a href="index.html#diagnostic" class="btn btn--primary">Discuss this engagement →</a>`;
+  document.getElementById('nextStep').innerHTML = `<div class="tier">Because: ${R.next.when}</div>
+     <h4>${R.next.step}</h4><p>${R.next.offer}</p><p>${MODEL.facilitated}</p>
+     <a href="index.html#diagnostic" class="btn btn--primary">Book the diagnostic</a>`;
 
-  // email panel
+  // email preview
   document.getElementById('emailTarget').textContent = R.email;
-  document.getElementById('emOrg').textContent = `${R.org} — AI Readiness Report`;
-  document.getElementById('emIntro').textContent =
-    `Thank you for completing the IIIBC AI Readiness Assessment (Non-Profit Edition). Here is the headline result for ${R.org}.`;
+  document.getElementById('emOrg').textContent = `${R.org}: AI readiness report`;
+  document.getElementById('emIntro').textContent = `Thank you for completing the IIIBC AI readiness assessment (${MODEL.edition}). Here is the headline result for ${R.org}.`;
   document.getElementById('emScore').textContent = R.total;
-  document.getElementById('emProfile').textContent = R.prof.profile;
-  document.getElementById('emPath').textContent = `Recommended path: ${R.prof.path}. ${R.prof.narr}`;
-}
-
-// blend a hex toward navy for verdict gradient
-function shade(hex){
-  const n={'#EF4444':'#7f1d1d','#F59E0B':'#92500a','#1D4ED8':'#1e3a8a','#10B981':'#065f46'};
-  return n[hex]||'#1e3a8a';
+  document.getElementById('emProfile').textContent = stageLabel(R.stageIdx);
+  document.getElementById('emPath').textContent = `Recommended path: ${strip(R.stage.path)}. First gap: ${R.gaps[0] ? strip(R.gaps[0].title) : 'none; scale what works'}.`;
 }
 
 /* ---------- Email actions ---------- */
 function plainTextReport(R){
-  const dateStr = new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
-  let lines=[];
-  lines.push('IIIBC — AI READINESS REPORT (NON-PROFIT EDITION)');
-  lines.push('Prepared for: '+R.org);
-  lines.push('Date: '+dateStr);
-  lines.push('');
-  lines.push('─── OVERALL READINESS ─────────────────────────────');
-  lines.push('');
-  lines.push(`Score: ${R.total} / ${MAX_TOTAL}`);
-  lines.push(`Profile: ${R.prof.profile}`);
-  lines.push(`Recommended path: ${R.prof.path}`);
-  lines.push('');
-  lines.push(R.prof.narr);
-  lines.push('');
-  lines.push('─── DIMENSION SCORECARD ───────────────────────────');
-  lines.push('');
-  R.sectionResults.forEach(s=>{
-    lines.push(`${s.id}. ${s.title}`);
-    lines.push(`   ${s.score}/${s.max} — ${s.level}`);
-  });
-  lines.push('');
-  lines.push('─── PRIORITY GAPS ─────────────────────────────────');
-  lines.push('');
-  const weak = R.sectionResults.filter(s=>s.level==='Foundational'||s.level==='Developing');
-  if(!weak.length){ lines.push('No Foundational or Developing dimensions — focus on scaling.'); }
-  else weak.forEach(s=>lines.push(`• ${s.title} (${s.level}): ${s.impl}`));
-  lines.push('');
-  lines.push('─── NEXT STEP WITH IIIBC ──────────────────────────');
-  lines.push('');
-  const ns=NEXT_STEPS[R.prof.profile];
-  lines.push(`${ns.name}`);
-  lines.push(ns.desc);
-  lines.push('');
-  lines.push('Book a 30-minute diagnostic: hello@iiibc.com');
-  lines.push('');
-  lines.push('© IIIBC — Beyond Cognition | iiibc.com');
-  return lines.join('\n');
+  const L=[], rule=t=>{L.push('');L.push(`─── ${t} `.padEnd(52,'─'));L.push('');};
+  L.push(`IIIBC — AI READINESS REPORT (${MODEL.edition.toUpperCase()})`);
+  L.push('Prepared for: '+R.org);
+  L.push('Date: '+new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}));
+  rule('MATURITY STAGE');
+  L.push(`Score: ${R.total} / 400`);
+  L.push(`Stage: ${stageLabel(R.stageIdx)}`);
+  if(R.stageIdx<R.scoreIdx) L.push(`(Score alone: ${stageLabel(R.scoreIdx)}; capped by gate controls.)`);
+  L.push(`Recommended path: ${strip(R.stage.path)}`);
+  rule('THREE NAMED GAPS');
+  if(!R.gaps.length) L.push('None. Focus on scaling what works.');
+  R.gaps.forEach((g,i)=>{ L.push(`${i+1}. [${g.kind}] ${strip(g.title)} (${g.badge})`); L.push(`   ${strip(g.text)}`); });
+  rule('RISK HEAT MAP');
+  R.risks.forEach(r=>L.push(`${r.code} ${r.name}: ${r.rating} (controls ${r.avg.toFixed(1)}, exposure ${EXPO_NAME[r.exposure]})`));
+  rule('AREA SCORECARD');
+  R.sections.forEach(s=>L.push(`${s.id}. ${s.title}: ${s.score}/${s.max} (${s.level})`));
+  rule('NEXT STEP WITH IIIBC');
+  L.push(strip(R.next.step)); L.push(strip(R.next.offer));
+  L.push('');
+  L.push('Book the diagnostic: https://cal.com/iii-bc-zwbptm');
+  L.push('');
+  L.push('© 2026 IIIBC — Beyond Cognition | iiibc.com');
+  return L.join('\n');
 }
-
-// Simulated send (no backend in this static sample) + confirmation
 document.getElementById('sendEmailBtn').addEventListener('click', ()=>{
   if(!lastReport) return;
-  const status = document.getElementById('emailStatus');
-  document.getElementById('emailStatusText').textContent =
-    `Report sent to ${lastReport.email}. Check your inbox. A preview of the HTML email appears below.`;
-  status.classList.add('show');
-  // reveal preview
+  document.getElementById('emailStatusText').textContent = `Report sent to ${lastReport.email}. Check your inbox; a copy of the HTML email is previewed below.`;
+  const status = document.getElementById('emailStatus'); status.classList.add('show');
   document.getElementById('emailPreview').style.display='block';
   document.getElementById('previewToggle').textContent='Hide email preview ▴';
   status.scrollIntoView({behavior:'smooth',block:'center'});
 });
-
-// mailto fallback — opens the user's real email client with the report prefilled
 document.getElementById('mailtoBtn').addEventListener('click', ()=>{
   if(!lastReport) return;
-  const subj = `IIIBC AI Readiness Report — ${lastReport.org} — ${lastReport.prof.profile}`;
-  const bodyTxt = plainTextReport(lastReport);
-  const href = `mailto:${encodeURIComponent(lastReport.email)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(bodyTxt)}`;
-  window.location.href = href;
+  const subj = `IIIBC AI readiness report: ${lastReport.org} (${stageLabel(lastReport.stageIdx)})`;
+  window.location.href = `mailto:${encodeURIComponent(lastReport.email)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(plainTextReport(lastReport))}`;
 });
-
 document.getElementById('printBtn').addEventListener('click', ()=>window.print());
-
 document.getElementById('previewToggle').addEventListener('click', ()=>{
-  const p=document.getElementById('emailPreview');
-  const show = p.style.display==='none';
+  const p=document.getElementById('emailPreview'); const show = p.style.display==='none';
   p.style.display = show?'block':'none';
   document.getElementById('previewToggle').textContent = show?'Hide email preview ▴':'Preview the email that was sent ▾';
 });
-
 document.getElementById('restartBtn').addEventListener('click', ()=>{
-  document.getElementById('assessment').reset();
+  form.reset();
   document.getElementById('report').style.display='none';
   document.getElementById('emailStatus').classList.remove('show');
   document.getElementById('emailPreview').style.display='none';
-  clearState();
-  updateProgress();
+  clearState(); applyNA();
   window.scrollTo({top:0,behavior:'smooth'});
 });
 
-/* ---------- Browser persistence — remember answers on this device ---------- */
-const STORAGE_KEY = 'iiibc-np-assessment-v1';
-const persistForm = document.getElementById('assessment');
+/* ---------- Browser persistence: remember answers on this device ---------- */
 function saveState(){
   try{
     const data={};
-    persistForm.querySelectorAll('input,select').forEach(el=>{
+    form.querySelectorAll('input,select').forEach(el=>{
       if(!el.name) return;
       if(el.type==='radio'||el.type==='checkbox'){ if(el.checked){(data[el.name]=data[el.name]||[]).push(el.value);} }
       else { data[el.name]=el.value; }
     });
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-  }catch(e){/* storage unavailable (private mode / disabled) */}
+    localStorage.setItem(MODEL.storage, JSON.stringify(data));
+  }catch(e){/* storage unavailable */}
 }
 function restoreState(){
   let data=null;
-  try{ data=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null'); }catch(e){}
+  try{ data=JSON.parse(localStorage.getItem(MODEL.storage)||'null'); }catch(e){}
   if(!data) return;
-  persistForm.querySelectorAll('input,select').forEach(el=>{
+  form.querySelectorAll('input,select').forEach(el=>{
     if(!el.name || !(el.name in data)) return;
     const v=data[el.name];
     if(el.type==='radio'||el.type==='checkbox'){ el.checked = Array.isArray(v)?v.includes(el.value):v===el.value; }
     else { el.value=v; }
   });
 }
-function clearState(){ try{ localStorage.removeItem(STORAGE_KEY); }catch(e){} }
-persistForm.addEventListener('input', saveState);
-persistForm.addEventListener('change', saveState);
+function clearState(){ try{ localStorage.removeItem(MODEL.storage); }catch(e){} }
+form.addEventListener('input', saveState);
+form.addEventListener('change', saveState);
 restoreState();
+applyNA();
+}
 
-updateProgress();
 </script>
 </body>
 </html>
