@@ -2,6 +2,8 @@
 
 # Module page: HTML conversion spec
 
+> **Build with the tool, not by hand.** `python3 training/tools/build_web.py` applies this spec to every module in both kits (`web/non-profit/` and `web/tech/`); `--check` fails if any page is out of date. Edit the markdown, then rebuild. Change the tool, not the pages, when this spec changes.
+
 Convert one source module markdown (`/training/non-profit/module-N-*.md`) into a styled HTML page at
 `/home/bgao/ai-success/web/non-profit/module-N-<slug>.html`. **Preserve ALL substantive content** — every table,
 callout, code/ASCII block, list, exercise, answer key, template, knowledge-check Q&A, and source. This is a faithful
@@ -104,7 +106,7 @@ All styling comes from `training.css` (already created). You mostly emit semanti
   </div>
   <div class="footer__bottom">
     <span>© 2026 IIIBC — Beyond Cognition. All rights reserved.</span>
-    <span class="mono">Module N · Non-Profit Training Kit v1.0</span>
+    <span class="mono">Module N · Non-Profit Training Kit v2.0</span>
   </div>
 </div></footer>
 </body>
@@ -132,13 +134,16 @@ All styling comes from `training.css` (already created). You mostly emit semanti
 
 ## Module file → slug → prev/next map
 
+Modules are numbered in learning order (foundation 1–3, role tracks 4–6, leadership 7–8, then the add-on). The tech kit follows the same rule (1–13). Pages retired by the November 30, 2026 renumbering are kept as redirect pages; the build tool lists them.
+
 | N | source md | output html | prev | next |
 |---|-----------|-------------|------|------|
-| 1 | module-1-mission-leadership-board.md | module-1-mission-leadership-board.html | ../non-profit-training.html | module-2-data-foundations-governance.html |
-| 2 | module-2-data-foundations-governance.md | module-2-data-foundations-governance.html | module-1-mission-leadership-board.html | module-3-ai-toolkit-safe-tools.html |
-| 3 | module-3-ai-toolkit-safe-tools.md | module-3-ai-toolkit-safe-tools.html | module-2-data-foundations-governance.html | module-4-ai-fluency-4d-champions.html |
-| 4 | module-4-ai-fluency-4d-champions.md | module-4-ai-fluency-4d-champions.html | module-3-ai-toolkit-safe-tools.html | module-5-funding-mission-roi.html |
-| 5 | module-5-funding-mission-roi.md | module-5-funding-mission-roi.html | module-4-ai-fluency-4d-champions.html | module-6-fundraising-donor-trust.html |
-| 6 | module-6-fundraising-donor-trust.md | module-6-fundraising-donor-trust.html | module-5-funding-mission-roi.html | module-7-responsible-ai-beneficiary-safeguards.html |
-| 7 | module-7-responsible-ai-beneficiary-safeguards.md | module-7-responsible-ai-beneficiary-safeguards.html | module-6-fundraising-donor-trust.html | module-8-ai-grant-lifecycle.html |
-| 8 | module-8-ai-grant-lifecycle.md | module-8-ai-grant-lifecycle.html | module-7-responsible-ai-beneficiary-safeguards.html | ../non-profit-training.html |
+| 1 | module-1-ai-fluency-4d-champions.md | module-1-ai-fluency-4d-champions.html | ../non-profit-training.html | module-2-data-foundations-governance.html |
+| 2 | module-2-data-foundations-governance.md | module-2-data-foundations-governance.html | module-1-ai-fluency-4d-champions.html | module-3-ai-toolkit-safe-tools.html |
+| 3 | module-3-ai-toolkit-safe-tools.md | module-3-ai-toolkit-safe-tools.html | module-2-data-foundations-governance.html | module-4-responsible-ai-beneficiary-safeguards.html |
+| 4 | module-4-responsible-ai-beneficiary-safeguards.md | module-4-responsible-ai-beneficiary-safeguards.html | module-3-ai-toolkit-safe-tools.html | module-5-fundraising-donor-trust.html |
+| 5 | module-5-fundraising-donor-trust.md | module-5-fundraising-donor-trust.html | module-4-responsible-ai-beneficiary-safeguards.html | module-6-ai-grant-lifecycle.html |
+| 6 | module-6-ai-grant-lifecycle.md | module-6-ai-grant-lifecycle.html | module-5-fundraising-donor-trust.html | module-7-funding-mission-roi.html |
+| 7 | module-7-funding-mission-roi.md | module-7-funding-mission-roi.html | module-6-ai-grant-lifecycle.html | module-8-mission-leadership-board.html |
+| 8 | module-8-mission-leadership-board.md | module-8-mission-leadership-board.html | module-7-funding-mission-roi.html | addon-advocacy-ai-integrity.html |
+| Add-on | addon-advocacy-ai-integrity.md | addon-advocacy-ai-integrity.html | module-8-mission-leadership-board.html | ../non-profit-training.html |
